@@ -1,0 +1,139 @@
+% ===================== T1 PDE-GRUNDLAGEN =====================
+% Aufbau: blaue Grundformeln, dann je Aufgabentyp ein Rezept (Formel / Variablen / Lösen / Achtung / Beispiel)
+\thema{T1 PDE-Grundlagen}{cPDE}{T1}
+
+\begin{grundformel}
+\zeile{\ha{A}\hf{u}_{xx}+2\hc{B}\hf{u}_{xy}+\hd{C}\hf{u}_{yy}+\ldots=\hg{F}}
+\zeile{\ha{A}\hd{C}-\hc{B}^2>0\text{ ellipt.},\ =0\text{ parab.},\ <0\text{ hyperb.}}
+\zwei{\nabla\hg{f}=\begin{pmatrix}\hg{f}_x\\ \hg{f}_y\end{pmatrix}}{\Delta\hg{f}=\hg{f}_{xx}+\hg{f}_{yy}}
+\zeile{\operatorname{div}\hh{F}=\partial_x\hh{F}_1+\partial_y\hh{F}_2+\partial_z\hh{F}_3}
+\end{grundformel}
+
+% ------------------------------------------------------------------
+\abschnitt[PDE:klass]{PDE klassifizieren}
+\begin{rezept}{Ordnung, linear, homogen, Typ}
+\rteil{Formel}
+\zeile{\ha{A}\,\hf{u}_{xx}+2\hc{B}\,\hf{u}_{xy}+\hd{C}\,\hf{u}_{yy}+(\text{Terme mit }\hf{u}_x,\hf{u}_y,\hf{u})=\hg{F}}
+\zeile{\ha{A}\hd{C}-\hc{B}^2\ \begin{cases}>0 & \text{elliptisch}\\=0 & \text{parabolisch}\\<0 & \text{hyperbolisch}\end{cases}}
+\rteil{Variablen}
+$\hf{u}$ gesuchte Funktion · $\ha{A},\hc{B},\hd{C}$ Koeffizienten der 2.\ Ableitungen (dürfen von $x,y$ abhängen) · $\hg{F}$ Rest ohne $\hf{u}$ · statt $y$ oft $t$.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt \textbf{Ordnung} = höchste Ableitung, die vorkommt ($\hf{u}_{xxx}\Rightarrow3$).
+\schritt \textbf{Linear?} $\hf{u}$ und alle Ableitungen nur hoch 1 und nicht miteinander multipliziert. Koeffizienten wie $x$, $\e^t$ sind erlaubt.
+\schritt \textbf{Homogen?} (nur falls linear) Alle Terme mit $\hf{u}$ auf eine Seite. Bleibt ein Term \emph{ohne} $\hf{u}$ (z.\,B.\ $\sin x$, $\e^x$) $\Rightarrow$ inhomogen.
+\schritt \textbf{Typ} (nur linear \& Ordnung 2): alles auf \emph{eine} Seite bringen, $\ha{A},\hc{B},\hd{C}$ ablesen.
+\schritt $\ha{A}\hd{C}-\hc{B}^2$ berechnen, Vorzeichen ablesen.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Gemischter Term hat den Koeffizienten $2\hc{B}$: bei $4\hf{u}_{xy}$ ist $\hc{B}=\hc{2}$.
+\item Vorzeichen: $\hf{u}_{tt}=4\hf{u}_{xx}$ heißt $\ha{4}\hf{u}_{xx}+\hd{(-1)}\hf{u}_{tt}=0$.
+\item Typ nur aus den Termen 2.\ Ordnung; $\hf{u}_t$, $\hf{u}_x$, $\hf{u}$ spielen keine Rolle.
+\item Ordnung 1 oder 3: kein Typ. Nichtlinear: weder homogen noch Typ.
+\item Nichtlinear sind z.\,B.\ $\hf{u}\hf{u}_x$, $(\hf{u}_{xx})^2$, $\sin\hf{u}$. $(\hf{u}_{xx})^2$ hat trotzdem Ordnung 2.
+\item $\ha{A}\hd{C}-\hc{B}^2$ hängt von $x$ ab (z.\,B.\ $=x$): Gebiete $x>0$, $x=0$, $x<0$ einzeln angeben, evtl.\ skizzieren.
+\item Kurs rechnet $\ha{A}\hd{C}-\hc{B}^2$; manche Bücher $\hc{B}^2-\ha{A}\hd{C}$ (Vorzeichen umgekehrt).
+\item Merkhilfe: Wärme parabolisch, Welle hyperbolisch, Laplace elliptisch.
+\end{itemize}}
+\beispiel{\sref{S1A1}{S1 A1}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[PDE:verif]{Lösung einer PDE verifizieren}
+\begin{rezept}{Zeige, dass $u$ die PDE löst}
+\rteil{Formel}
+Kettenregel für $\hf{u}=\hg{f}(\xi)$ mit $\xi=x-\hb{c}t$: \ $\hf{u}_x=\hg{f}'(\xi)$, $\hf{u}_t=-\hb{c}\hg{f}'(\xi)$
+\rteil{Variablen}
+$\hf{u}$ gegebene Kandidat-Lösung · $\hg{f}$ beliebige Funktion · $\hb{c}$ Geschwindigkeit.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Alle Ableitungen berechnen, die in der PDE vorkommen (Produkt- und Kettenregel \lnk{R:abl}{Ableitungen}).
+\schritt In \emph{beide} Seiten der PDE einsetzen und vereinfachen.
+\schritt Gleichheit zeigen; Gebiet und Differenzierbarkeit kurz prüfen (Nenner $\neq0$, $\log$ nur für Argument $>0$).
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Gebiet beachten: $\log(x^2+y^2)$ nur für $(x,y)\neq(0,0)$; $\frac{x}{1+t}$ nur für $t>-1$.
+\item „Kann man $u$ in $(0,0)$ fortsetzen?“: $\log(x^2+y^2)\to-\infty$ $\Rightarrow$ nein, keine $C^2$-Lösung auf $\mathbb{R}^2$.
+\item Ableitung nach $t$ von $\e^{-\hb{n}^2t}$ gibt Faktor $-\hb{n}^2$.
+\end{itemize}}
+\beispiel{\sref{S1A2}{S1 A2}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[PDE:ops]{Differentialoperatoren berechnen}
+\begin{rezept}{$\nabla$, Hesse, $\Delta$, div, curl}
+\rteil{Formel}
+\zwei{\nabla\hg{f}=\begin{pmatrix}\hg{f}_x\\ \hg{f}_y\end{pmatrix}}{H\hg{f}=\begin{pmatrix}\hg{f}_{xx}&\hg{f}_{xy}\\ \hg{f}_{yx}&\hg{f}_{yy}\end{pmatrix}}
+\zeile{\Delta\hg{f}=\hg{f}_{xx}+\hg{f}_{yy}=\operatorname{Spur}H\hg{f}}
+\zeile{\operatorname{div}\hh{F}=\partial_x\hh{F}_1+\partial_y\hh{F}_2+\partial_z\hh{F}_3}
+\zeile{\operatorname{curl}\hh{F}=\begin{pmatrix}\partial_y\hh{F}_3-\partial_z\hh{F}_2\\ \partial_z\hh{F}_1-\partial_x\hh{F}_3\\ \partial_x\hh{F}_2-\partial_y\hh{F}_1\end{pmatrix}}
+\rteil{Variablen}
+$\hg{f}$ skalare Funktion · $\hh{F}=(\hh{F}_1,\hh{F}_2,\hh{F}_3)$ Vektorfeld.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Partielle Ableitungen einzeln bilden (andere Variablen = Konstanten).
+\schritt In die Formel einsetzen; bei „im Punkt“ erst allgemein rechnen, dann einsetzen.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Hesse-Matrix ist symmetrisch ($\hg{f}_{xy}=\hg{f}_{yx}$) – gute Kontrolle.
+\item $\Delta\hg{f}=0$ heißt „harmonisch“, z.\,B.\ $\e^x\cos y$.
+\item curl: zyklisch $x\to y\to z$; Reihenfolge der Differenzen nicht vertauschen.
+\end{itemize}}
+\beispiel{\sref{S2A1}{S2 A1}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[PDE:euler]{Euler-Gleichung \& Vorticity}
+\begin{rezept}{Prüfen, ob $(v,p)$ die Euler-Gleichung löst}
+\rteil{Formel}
+\zeile{\partial_t\hf{v}+(\hf{v}\cdot\nabla)\hf{v}=-\nabla\hg{p},\qquad \operatorname{div}\hf{v}=0}
+\zeile{(\hf{v}\cdot\nabla)\hf{v}=\begin{pmatrix}\hf{v}_1\partial_x\hf{v}_1+\hf{v}_2\partial_y\hf{v}_1\\ \hf{v}_1\partial_x\hf{v}_2+\hf{v}_2\partial_y\hf{v}_2\end{pmatrix}}
+\zeile{\hh{\omega}=\partial_x\hf{v}_2-\partial_y\hf{v}_1,\qquad \partial_t\hh{\omega}+\hf{v}\cdot\nabla\hh{\omega}=0}
+\rteil{Variablen}
+$\hf{v}=(\hf{v}_1,\hf{v}_2)$ Geschwindigkeit · $\hg{p}$ Druck · $\hh{\omega}$ Wirbelstärke (Vorticity).
+\rteil{Was ist $\partial_x$, $\partial_y$, $\partial_t$?}
+Partielle Ableitung nach \emph{einer} Variable, alle anderen bleiben konstant:
+\zeile{\partial_x\hg{p}=\frac{\partial\hg{p}}{\partial x}=\hg{p}_x,\qquad\partial_t\hf{v}_1=\frac{\partial\hf{v}_1}{\partial t}}
+Bsp.\ $\hf{v}_1=\sin(x-t)\,y$: \ $\partial_x\hf{v}_1=\cos(x-t)\,y$, \ $\partial_y\hf{v}_1=\sin(x-t)$, \ $\partial_t\hf{v}_1=-\cos(x-t)\,y$.\\
+$\partial_t\hf{v}$ bei einem Vektor: jede Komponente einzeln ableiten, $\partial_t\hf{v}=(\partial_t\hf{v}_1,\partial_t\hf{v}_2)$.
+\rteil{Was ist $\nabla$ (Nabla)?}
+Der Vektor der partiellen Ableitungen, $\nabla=\begin{pmatrix}\partial_x\\\partial_y\end{pmatrix}$ (in 3D mit $\partial_z$). Je nachdem, worauf er wirkt:
+\zeile{\nabla\hg{p}=\begin{pmatrix}\hg{p}_x\\\hg{p}_y\end{pmatrix}\ \text{(Gradient, Skalar}\to\text{Vektor)}}
+\zeile{\nabla\cdot\hf{v}=\operatorname{div}\hf{v}=\partial_x\hf{v}_1+\partial_y\hf{v}_2\ \text{(Vektor}\to\text{Skalar)}}
+\zeile{\hf{v}\cdot\nabla=\hf{v}_1\partial_x+\hf{v}_2\partial_y\ \text{(Operator, Richtungsableitung)}}
+$(\hf{v}\cdot\nabla)\hf{v}$: diesen Operator auf \emph{jede} Komponente $\hf{v}_1$, $\hf{v}_2$ anwenden (siehe Formel oben). $\hf{v}\cdot\nabla\hh{\omega}=\hf{v}_1\hh{\omega}_x+\hf{v}_2\hh{\omega}_y$. Mehr: \lnk{PDE:ops}{Differentialoperatoren}.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\operatorname{div}\hf{v}$ prüfen ($=0$?).
+\zeile{\operatorname{div}\hf{v}=\nabla\cdot\hf{v}=\partial_x\hf{v}_1+\partial_y\hf{v}_2}
+$\operatorname{div}\hf{v}=0$ heißt: Strömung inkompressibel (nichts wird erzeugt/vernichtet). Ist sie $\neq0$, ist $(\hf{v},\hg{p})$ schon keine Lösung.
+\schritt $\partial_t\hf{v}$, $(\hf{v}\cdot\nabla)\hf{v}$ und $\nabla\hg{p}$ einzeln berechnen:
+\begin{itemize}
+\item \textbf{$\partial_t\hf{v}$:} $\hf{v}_1$ und $\hf{v}_2$ je nach $t$ ableiten ($x,y$ konstant): $\begin{pmatrix}\partial_t\hf{v}_1\\\partial_t\hf{v}_2\end{pmatrix}$. Hängt $\hf{v}$ nicht von $t$ ab $\Rightarrow$ $0$.
+\item \textbf{$(\hf{v}\cdot\nabla)\hf{v}$:} zuerst die 4 Ableitungen $\partial_x\hf{v}_1$, $\partial_y\hf{v}_1$, $\partial_x\hf{v}_2$, $\partial_y\hf{v}_2$ notieren. Dann
+\zeile{\begin{pmatrix}\hf{v}_1\cdot\partial_x\hf{v}_1+\hf{v}_2\cdot\partial_y\hf{v}_1\\ \hf{v}_1\cdot\partial_x\hf{v}_2+\hf{v}_2\cdot\partial_y\hf{v}_2\end{pmatrix}}
+Zeile 1 enthält nur Ableitungen von $\hf{v}_1$, Zeile 2 nur von $\hf{v}_2$; vorne steht immer $\hf{v}_1$ bei $\partial_x$ und $\hf{v}_2$ bei $\partial_y$.
+\item \textbf{$\nabla\hg{p}$:} $\hg{p}$ nach $x$ und nach $y$ ableiten: $\begin{pmatrix}\hg{p}_x\\\hg{p}_y\end{pmatrix}$.
+\end{itemize}
+\schritt Summe $\partial_t\hf{v}+(\hf{v}\cdot\nabla)\hf{v}+\nabla\hg{p}$ bilden: $=0$ $\Rightarrow$ Lösung. Vereinfachen mit $\sin\alpha\cos\alpha=\frac12\sin2\alpha$ \lnk{R:trig}{Trig}.
+\schritt Vorticity (Wirbelstärke):
+\begin{itemize}
+\item \textbf{$\hh{\omega}$ berechnen:} Formel, nur ableiten und einsetzen:
+\zeile{\hh{\omega}=\partial_x\hf{v}_2-\partial_y\hf{v}_1}
+$\hf{v}_2$ nach $x$ ableiten, $\hf{v}_1$ nach $y$ ableiten, subtrahieren (Reihenfolge beachten!). Die beiden Ableitungen hast du schon aus Schritt 2. Ergebnis ist eine einzelne Funktion $\hh{\omega}(x,y,t)$, kein Vektor.
+\item \textbf{Gleichung prüfen:} $\hh{\omega}$ nach $t$, $x$, $y$ ableiten und einsetzen:
+\zeile{\partial_t\hh{\omega}+\hf{v}_1\,\partial_x\hh{\omega}+\hf{v}_2\,\partial_y\hh{\omega}\overset{?}{=}0}
+\item Ist $\hh{\omega}$ konstant, sind alle Ableitungen $0$ $\Rightarrow$ Gleichung erfüllt. Bsp.\ $\hf{v}=(-y,x)$:
+\zeile{\hh{\omega}=\partial_x\hf{v}_2-\partial_y\hf{v}_1=\partial_x(x)-\partial_y(-y)=1-(-1)=2}
+\end{itemize}
+\schritt \textbf{Euler-Gleichung lösen:} $(\hf{v},\hg{p})$ löst die Euler-Gleichungen, wenn \emph{beide} Bedingungen gleichzeitig gelten:
+\begin{itemize}
+\item Inkompressibel: $\operatorname{div}\hf{v}=\partial_x\hf{v}_1+\partial_y\hf{v}_2=0$
+\item Impulsgleichung: $\partial_t\hf{v}+(\hf{v}\cdot\nabla)\hf{v}+\nabla\hg{p}=0$ (beide Zeilen, für alle $x,y,t$)
+\end{itemize}
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Bei $\sin(x-t)$: $\partial_t$ gibt $-\cos(x-t)$ (innere Ableitung $-1$).
+\end{itemize}}
+\beispiel{\sref{S2A3}{S2 A3}}
+\end{rezept}

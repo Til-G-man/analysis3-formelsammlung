@@ -1,0 +1,95 @@
+% ===================== T7 WERKZEUGE (Serie 0) =====================
+\thema{T7 Werkzeuge}{cWzg}{T7}
+
+\begin{grundformel}
+\zeile{\sin\ha{\alpha}x\cos\hd{\beta}x=\tfrac12\big[\sin(\ha{\alpha}+\hd{\beta})x+\sin(\ha{\alpha}-\hd{\beta})x\big]}
+\zeile{\int_{-\pi}^{\pi}\cos\hd{m}x\cos\hb{n}x\dd x=\begin{cases}0&\hd{m}\ne\hb{n}\\ \pi&\hd{m}=\hb{n}\ne0\\ 2\pi&\hd{m}=\hb{n}=0\end{cases}}
+\zeile{\frac{p(x)}{(x-\ha{a})(x^2+px+q)}=\frac{\hc{A}}{x-\ha{a}}+\frac{\hc{B}x+\hc{C}}{x^2+px+q}}
+\zeile{\hf{y}''+\hd{b}\hf{y}'+\he{c}\hf{y}=0:\ \ \ha{\lambda}^2+\hd{b}\ha{\lambda}+\he{c}=0}
+\end{grundformel}
+
+% ------------------------------------------------------------------
+\abschnitt[WZG:trig]{Trig-Produkte integrieren \& Orthogonalität}
+\begin{rezept}{$\int\sin\cdot\cos$, $\int\sin^n$, Orthogonalität}
+\rteil{Formel}
+\zeile{\sin\ha{\alpha}x\sin\hd{\beta}x=\tfrac12\big[\cos(\ha{\alpha}-\hd{\beta})x-\cos(\ha{\alpha}+\hd{\beta})x\big]}
+\zeile{\cos\ha{\alpha}x\cos\hd{\beta}x=\tfrac12\big[\cos(\ha{\alpha}-\hd{\beta})x+\cos(\ha{\alpha}+\hd{\beta})x\big]}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Produkt in Summe umwandeln \lnk{R:trig}{Trig}, dann einzeln integrieren.
+\schritt Ungerade Potenz $\sin^5x$: $\sin^4x=(1-\cos^2x)^2$, Substitution $y=\cos x$ \lnk{R:subst}{Substitution}.
+\schritt Gerade Potenz: Potenzreduktion $\sin^2x=\frac{1-\cos2x}2$ oder Rekursion per partieller Integration.
+\schritt Orthogonalität: Fälle $\hd{m}\ne\hb{n}$, $\hd{m}=\hb{n}\ne0$, $\hd{m}=\hb{n}=0$ getrennt; $\int_{-\pi}^\pi\cos kx\dd x=0$ für $k\ne0$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Fall $\hd{m}=\hb{n}$ extra: sonst Division durch $\hd{m}-\hb{n}=0$.
+\item Dirichlet-Kern: $\sum_{k=-n}^n\e^{ikx}$ als geometrische Reihe, mit $\e^{-ix/2}$ erweitern.
+\end{itemize}}
+\beispiel{\sref{S0A1}{S0 A1}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[WZG:pbz]{Polynomdivision \& Partialbruchzerlegung}
+\begin{rezept}{Rationale Funktion zerlegen / integrieren}
+\rteil{Formel}
+\begin{itemize}
+\item $(x-\ha{a})$ $\to$ $\dfrac{\hc{A}}{x-\ha{a}}$ \qquad $(x-\ha{a})^k$ $\to$ $\dfrac{\hc{A_1}}{x-\ha{a}}+\dots+\dfrac{\hc{A_k}}{(x-\ha{a})^k}$
+\item $x^2+px+q$ ($p^2<4q$) $\to$ $\dfrac{\hc{B}x+\hc{C}}{x^2+px+q}$
+\end{itemize}
+\rteil{Variablen}
+$\ha{a}$ Nullstelle des Nenners · $\hc{A},\hc{B},\hc{C}$ gesuchte Koeffizienten.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Zählergrad $\ge$ Nennergrad $\Rightarrow$ erst Polynomdivision.
+\schritt Nenner faktorisieren (Nullstelle raten, Gruppieren, $x^3+1=(x+1)(x^2-x+1)$).
+\schritt Ansatz nach Faktoren; \textbf{Zuhalten}: Faktor $(x-\ha{a})$ abdecken, Rest bei $x=\ha{a}$ auswerten $\Rightarrow\hc{A}$.
+\schritt Übrige Koeffizienten: $x=0$ einsetzen oder Koeffizientenvergleich.
+\schritt Integrieren: $\frac{\hc{A}}{x-\ha{a}}\to\hc{A}\ln|x-\ha{a}|$; quadratischer Nenner: Zähler $=\tfrac{\hc{B}}2(2x+p)+\text{Rest}$ $\to$ $\ln$ + $\arctan$ \lnk{R:intlist}{Integrale}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Zuhalten geht nur für die \emph{höchste} Potenz eines Mehrfachfaktors.
+\item Nur $x^2$ (bzw.\ $s^2$) im Bruch: $u=x^2$ setzen.
+\end{itemize}}
+\beispiel{\sref{S0A2}{S0 A2} · Anwendung: \lnk{LT:s8}{Rücktrafo}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[WZG:ode]{Lineare ODEs}
+\begin{rezept}{Homogen mit konstanten Koeffizienten / Trennung der Variablen}
+\rteil{Formel}
+\zeile{\hf{y}^{(n)}+\dots+\he{c}\hf{y}=0\ \Rightarrow\ \hf{y}=\e^{\ha{\lambda}t},\ \ p(\ha{\lambda})=0}
+\begin{itemize}
+\item $\ha{\lambda_1}\ne\ha{\lambda_2}$ reell: $\hc{c_1}\e^{\ha{\lambda_1}t}+\hc{c_2}\e^{\ha{\lambda_2}t}$
+\item doppelt: $(\hc{c_1}+\hc{c_2}t)\e^{\ha{\lambda}t}$ \quad ($k$-fach: bis $t^{k-1}$)
+\item $\ha{\lambda}=\ha{\alpha}\pm i\hb{\omega}$: $\e^{\ha{\alpha}t}(\hc{c_1}\cos\hb{\omega}t+\hc{c_2}\sin\hb{\omega}t)$
+\end{itemize}
+\zeile{\hf{y}'=g(t)\,\hf{y}\ \Rightarrow\ \hf{y}=\hc{C}\exp\Big(\int g(t)\dd t\Big)}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Konstante Koeffizienten: charakteristisches Polynom, Nullstellen, Basis nach Tabelle.
+\schritt Variable Koeffizienten, 1.\ Ordnung: $\frac{\hf{y}'}{\hf{y}}=g(t)$ integrieren (Trennung der Variablen).
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $(1+t^2)\hf{y}'=\hf{y}$: $g=\frac1{1+t^2}$ $\Rightarrow$ $\hf{y}=\hc{C}\e^{\arctan t}$.
+\end{itemize}}
+\beispiel{\sref{S0A3}{S0 A3}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[WZG:vdm]{Vandermonde-Matrix}
+\begin{rezept}{Inverse von $V_n$ (Vorbereitung DFT)}
+\rteil{Formel}
+\zeile{V_n=\big(\ha{a_j}^{\,i}\big)}
+\zeile{(V_n^{-1})_{ji}=\text{Koeff.\ von }x^{i}\text{ in }P_j(x)=\prod_{k\ne j}\frac{x-\ha{a_k}}{\ha{a_j}-\ha{a_k}}}
+\zeile{\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Lagrange-Polynome $P_j$ mit $P_j(\ha{a_k})=\delta_{jk}$ aufstellen.
+\schritt Ausmultiplizieren (elementarsymmetrische Polynome); Koeffizienten bilden die Zeilen von $V^{-1}$.
+\schritt Einheitswurzeln $\ha{a_j}=\omega^{j-1}$: $V^{-1}=\frac1n\overline{V}$ (DFT).
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Geringe Prüfungsrelevanz; Ergebnis für $2\times2$ merken.
+\end{itemize}}
+\beispiel{\sref{S0A4}{S0 A4}}
+\end{rezept}

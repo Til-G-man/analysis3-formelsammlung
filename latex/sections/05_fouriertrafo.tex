@@ -1,0 +1,92 @@
+% ===================== T5 FOURIER-INTEGRAL & FOURIERTRANSFORMATION =====================
+\thema{T5 Fourier-Integral \& FT}{cFT}{T5}
+
+\begin{grundformel}
+\zeile{\hg{f}(x)=\int_0^\infty\big[\hc{A}(\hb{\omega})\cos\hb{\omega}x+\hc{B}(\hb{\omega})\sin\hb{\omega}x\big]\dd\hb{\omega}}
+\zeile{\hc{A}=\frac1\pi\int_{-\infty}^{\infty}\hg{f}(x)\cos\hb{\omega}x\dd x}
+\zeile{\hc{B}=\frac1\pi\int_{-\infty}^{\infty}\hg{f}(x)\sin\hb{\omega}x\dd x}
+\zeile{\hat{\hg{f}}(\hb{\omega})=\frac1{\sqrt{2\pi}}\int_{\mathbb{R}}\hg{f}(x)\e^{-i\hb{\omega}x}\dd x}
+\zeile{\hg{f}(x)=\frac1{\sqrt{2\pi}}\int_{\mathbb{R}}\hat{\hg{f}}(\hb{\omega})\e^{i\hb{\omega}x}\dd\hb{\omega}}
+\zwei{\widehat{x\hg{f}}=i\frac{\dd}{\dd\hb{\omega}}\hat{\hg{f}}}{\widehat{\e^{-\ha{a}|x|}}=\sqrt{\tfrac2\pi}\,\frac{\ha{a}}{\ha{a}^2+\hb{\omega}^2}}
+\end{grundformel}
+{\footnotesize\textbf{Konvention:} Serie 6/7 benutzt $\frac1{\sqrt{2\pi}}$ hin \emph{und} zurück. Andere Quellen: Faktor $1$ hin, $\frac1{2\pi}$ zurück $\Rightarrow$ Ergebnisse unterscheiden sich um $\sqrt{2\pi}$.}
+
+% ------------------------------------------------------------------
+\abschnitt[FT:int]{Fourier-Integral, Integralwerte, Integralgleichung}
+\begin{rezept}{Fourier-Integral einer Fortsetzung}
+\rteil{Formel}
+\zeile{\text{gerade: }\hc{A}(\hb{\omega})=\frac2\pi\int_0^\infty\hg{f}\cos\hb{\omega}x\dd x,\ \hc{B}=0}
+\zeile{\text{ungerade: }\hc{B}(\hb{\omega})=\frac2\pi\int_0^\infty\hg{f}\sin\hb{\omega}x\dd x,\ \hc{A}=0}
+\zeile{\text{Wert an Sprung: }\tfrac12\big(\hg{f}(x^-)+\hg{f}(x^+)\big)}
+\rteil{Variablen}
+$\hg{f}$ gegeben auf $(0,\infty)$ · $\hb{\omega}$ (oft $t$) Integrationsvariable/Frequenz · $\hc{A},\hc{B}$ Koeffizientenfunktionen.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Fortsetzung (gerade/ungerade) wählen $\Rightarrow$ nur $\hc{A}$ oder $\hc{B}$.
+\schritt Integral rechnen; bei $\e^{-\ha{\beta}x}\cos\hb{\omega}x$ ist es eine Laplace-Transformierte: $\int_0^\infty\e^{-\ha{\beta}x}\cos\hb{\omega}x=\frac{\ha{\beta}}{\ha{\beta}^2+\hb{\omega}^2}$ \lnk{R:uneig}{uneigentl.\ Int.}
+\schritt \textbf{Integralwert gesucht} (z.\,B.\ $\int_0^\infty\frac{\cos tx}{\ha{\beta}^2+t^2}\dd t$): als Fourier-Integral einer bekannten Funktion erkennen, $=\frac\pi{2\ha{\beta}}\e^{-\ha{\beta}x}$.
+\schritt \textbf{Integralgleichung} $\int_0^\infty\hf{g}(t)\sin tx\dd t=\hg{f}(x)$: $\hf{g}=\hc{B}$ ist der Sinus-Koeffizient von $\hg{f}$: $\hf{g}(t)=\frac2\pi\int_0^\infty\hg{f}(x)\sin tx\dd x$ (cos analog).
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Faktor $\frac2\pi$ (halbe Achse) vs.\ $\frac1\pi$ (ganze Achse).
+\item Produkte $\sin x\sin tx$: Produkt$\to$Summe \lnk{R:trig}{Trig}; bei $t=1$ Grenzwert nehmen.
+\end{itemize}}
+\beispiel{\sref{S6A2}{S6 A2}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FT:ber]{Fouriertransformierte berechnen}
+\begin{rezept}{$\hat f$ einer Funktion}
+\rteil{Formel}
+\zeile{\hat{\hg{f}}(\hb{\omega})=\frac1{\sqrt{2\pi}}\int\hg{f}(x)\e^{-i\hb{\omega}x}\dd x}
+\zwei{\widehat{\hg{f}(x-\ha{a})}=\e^{-i\hb{\omega}\ha{a}}\hat{\hg{f}}}{\widehat{\e^{i\hd{k}x}\hg{f}}=\hat{\hg{f}}(\hb{\omega}-\hd{k})}
+\zwei{\widehat{x\hg{f}}=i\,\hat{\hg{f}}\,'(\hb{\omega})}{\widehat{\hg{f}'}=i\hb{\omega}\hat{\hg{f}}}
+\zeile{\text{gerade }\hg{f}:\ \hat{\hg{f}}=\sqrt{\tfrac2\pi}\int_0^\infty\hg{f}\cos\hb{\omega}x\dd x\ (\text{reell})}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Träger beachten: $\hg{f}=0$ außerhalb $[-1,1]$ $\Rightarrow$ nur dort integrieren.
+\schritt Gerade/ungerade nutzen (nur $\cos$ bzw.\ $\sin$, Faktor 2).
+\schritt Bekannte Paare + Regeln (Verschiebung, Modulation, $x\hg{f}$) statt neu integrieren.
+\schritt Ergebnis mit $\frac{\e^{iz}-\e^{-iz}}{2i}=\sin z$ vereinfachen \lnk{R:komplex}{Euler}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Sonderfall Nenner $0$ (z.\,B.\ $\hb{\omega}=2$ bei $\e^{2ix}$): getrennt rechnen oder Grenzwert.
+\item $|x|$ auf $[-1,1]$: $\sqrt{\tfrac2\pi}\big(\tfrac{\sin\hb{\omega}}{\hb{\omega}}+\tfrac{\cos\hb{\omega}-1}{\hb{\omega}^2}\big)$.
+\end{itemize}}
+\beispiel{\sref{S6A3}{S6 A3} · \sref{S7A1}{S7 A1(a–c)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FT:inv]{Inverse Fouriertransformation}
+\begin{rezept}{$f$ zu gegebenem $\hat f$}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\hat{\hg{f}}$ auf bekannte Form bringen, z.\,B.\ $\frac{\hc{K}}{\hb{\omega}^2+\ha{a}^2}$ $\leftrightarrow$ $\e^{-\ha{a}|x|}$.
+\schritt Konstante anpassen: $\sqrt{\tfrac2\pi}\frac{\ha{a}}{\ha{a}^2+\hb{\omega}^2}\leftrightarrow\e^{-\ha{a}|x|}$, also $\frac{\hc{K}}{\hb{\omega}^2+\ha{a}^2}\leftrightarrow\frac{\hc{K}}{\ha{a}}\sqrt{\tfrac\pi2}\,\e^{-\ha{a}|x|}$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $\ha{a}=\sqrt7$ bei $\hb{\omega}^2+7$ – Wurzel nicht vergessen.
+\end{itemize}}
+\beispiel{\sref{S7A1}{S7 A1(d)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FT:nyq]{Nyquist--Shannon-Abtastung}
+\begin{rezept}{Rekonstruktion aus Abtastwerten}
+\rteil{Formel}
+\zeile{\hat{\hf{u}}(\hb{\omega})=0\text{ für }|\hb{\omega}|>\hd{\Omega}\ \Rightarrow}
+\zeile{\hf{u}(t)=\sum_{k\in\mathbb{Z}}\hf{u}(k\he{h})\,\operatorname{sinc}\Big(\frac{\pi}{\he{h}}(t-k\he{h})\Big)}
+\zeile{\he{h}\le\he{h_0}=\frac{\pi}{\hd{\Omega}},\qquad \operatorname{sinc}z=\frac{\sin z}{z}}
+\rteil{Variablen}
+$\hd{\Omega}$ Bandbreite · $\he{h}$ Abtastabstand · $\hf{u}(k\he{h})$ Abtastwerte.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\hat{\hf{u}}$ auf $[-\hd{\Omega},\hd{\Omega}]$ als Fourierreihe mit Periode $2\hd{\Omega}$; $\hc{c_n}=\frac{\sqrt{2\pi}}{2\hd{\Omega}}\hf{u}(-n\he{h_0})$.
+\schritt $\int_{-\hd{\Omega}}^{\hd{\Omega}}\e^{i\hb{\omega}s}\dd\hb{\omega}=2\hd{\Omega}\operatorname{sinc}(\hd{\Omega}s)$ (für $s=0$: $2\hd{\Omega}$).
+\schritt Einsetzen, $k=-n$, $N\to\infty$. Bei $t=m\he{h}$ bleibt nur $k=m$ übrig.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Maximaler Abstand $\he{h_0}=\pi/\hd{\Omega}$; größer $\Rightarrow$ Information geht verloren.
+\end{itemize}}
+\beispiel{\sref{S7A4}{S7 A4}}
+\end{rezept}

@@ -1,0 +1,145 @@
+% ===================== T4 FOURIERREIHEN =====================
+\thema{T4 Fourierreihen}{cFR}{T4}
+
+\begin{grundformel}
+\zeile{\hg{f}\sim\hc{a_0}+\sum_{\hb{n}\ge1}\Big(\hc{a_n}\cos\frac{\hb{n}\pi x}{\hd{L}}+\hc{b_n}\sin\frac{\hb{n}\pi x}{\hd{L}}\Big)}
+\zeile{\hc{a_0}=\frac1{2\hd{L}}\int_{-\hd{L}}^{\hd{L}}\hg{f}}
+\zeile{\hc{a_n}=\frac1{\hd{L}}\int_{-\hd{L}}^{\hd{L}}\hg{f}\cos\tfrac{\hb{n}\pi x}{\hd{L}}}
+\zeile{\hc{b_n}=\frac1{\hd{L}}\int_{-\hd{L}}^{\hd{L}}\hg{f}\sin\tfrac{\hb{n}\pi x}{\hd{L}}}
+\zeile{\hc{c_n}=\frac1{2\hd{L}}\int_{-\hd{L}}^{\hd{L}}\hg{f}\,\e^{-i\hb{n}\pi x/\hd{L}}}
+\zeile{\hc{c_0}=\hc{a_0},\ \hc{c_{\pm n}}=\tfrac12(\hc{a_n}\mp i\hc{b_n})}
+\zeile{\int_{-\pi}^{\pi}\hg{f}^2=2\pi\hc{a_0}^2+\pi\sum(\hc{a_n}^2+\hc{b_n}^2)\quad(\text{Parseval})}
+\end{grundformel}
+
+% ------------------------------------------------------------------
+\abschnitt[FR:per]{Periodizität \& Fundamentalperiode}
+\begin{rezept}{Ist $f$ periodisch? Kleinste Periode?}
+\rteil{Formel}
+\zeile{\hg{f}(x+\hd{T})=\hg{f}(x)\ \forall x;\qquad \sin\hb{m}x,\ \cos\hb{m}x:\ \hd{T}=\frac{2\pi}{\hb{m}}}
+\zeile{\sin\hb{m}x+\cos\hb{n}x:\ \ \hd{T}=\frac{2\pi}{\operatorname{ggT}(\hb{m},\hb{n})}}
+\rteil{Variablen}
+$\hd{T}$ Periode (Fundamentalperiode = kleinste $\hd{T}>0$) · $\hb{m},\hb{n}$ Frequenzen.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Potenzen erst auflösen: $\cos^3x=\frac34\cos x+\frac14\cos3x$ \lnk{R:trig}{Trig}.
+\schritt Perioden der Summanden bestimmen, gemeinsames Vielfaches $\Rightarrow$ $\frac{2\pi}{\operatorname{ggT}}$.
+\schritt \textbf{Nicht periodisch} zeigen: periodisch \& stetig $\Rightarrow$ beschränkt; periodisch \& diffbar $\Rightarrow$ $\hg{f}'$ periodisch. Also: unbeschränkt ($x^2\sin x$) oder $\hg{f}'$ unbeschränkt ($\sin x^2$: $\hg{f}'=2x\cos x^2$) $\Rightarrow$ nicht periodisch.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $\cos4x+2\sin2x$: Perioden $\frac\pi2$ und $\pi$ $\Rightarrow$ $\pi$ (nicht $\frac\pi2$).
+\item Konstanten ändern die Periode nicht.
+\end{itemize}}
+\beispiel{\sref{S4A1}{S4 A1}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FR:sym]{Gerade / ungerade}
+\begin{rezept}{Symmetrie bestimmen, Zerlegung}
+\rteil{Formel}
+\zeile{\text{gerade: }\hg{f}(-x)=\hg{f}(x),\qquad\text{ungerade: }\hg{f}(-x)=-\hg{f}(x)}
+\zeile{\hg{f}=\underbrace{\tfrac12\big(\hg{f}(x)+\hg{f}(-x)\big)}_{\text{gerade}}+\underbrace{\tfrac12\big(\hg{f}(x)-\hg{f}(-x)\big)}_{\text{ungerade}}}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\hg{f}(-x)$ hinschreiben und mit $\pm\hg{f}(x)$ vergleichen.
+\schritt Verkettungen: ungerade$\circ$ungerade = ungerade ($\sinh(x^3+x)$); gerade$\circ$beliebig = gerade ($\cos(\sin x)$). Produkte: g$\cdot$g = u$\cdot$u = g, g$\cdot$u = u.
+\schritt Integral über symmetrisches Intervall: ungerade $\Rightarrow0$ \lnk{R:int}{Symmetrie}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Summe gerade + ungerade (beide $\neq0$) ist weder noch: $\sin\pi x+\sin x^2$.
+\item $\mathrm{Re}\,\e^{i\sin x}=\cos(\sin x)$ ist gerade.
+\item Erwartungswert Normalverteilung: Substitution $y=x-\mu$, ungerader Teil fällt weg $\Rightarrow\mu$.
+\end{itemize}}
+\beispiel{\sref{S5A1}{S5 A1}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FR:reihe]{Fourierreihe berechnen \& Konvergenz}
+\begin{rezept}{Fourierreihe von $f$ (mit Fortsetzung)}
+\rteil{Formel}
+\zeile{\text{gerade: }\hc{b_n}=0,\ \hc{a_n}=\frac2{\hd{L}}\int_0^{\hd{L}}\hg{f}\cos\tfrac{\hb{n}\pi x}{\hd{L}}\dd x}
+\zeile{\text{ungerade: }\hc{a_n}=0,\ \hc{b_n}=\frac2{\hd{L}}\int_0^{\hd{L}}\hg{f}\sin\tfrac{\hb{n}\pi x}{\hd{L}}\dd x}
+\zeile{\text{Reihe}(x_0)=\tfrac12\big(\hg{f}(x_0^-)+\hg{f}(x_0^+)\big)\quad(\text{Dirichlet})}
+\rteil{Variablen}
+$2\hd{L}$ Periode · $\hc{a_n},\hc{b_n}$ Koeffizienten · $\hb{n}$ Frequenz.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt \textbf{Fortsetzung} festlegen und skizzieren: auf $[-\hd{L},\hd{L})$ gegeben $\Rightarrow$ $2\hd{L}$-periodisch; auf $[0,\hd{L})$ $\Rightarrow$ gerade (cos) oder ungerade (sin) wie verlangt.
+\schritt \textbf{Symmetrie} nutzen: halbe Koeffizienten fallen weg, Rest über $[0,\hd{L}]$ mal $2$.
+\schritt \textbf{Integrale} partiell \lnk{R:intlist}{fertige Integrale}; $\cos\hb{n}\pi=(-1)^{\hb{n}}$, $\sin\hb{n}\pi=0$ \lnk{R:grenz}{Werte}.
+\schritt Ist $\hg{f}$ ein trigonometrisches Polynom ($\cos^3x$, $T(x)$): nur umformen, \emph{keine} Integrale – die Reihe ist das Polynom selbst.
+\schritt \textbf{Sprungstellen} der Fortsetzung suchen; dort konvergiert die Reihe gegen den Mittelwert aus links- und rechtsseitigem Grenzwert.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Kurs: $\hc{a_0}$ ist direkt der Mittelwert ($\frac1{2\hd{L}}\int$), nicht $\frac{a_0}2$.
+\item Verschiedene Fortsetzungen (z.\,B.\ $x$ auf $[-\pi,\pi)$ vs.\ $(0,2\pi]$) geben verschiedene Reihen.
+\item $\cos\hb{a}x$ mit $\hb{a}\notin\mathbb{Z}$: Produkt$\to$Summe, Ergebnis enthält $\sin\hb{a}\pi$ \lnk{R:trig}{Trig}.
+\end{itemize}}
+\beispiel{\sref{S4A2}{S4 A2} · \sref{S5A3}{S5 A3(b)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FR:komplex]{Komplexe Fourierreihe}
+\begin{rezept}{$c_n$ berechnen, reell umrechnen}
+\rteil{Formel}
+\zeile{\hg{f}=\sum_{\hb{n}\in\mathbb{Z}}\hc{c_n}\e^{i\hb{n}x},\qquad \hc{c_n}=\frac1{2\pi}\int_{-\pi}^{\pi}\hg{f}(x)\e^{-i\hb{n}x}\dd x}
+\zeile{\hc{a_0}=\hc{c_0},\quad \hc{a_n}=\hc{c_n}+\hc{c_{-n}},\quad \hc{b_n}=i(\hc{c_n}-\hc{c_{-n}})}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\cos\hb{a}x=\frac{\e^{i\hb{a}x}+\e^{-i\hb{a}x}}2$ schreiben \lnk{R:komplex}{Euler}, dann $\int\e^{i(\hb{a}-\hb{n})x}\dd x$.
+\schritt Grenzen: $\e^{\pm i\hb{n}\pi}=(-1)^{\hb{n}}$, $\e^{i\hb{a}\pi}-\e^{-i\hb{a}\pi}=2i\sin\hb{a}\pi$.
+\schritt Umrechnen in $\hc{a_n},\hc{b_n}$ mit der Formel oben.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Reelles $\hg{f}$: $\hc{c_{-n}}=\overline{\hc{c_n}}$; gerades $\hg{f}$: $\hc{c_{-n}}=\hc{c_n}$.
+\end{itemize}}
+\beispiel{\sref{S5A3}{S5 A3(c)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FR:wert]{Reihenwert durch Einsetzen eines Punktes}
+\begin{rezept}{„Bestimme $\sum\ldots$“}
+\rteil{Formel}
+\zeile{\text{Reihe}(\ha{x_0})=\begin{cases}\hg{f}(\ha{x_0}) & \text{stetig}\\ \tfrac12\big(\hg{f}(\ha{x_0}^-)+\hg{f}(\ha{x_0}^+)\big) & \text{Sprung}\end{cases}}
+\rteil{Variablen}
+$\ha{x_0}$ Einsetzpunkt · sonst wie oben.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt \textbf{Gesuchte Summe ansehen}, Punkt $\ha{x_0}$ wählen:
+\begin{itemize}
+\item $(-1)^{\hb{n}}$ soll verschwinden/entstehen in $\cos$-Reihe $\Rightarrow$ $\ha{x_0}=\pi$ ($\cos\hb{n}\pi=(-1)^{\hb{n}}$)
+\item $\frac{(-1)^k}{2k+1}$ aus $\sin$-Reihe $\Rightarrow$ $\ha{x_0}=\frac\pi2$ ($\sin\frac{\hb{n}\pi}2=0,1,0,-1$)
+\item nur ungerade $\hb{n}$, ohne Vorzeichen $\Rightarrow$ $\ha{x_0}=0$
+\end{itemize}
+\schritt Reihe berechnen \lnk{FR:reihe}{Fourierreihe} (Fortsetzung wie verlangt).
+\schritt Stetigkeit in $\ha{x_0}$ prüfen, einsetzen, $\hc{a_0}$ mitnehmen, nach der Summe auflösen.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item An Sprungstellen \emph{Mittelwert}: $\hg{f}=x$ bei $\ha{x_0}=\pi$ gibt $0$, nicht $\pi$.
+\item Indexwechsel $\hb{n}=2k\pm1$ sauber durchführen.
+\item $\sum\frac1{n^4}$ o.\,ä.: Einsetzen reicht nicht $\Rightarrow$ \lnk{FR:pars}{Parseval}.
+\end{itemize}}
+\rteil{Bekannte Werte}
+\zwei{\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6}{\sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}}
+\zwei{\sum_{n\ge1}\frac1{(2n-1)^2}=\frac{\pi^2}8}{\sum_{n\ge0}\frac{(-1)^n}{2n+1}=\frac\pi4}
+\zwei{\sum_{n\ge1}\frac1{n^4}=\frac{\pi^4}{90}}{\frac{\pi}{\sin\hb{a}\pi}=\frac1{\hb{a}}+\sum_{n\ge1}\frac{(-1)^n2\hb{a}}{\hb{a}^2-n^2}}
+\beispiel{\sref{S5A2}{S5 A2} · \sref{S5A3}{S5 A3(d)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[FR:pars]{Parseval}
+\begin{rezept}{Summen von Quadraten}
+\rteil{Formel}
+\zeile{\int_{-\pi}^{\pi}\hg{f}^2\dd x=2\pi\sum_{\hb{n}\in\mathbb{Z}}|\hc{c_n}|^2=2\pi\hc{a_0}^2+\pi\sum_{\hb{n}\ge1}(\hc{a_n}^2+\hc{b_n}^2)}
+\zeile{\int_{-\pi}^{\pi}\e^{i\hd{m}x}\e^{-i\hb{n}x}\dd x=2\pi\,\delta_{\hd{m}\hb{n}}}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Fourierreihe von $\hg{f}$ besorgen (oft aus früherer Aufgabe, z.\,B.\ $x^2$).
+\schritt Linke Seite $\int\hg{f}^2$ direkt rechnen.
+\schritt Rechte Seite: Koeffizienten quadrieren, einsetzen, nach der gesuchten Summe auflösen.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Faktoren: $2\pi$ bei $\hc{a_0}^2$, nur $\pi$ bei $\hc{a_n}^2+\hc{b_n}^2$.
+\item Summe mit $\cos^2$ statt $\sin^2$: $\sin^2+\cos^2=1$ und $\sum\frac1{n^2}=\frac{\pi^2}6$ nutzen.
+\end{itemize}}
+\beispiel{\sref{S6A1}{S6 A1}}
+\end{rezept}

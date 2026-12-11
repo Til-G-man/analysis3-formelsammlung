@@ -1,0 +1,126 @@
+% ===================== T3 WELLENGLEICHUNG =====================
+\thema{T3 Wellengleichung}{cWel}{T3}
+
+\begin{grundformel}
+\zeile{\hf{u}_{tt}=\he{c}^2\hf{u}_{xx}\qquad(\text{Serie 10: }\he{a}\text{ statt }\he{c})}
+\zeile{\hf{u}=\sum_{\hb{n}}\sin\tfrac{\hb{n}\pi x}{\hd{L}}\Big(\hc{B_n}\cos\tfrac{\he{c}\hb{n}\pi t}{\hd{L}}+\hc{B_n^*}\sin\tfrac{\he{c}\hb{n}\pi t}{\hd{L}}\Big)}
+\zeile{\hf{u}=\tfrac12\big[\hg{f}(x+\he{c}t)+\hg{f}(x-\he{c}t)\big]+\frac1{2\he{c}}\int_{x-\he{c}t}^{x+\he{c}t}\hh{g}(s)\dd s}
+\zeile{E(t)=\tfrac12\int\big(\hf{u}_t^2+\he{c}^2\hf{u}_x^2\big)\dd x=\text{konst.}}
+\end{grundformel}
+
+% ------------------------------------------------------------------
+\abschnitt[WEL:sep]{Schwingende Saite: Separation auf $[0,L]$}
+\begin{rezept}{Welle mit festen Enden}
+\rteil{Formel}
+\zeile{\hf{u}_{tt}=\he{c}^2\hf{u}_{xx}}
+\zeile{\hf{u}(0,t)=\hf{u}(\hd{L},t)=0}
+\zeile{\hf{u}(x,0)=\hg{f}}
+\zeile{\hf{u}_t(x,0)=\hh{g}}
+\zeile{\hf{u}=\sum_{\hb{n}\ge1}\sin\frac{\hb{n}\pi x}{\hd{L}}\Big(\hc{B_n}\cos\omega_{\hb{n}}t+\hc{B_n^*}\sin\omega_{\hb{n}}t\Big)}
+\zeile{\omega_{\hb{n}}=\frac{\he{c}\hb{n}\pi}{\hd{L}}}
+\zeile{\hc{B_n}=\frac2{\hd{L}}\int_0^{\hd{L}}\hg{f}\sin\frac{\hb{n}\pi x}{\hd{L}}\dd x}
+\zeile{\hc{B_n^*}=\frac{2}{\omega_{\hb{n}}\hd{L}}\int_0^{\hd{L}}\hh{g}\sin\frac{\hb{n}\pi x}{\hd{L}}\dd x}
+\rteil{Variablen}
+$\hf{u}$ Auslenkung · $\he{c}$ Wellengeschwindigkeit · $\hd{L}$ Saitenlänge · $\hg{f}$ Anfangsauslenkung · $\hh{g}$ Anfangsgeschwindigkeit · $\omega_{\hb{n}}$ Eigenfrequenzen.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Separieren $\hf{u}=XT$: $X''+\ha{\lambda}X=0$, $X(0)=X(\hd{L})=0$ $\Rightarrow$ $X_{\hb{n}}=\sin\frac{\hb{n}\pi x}{\hd{L}}$; $T''+\he{c}^2\ha{\lambda_n}T=0$ $\Rightarrow$ $\cos$, $\sin$.
+\schritt $\hc{B_n}$ aus $\hf{u}(x,0)=\hg{f}$: Sinusreihe von $\hg{f}$ (oft nur vergleichen).
+\schritt $\hc{B_n^*}$ aus $\hf{u}_t(x,0)=\hh{g}$: Ableiten nach $t$ gibt Faktor $\omega_{\hb{n}}$; also $\omega_{\hb{n}}\hc{B_n^*}$ = Sinuskoeffizient von $\hh{g}$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Faktor $\omega_{\hb{n}}$ bei $\hc{B_n^*}$ nicht vergessen (bei $\hf{u}_{tt}=4\hf{u}_{xx}$: $\he{c}=\he{2}$, $\omega_{\hb{n}}=2\hb{n}$).
+\item $\hh{g}=0$ $\Rightarrow$ alle $\hc{B_n^*}=0$ (nur $\cos$).
+\item Neumann-Enden ($\hf{u}_x=0$): $\cos\frac{\hb{n}\pi x}{\hd{L}}$ und Term $\hc{B_0}+\hc{B_0^*}t$ für $\hb{n}=0$.
+\end{itemize}}
+\beispiel{\sref{S10A1}{S10 A1(a)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[WEL:inhom]{Inhomogene Randbedingungen}
+\begin{rezept}{Ränder $u(0,t)=\alpha$, $u(L,t)=\beta$ (Welle oder Wärme)}
+\rteil{Formel}
+\zeile{\hf{u}=h(x)+v(x,t),\qquad h''=0,\ h(0)=\ha{\alpha},\ h(\hd{L})=\hd{\beta}}
+\zeile{h(x)=\ha{\alpha}+\frac{\hd{\beta}-\ha{\alpha}}{\hd{L}}\,x}
+\rteil{Variablen}
+$h$ stationäre Lösung (Gerade zwischen den Randwerten) · $v$ Rest mit Rändern $0$ · $\ha{\alpha},\hd{\beta}$ Randwerte.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $h$ als Gerade durch $(0,\ha{\alpha})$ und $(\hd{L},\hd{\beta})$ aufstellen \lnk{R:gerade}{Geradengl.}
+\schritt Neues Problem für $v=\hf{u}-h$: gleiche PDE (weil $h''=0$), Ränder $0$, Anfangswert $v(x,0)=\hg{f}(x)-h(x)$, $v_t(x,0)=\hh{g}(x)$ (unverändert).
+\schritt $v$ mit Separation lösen \lnk{WEL:sep}{Welle} bzw.\ \lnk{SEP:dir}{Wärme}.
+\schritt $\hf{u}=h+v$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Nur $\hf{u}(x,0)$ ändert sich, $\hf{u}_t(x,0)$ nicht ($h$ hängt nicht von $t$ ab).
+\item Oft ist $\hg{f}-h$ schon eine reine Sinus-Summe: dann nur vergleichen.
+\item Wärme: $\lim_{t\to\infty}\hf{u}=h(x)$.
+\end{itemize}}
+\beispiel{\sref{S3A2}{S3 A2}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[WEL:dal]{d'Alembert-Formel}
+\begin{rezept}{Welle auf $\mathbb{R}$ (oder $[0,L]$ mit Fortsetzung)}
+\rteil{Formel}
+\zeile{\hf{u}(x,t)=\frac12\big[\hg{f}(x+\he{c}t)+\hg{f}(x-\he{c}t)\big]+\frac1{2\he{c}}\int_{x-\he{c}t}^{x+\he{c}t}\hh{g}(s)\dd s}
+\rteil{Variablen}
+$\hg{f}=\hf{u}(x,0)$ Anfangsauslenkung · $\hh{g}=\hf{u}_t(x,0)$ Anfangsgeschwindigkeit · $\he{c}$ Geschwindigkeit · $x\pm\he{c}t$ Charakteristiken.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\hg{f}$, $\hh{g}$ und $\he{c}$ ablesen ($\hf{u}_{tt}=\he{c}^2\hf{u}_{xx}$!).
+\schritt $\hg{f}(x\pm\he{c}t)$ einsetzen.
+\schritt Stammfunktion von $\hh{g}$ bestimmen \lnk{R:intlist}{Integrale}, Grenzen $x\pm\he{c}t$ einsetzen.
+\schritt Punktwert / Grenzwert $t\to\infty$: einsetzen bzw.\ Grenzwert jedes Terms.
+\schritt \textbf{Auf $[0,\hd{L}]$ mit $\hf{u}=0$ am Rand:} $\hg{f}$, $\hh{g}$ \emph{ungerade} und $2\hd{L}$-periodisch fortsetzen, dann d'Alembert; bei $\sin\frac{\pi x}{\hd{L}}$ ist die Fortsetzung automatisch.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Faktor $\frac1{2\he{c}}$ vor dem Integral, nicht $\frac12$.
+\item Summenformel zum Vereinfachen: $\sin(A+B)+\sin(A-B)=2\sin A\cos B$ \lnk{R:trig}{Trig}.
+\item Wert in $(x_0,t_0)$ hängt nur von Daten in $[x_0-\he{c}t_0,\ x_0+\he{c}t_0]$ ab.
+\end{itemize}}
+\beispiel{\sref{S10A1}{S10 A1(b,c)} · \sref{S10A2}{S10 A2(a)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[WEL:energ]{Energie der Welle}
+\begin{rezept}{Energie, kinetisch/potenziell}
+\rteil{Formel}
+\zeile{E(t)=\frac12\int_{-\infty}^{\infty}\big(\hf{u}_t^2+\he{c}^2\hf{u}_x^2\big)\dd x=K(t)+P(t)}
+\zeile{E(0)=\frac12\int\big(\hh{g}^2+\he{c}^2(\hg{f}')^2\big)\dd x}
+\zeile{\hf{u}=F(x+\he{c}t)+G(x-\he{c}t)\ \Rightarrow\ \hf{u}_t^2-\he{c}^2\hf{u}_x^2=-4\he{c}^2F'G'}
+\rteil{Variablen}
+$K=\frac12\int\hf{u}_t^2$ kinetisch · $P=\frac{\he{c}^2}2\int\hf{u}_x^2$ potenziell.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Energie ist erhalten: $E(t)=E(0)$ direkt aus $\hg{f}$, $\hh{g}$ berechnen.
+\schritt Gauss-Integrale: $\int x^2\e^{-2x^2}\dd x=\frac{\sqrt\pi}{4\sqrt2}$ \lnk{R:uneig}{uneigentl.\ Int.}
+\schritt $K-P$: Lösung als $F(x+\he{c}t)+G(x-\he{c}t)$ schreiben, Formel oben; das Integral enthält $\e^{-2\he{c}^2t^2}$ $\Rightarrow$ $K-P\to0$ (Gleichverteilung).
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Energie hängt nicht von $t$ ab – nie über $\hf{u}(x,t)$ rechnen, wenn $E(0)$ reicht.
+\item Substitution $y=\sqrt2x$ für $\e^{-2x^2}$.
+\end{itemize}}
+\beispiel{\sref{S10A2}{S10 A2(b–d)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[WEL:3d]{3D-Welle mit radialen Daten}
+\begin{rezept}{Trick $w=r\,v$}
+\rteil{Formel}
+\zeile{\Delta\hf{u}=v_{rr}+\frac2rv_r=\frac1r(rv)_{rr}\quad(\hf{u}=v(r,t))}
+\zeile{\hh{w}=r\,v:\quad \hh{w}_{tt}=\he{c}^2\hh{w}_{rr},\quad \hh{w}(0,t)=0}
+\rteil{Variablen}
+$r=|x|$ · $v$ radiale Lösung · $\hh{w}=rv$ · Anfangsdaten $\hh{w}(r,0)=r\hg{\varphi}(r)$, $\hh{w}_t(r,0)=r\hh{\psi}(r)$.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\hh{w}=rv$ einführen $\Rightarrow$ 1D-Welle auf $r>0$ mit $\hh{w}(0,t)=0$.
+\schritt Daten $r\hg{\varphi}$, $r\hh{\psi}$ ungerade fortsetzen, \lnk{WEL:dal}{d'Alembert}.
+\schritt $r\ge\he{c}t$: Formel direkt; $r<\he{c}t$: $\hh{w}=\frac12\big[(r+\he{c}t)\hg{\varphi}(r+\he{c}t)-(\he{c}t-r)\hg{\varphi}(\he{c}t-r)\big]+\frac1{2\he{c}}\int_{\he{c}t-r}^{\he{c}t+r}s\hh{\psi}(s)\dd s$.
+\schritt $\hf{u}=\hh{w}/r$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Bei $r<\he{c}t$ hebt sich der Integralteil über $[r-\he{c}t,\he{c}t-r]$ weg (ungerade).
+\end{itemize}}
+\beispiel{\sref{S10A3}{S10 A3}}
+\end{rezept}

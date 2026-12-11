@@ -1,0 +1,102 @@
+% ===================== WEGFINDER (Seite 1) =====================
+\phantomsection\label{nav}
+\begin{multicols*}{4}
+
+\abschnitt{Inhalt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\textcolor{cPDE}{\rule{6pt}{6pt}} & \hyperref[T1]{T1 PDE-Grundlagen} & \pageref*{T1}\\
+\textcolor{cSep}{\rule{6pt}{6pt}} & \hyperref[T2]{T2 Separation: Wärme \& Laplace-Gl.} & \pageref*{T2}\\
+\textcolor{cWel}{\rule{6pt}{6pt}} & \hyperref[T3]{T3 Wellengleichung, d'Alembert} & \pageref*{T3}\\
+\textcolor{cFR}{\rule{6pt}{6pt}}  & \hyperref[T4]{T4 Fourierreihen} & \pageref*{T4}\\
+\textcolor{cFT}{\rule{6pt}{6pt}}  & \hyperref[T5]{T5 Fourier-Integral \& -Transformation} & \pageref*{T5}\\
+\textcolor{cLT}{\rule{6pt}{6pt}}  & \hyperref[T6]{T6 Laplacetransformation} & \pageref*{T6}\\
+\textcolor{cWzg}{\rule{6pt}{6pt}} & \hyperref[T7]{T7 Werkzeuge (Serie 0)} & \pageref*{T7}\\
+\textcolor{cNav}{\rule{6pt}{6pt}} & \hyperref[AUFG]{Serienaufgaben (nach Themen)} & \pageref*{AUFG}\\
+\textcolor{cReg}{\rule{6pt}{6pt}} & \hyperref[R]{Regelsammlung (Brüche, Exp, Trig, $\mathbb{C}$, Integrale …)} & \pageref*{R}\\
+\end{tabularx}
+\renewcommand{\arraystretch}{1.15}
+
+\abschnitt{Kochrezept: Was verlangt die Aufgabe?}
+{\footnotesize Aufgabentyp suchen $\to$ Rezept (Nummer, Seite) $\to$ dort Formel, Variablen, Vorgehen, Fallen und Link zur Beispielaufgabe.}
+\begingroup\RaggedRight
+\gruppe{cPDE}{T1 PDE-Grundlagen}
+\begin{itemize}
+\item Ordnung / linear / homogen / Typ \gehe{cPDE}{PDE:klass}{}
+\item „Zeige, dass $\hf{u}$ die PDE löst“ \gehe{cPDE}{PDE:verif}{}
+\item $\nabla$, Hesse, $\Delta$, div, curl \gehe{cPDE}{PDE:ops}{} \quad Euler-Gl. \gehe{cPDE}{PDE:euler}{}
+\end{itemize}
+\gruppe{cSep}{T2 Separation}
+\begin{itemize}
+\item $\hf{u}_t=\he{c}^2\hf{u}_{xx}$, $\hf{u}=0$ am Rand \gehe{cSep}{SEP:dir}{} \quad $\hf{u}_x=0$ (isoliert) \gehe{cSep}{SEP:neu}{}
+\item $\Delta\hf{u}=0$ auf Rechteck \gehe{cSep}{SEP:recht}{} \quad auf Kreisscheibe \gehe{cSep}{SEP:kreis}{}
+\end{itemize}
+\gruppe{cWel}{T3 Welle}
+\begin{itemize}
+\item $\hf{u}_{tt}=\he{c}^2\hf{u}_{xx}$ auf $[0,L]$ \gehe{cWel}{WEL:sep}{} \quad Ränder $\neq0$ \gehe{cWel}{WEL:inhom}{}
+\item auf $\mathbb{R}$ / d'Alembert \gehe{cWel}{WEL:dal}{} \quad Energie \gehe{cWel}{WEL:energ}{} \quad 3D radial \gehe{cWel}{WEL:3d}{}
+\end{itemize}
+\gruppe{cFR}{T4 Fourierreihen}
+\begin{itemize}
+\item periodisch? Periode? \gehe{cFR}{FR:per}{} \quad gerade/ungerade \gehe{cFR}{FR:sym}{}
+\item „Fourierreihe von …“, Sprungstellen \gehe{cFR}{FR:reihe}{} \quad komplex \gehe{cFR}{FR:komplex}{}
+\item „Bestimme $\sum\ldots$“ \gehe{cFR}{FR:wert}{} \quad $\sum\frac1{n^4}$, Parseval \gehe{cFR}{FR:pars}{}
+\end{itemize}
+\gruppe{cFT}{T5 Fourier-Integral \& FT}
+\begin{itemize}
+\item Fourier-Integral, $\int_0^\infty\frac{\cos tx}{\beta^2+t^2}$, Integralgleichung \gehe{cFT}{FT:int}{}
+\item $\hat{\hg{f}}$ berechnen \gehe{cFT}{FT:ber}{} \quad $\hg{f}$ aus $\hat{\hg{f}}$ \gehe{cFT}{FT:inv}{} \quad Abtastung \gehe{cFT}{FT:nyq}{}
+\end{itemize}
+\gruppe{cLT}{T6 Laplacetransformation}
+\begin{itemize}
+\item $\Lap$ von $t^{\hc{n}}$, $\e^{\ha{a}t}\cos\hb{\omega}t$ \gehe{cLT}{LT:s2}{} \quad mit Definition/Taylor \gehe{cLT}{LT:s3}{}
+\item Graph, stückweise, $H(t-\ha{a})$ \gehe{cLT}{LT:s4}{} \quad $t\cdot\hg{f}(t)$ \gehe{cLT}{LT:s5}{}
+\item $\Gamma$, $\sqrt t$ \gehe{cLT}{LT:s6}{} \quad periodisch \gehe{cLT}{LT:s7}{} \quad $\Lapinv$ \gehe{cLT}{LT:s8}{}
+\item AWP \gehe{cLT}{LT:s9}{} \quad System \gehe{cLT}{LT:s10}{} \quad $t\,\hf{y}$ \gehe{cLT}{LT:s11}{} \quad $\delta$ \gehe{cLT}{LT:s12}{}
+\item Faltung, Integralgleichung \gehe{cLT}{LT:s13}{}
+\end{itemize}
+\gruppe{cWzg}{T7 Werkzeuge}
+\begin{itemize}
+\item Trig-Integrale \gehe{cWzg}{WZG:trig}{} \quad PBZ \gehe{cWzg}{WZG:pbz}{} \quad ODE \gehe{cWzg}{WZG:ode}{} \quad Vandermonde \gehe{cWzg}{WZG:vdm}{}
+\end{itemize}
+\gruppe{cReg}{Regelsammlung}
+\begin{itemize}
+\item Trig \gehe{cReg}{R:trig}{} \quad $\mathbb{C}$ \gehe{cReg}{R:komplex}{} \quad Gerade \gehe{cReg}{R:gerade}{} \quad Integrale \gehe{cReg}{R:intlist}{}
+\end{itemize}
+\endgroup
+
+\columnbreak
+\abschnitt{Serien-Index (Klick → Aufgabe mit Lösungsweg)}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{S0} & \sref{S0A1}{A1 Trig/Orthog.} · \sref{S0A2}{A2 PBZ} · \sref{S0A3}{A3 ODE} · \sref{S0A4}{A4 Vandermonde}\\
+\textbf{S1} & \sref{S1A1}{A1 Klassifikation} · \sref{S1A2}{A2 Lösungen prüfen}\\
+\textbf{S2} & \sref{S2A1}{A1 Operatoren} · \sref{S2A2}{A2 Laplace Rechteck} · \sref{S2A3}{A3 Euler-Gl.}\\
+\textbf{S3} & \sref{S3A1}{A1 Wärme Neumann} · \sref{S3A2}{A2 Welle inhom.\ RB} · \sref{S3A3}{A3 Laplace 2 Seiten}\\
+\textbf{S4} & \sref{S4A1}{A1 Periodizität} · \sref{S4A2}{A2 Fourierreihe von $x$}\\
+\textbf{S5} & \sref{S5A1}{A1 gerade/ungerade} · \sref{S5A2}{A2 Reihenwerte} · \sref{S5A3}{A3 $\cos(ax)$}\\
+\textbf{S6} & \sref{S6A1}{A1 Parseval} · \sref{S6A2}{A2 Fourier-Integral} · \sref{S6A3}{A3 FT}\\
+\textbf{S7} & \sref{S7A1}{A1 FT $\e^{-a|x|}$} · \sref{S7A2}{A2 Faltungen} · \sref{S7A3}{A3 Wärme Dirichlet} · \sref{S7A4}{A4 Nyquist}\\
+\textbf{S8} & \sref{S8A1a}{A1 $\Lap$ berechnen} · \sref{S8A2}{A2 $\Gamma$, Gauss}\\
+\textbf{S9} & \sref{S9A1a}{A1 Regeln} · \sref{S9A2a}{A2 $\Lapinv$} · \sref{S9A3a}{A3 ODE/System} · \sref{S9A4a}{A4 Airy, $\delta$}\\
+\textbf{S10} & \sref{S10A1}{A1 Welle: Sep.\ = d'Alembert} · \sref{S10A2}{A2 Energie} · \sref{S10A3}{A3 3D radial}\\
+\textbf{S12} & \sref{S12A1}{A1 Kreisscheibe} \ {\footnotesize(A2, A3 laut Blatt nicht prüfungsrelevant)}\\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.15}
+{\footnotesize Hochgestellt: Seite. Aufgaben stehen gesammelt im Teil \hyperref[AUFG]{Serienaufgaben}.}
+
+\abschnitt{Legende}
+\begin{rezept}{Kochrezept (je Aufgabentyp)}\rteil{Formel}\rteil{Variablen}\rteil{Lösen}\achtung{Fallen, Sonderfälle}\beispiel{Link zur Serienaufgabe}\end{rezept}
+\begin{falle}Typischer Fehler\end{falle}
+\begin{grundformel}[Blaue Box]Grundformeln eines Themas\end{grundformel}
+\textbf{Farben} (gleiche Rolle = gleiche Farbe):\\
+$\ha{a}$ Verschiebung/Stelle/Rate · $\hb{\omega}$ Frequenz · $\hc{n}$ Potenz/Steigung · $\hd{b},\hd{T}$ 2.\ Stelle/Periode · $\he{k}$ Höhe/Konstante · $\hf{y}$ gesuchte Funktion · $\hg{f}$ gegebene Funktion · $\hh{g}$ 2.\ Funktion/Kern
+\begin{serie}{legendeS}{Serie x · Ay}{Aufgabe (Farbe = Thema)}{\footnotesize Rezept: $\triangleright$ zurück}\par\aufgabe{Aufgabenstellung}\weg\ Schritte, dann Ergebnis.\end{serie}
+
+\columnbreak
+\abschnitt{Detail-Inhalt (klickbar)}
+\vspace{-8pt}
+\tableofcontents\thispagestyle{fancy}
+\end{multicols*}

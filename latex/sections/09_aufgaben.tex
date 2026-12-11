@@ -1,0 +1,582 @@
+% ===================== SERIENAUFGABEN (nach Themen, in Themenfarben) =====================
+\thema{Serienaufgaben}{cNav}{AUFG}
+{\footnotesize Jede Aufgabe: Aufgabenstellung (gekürzt), Rezept-Schritte, Ergebnis. Farbe = Thema; „Rezept: $\triangleright$“ führt zurück zum Kochrezept.}
+
+% ------------------------------------------------------------------
+\aufgthema{cPDE}{T1 PDE-Grundlagen}{AUFG:T1}
+\begin{serie}{S1A1}{S1 · A1}{PDEs klassifizieren}
+\zumrezept{PDE:klass}
+\aufgabe{Für 9 PDEs Ordnung, linear, homogen und Typ bestimmen ($Au_{\alpha\alpha}+2Bu_{\alpha\beta}+Cu_{\beta\beta}=F$, $AC-B^2$), z.\,B.\ (a3) $u_{tt}+u_t=4u_{xx}+\sin x$, (a4) $u_{xx}+4u_{xy}+5u_{yy}+xu_x=0$, (a9) $u_{xx}+xu_{yy}=0$.}
+\weg\begin{enumerate}
+\item (a3) umstellen: $\ha{4}\hf{u}_{xx}+\hd{(-1)}\hf{u}_{tt}=\hf{u}_t-\sin x$; $\sin x$ ohne $\hf{u}$ $\Rightarrow$ inhomogen; $\ha{4}\cdot\hd{(-1)}-\hc{0}^2=-4<0$.
+\item (a4) $2\hc{B}=4\Rightarrow\hc{B}=\hc{2}$: $\ha{1}\cdot\hd{5}-\hc{2}^2=1>0$; $x\hf{u}_x$ bleibt linear.
+\item (a9) $\ha{1}\cdot\hd{x}-\hc{0}^2=x$ $\Rightarrow$ Typ hängt vom Gebiet ab.
+\item Übrige analog; Sonderfälle: $\hf{u}\hf{u}_x$, $(\hf{u}_{xx})^2$ nichtlinear; $\hf{u}_{xxx}$ Ordnung 3 (kein Typ).
+\end{enumerate}
+\ergebnis{\text{(a3) hyperbolisch, inhomogen}\qquad\text{(a4) elliptisch}}
+\ergebnis{\text{(a9) }x>0\text{ ellipt.},\ x=0\text{ parab.},\ x<0\text{ hyperb.}}
+\end{serie}
+
+\begin{serie}{S1A2}{S1 · A2}{Lösungen verifizieren}
+\zumrezept{PDE:verif}
+\aufgabe{Nachrechnen, dass die Funktionen die PDEs lösen, z.\,B.\ $u=f(x-2t)$ löst $u_t+2u_x=0$; $u=\e^{-4t}\sin2x+\e^{-9t}\cos3x$ löst $u_t=u_{xx}$; $u=\log(x^2+y^2)$ löst $\Delta u=0$ – in $(0,0)$ fortsetzbar?}
+\weg\begin{enumerate}
+\item $\hf{u}=\hg{f}(\xi)$, $\xi=x-\hb{2}t$: $\hf{u}_t=-\hb{2}\hg{f}'$, $\hf{u}_x=\hg{f}'$ $\Rightarrow$ $\hf{u}_t+2\hf{u}_x=0$.
+\item $\hf{u}_t=-4\e^{-4t}\sin2x-9\e^{-9t}\cos3x=\hf{u}_{xx}$ (jede Mode: $-\hb{n}^2$ aus $\partial_t$ und $\partial_{xx}$).
+\item $\hf{u}_{xx}=\frac{2(y^2-x^2)}{(x^2+y^2)^2}$, $\hf{u}_{yy}=\frac{2(x^2-y^2)}{(x^2+y^2)^2}$ $\Rightarrow$ Summe $0$.
+\end{enumerate}
+\ergebnis{\log(x^2+y^2)\to-\infty\ \Rightarrow\ \text{nicht fortsetzbar}}
+\end{serie}
+
+\begin{serie}{S2A1}{S2 · A1}{Differentialoperatoren}
+\zumrezept{PDE:ops}
+\aufgabe{(a,b) $f=x^2y+3y^2$: $\nabla f$, $Hf$, $\Delta f$, auch in $(1,-1)$. (c) $g=\e^x\cos y$: $\nabla g$, $\Delta g$. (d) $F=(xy,yz,zx)$: div, curl.}
+\weg\begin{enumerate}
+\item $\hg{f}_x=2xy$, $\hg{f}_y=x^2+6y$, $\hg{f}_{xx}=2y$, $\hg{f}_{xy}=2x$, $\hg{f}_{yy}=6$.
+\item $\Delta\e^x\cos y=\e^x\cos y-\e^x\cos y=0$ (harmonisch).
+\item div: $\partial_x(xy)+\partial_y(yz)+\partial_z(zx)$; curl komponentenweise.
+\end{enumerate}
+\ergebnis{\nabla\hg{f}=\begin{pmatrix}2xy\\x^2+6y\end{pmatrix},\ H\hg{f}=\begin{pmatrix}2y&2x\\2x&6\end{pmatrix},\ \Delta\hg{f}=2y+6}
+\ergebnis{(1,-1):\ \nabla\hg{f}=(-2,-5),\ \Delta\hg{f}=4;\quad \Delta g=0}
+\ergebnis{\operatorname{div}\hh{F}=x+y+z,\qquad \operatorname{curl}\hh{F}=(-y,-z,-x)}
+\end{serie}
+
+\begin{serie}{S2A3}{S2 · A3}{2D-Euler-Gleichung}
+\zumrezept{PDE:euler}
+\aufgabe{$v=\big(1+\sin(x-t)\cos y,\ -\cos(x-t)\sin y\big)$, $p=\frac{\cos(2(x-t))+\cos2y}4$. Löst $(v,p)$ die Euler-Gleichung? Vorticity $\omega$ und $\partial_t\omega+v\cdot\nabla\omega$.}
+\weg\begin{enumerate}
+\item $\operatorname{div}\hf{v}=\cos(x-t)\cos y-\cos(x-t)\cos y=0$.
+\item $\partial_t\hf{v}+(\hf{v}\cdot\nabla)\hf{v}=\big(\tfrac12\sin2(x-t),\ \tfrac12\sin2y\big)=-\nabla\hg{p}$.
+\item $\hh{\omega}=\partial_x\hf{v}_2-\partial_y\hf{v}_1=2\sin(x-t)\sin y$, einsetzen.
+\end{enumerate}
+\ergebnis{\text{Ja, Lösung};}
+\ergebnis{\hh{\omega}=2\sin(x-t)\sin y}
+\ergebnis{\partial_t\hh{\omega}+\hf{v}\cdot\nabla\hh{\omega}=0}
+\end{serie}
+
+% ------------------------------------------------------------------
+\aufgthema{cSep}{T2 Separation: Wärme \& Laplace-Gl.}{AUFG:T2}
+\begin{serie}{S7A3}{S7 · A3}{Wärme, Dirichlet}
+\zumrezept{SEP:dir}
+\aufgabe{$u_t=u_{xx}$, $0<x<\pi$, $u(0,t)=u(\pi,t)=0$, $u(x,0)=x(\pi-x)$. Mit Separation und Fourierreihe lösen.}
+\weg\begin{enumerate}
+\item $\he{c}=\he{1}$, $\hd{L}=\hd{\pi}$: $\hf{u}=\sum\hc{b_n}\e^{-\hb{n}^2t}\sin\hb{n}x$.
+\item $\hc{b_n}=\frac2\pi\int_0^\pi x(\pi-x)\sin\hb{n}x\dd x=\frac{4(1-(-1)^{\hb{n}})}{\pi\hb{n}^3}$ \lnk{R:intlist}{Integrale}.
+\item Nur ungerade $\hb{n}=2k-1$: $\hc{b_n}=\frac{8}{\pi\hb{n}^3}$.
+\end{enumerate}
+\ergebnis{\hf{u}(x,t)=\frac8\pi\sum_{k\ge1}\frac{\e^{-(2k-1)^2t}\sin((2k-1)x)}{(2k-1)^3}}
+\end{serie}
+
+\begin{serie}{S3A1}{S3 · A1}{Wärme, isolierte Enden}
+\zumrezept{SEP:neu}
+\aufgabe{$u_t=u_{xx}$ auf $0<x<\pi$, $u_x(0,t)=u_x(\pi,t)=0$, $u(x,0)=3+2\cos x-\cos(2x)$. ODEs für $X,T$; Lösung; mittlere Temperatur $\frac1\pi\int_0^\pi u\dd x$ und $\lim_{t\to\infty}u$.}
+\weg\begin{enumerate}
+\item $\he{c}=\he{1}$, $\hd{L}=\hd{\pi}$: $X''-\alpha X=0$, $X'(0)=X'(\pi)=0$; $T'=\alpha T$.
+\item Neumann $\Rightarrow$ $X_{\hb{n}}=\cos\hb{n}x$, $\hb{n}\ge0$; $T_{\hb{n}}=\e^{-\hb{n}^2t}$.
+\item Vergleich mit $\hg{f}=\hc{3}+\hc{2}\cos\hb{1}x\hc{-1}\cos\hb{2}x$: $\hc{a_0}=\hc{3}$, $\hc{a_1}=\hc{2}$, $\hc{a_2}=\hc{-1}$.
+\item Mittelwert $=\hc{a_0}$, Grenzwert $=\hc{a_0}$.
+\end{enumerate}
+\ergebnis{\hf{u}=\hc{3}+\hc{2}\e^{-\hb{1}^2t}\cos\hb{1}x\hc{-1}\,\e^{-\hb{2}^2t}\cos\hb{2}x}
+\ergebnis{\bar u=\lim_{t\to\infty}\hf{u}=\hc{3}}
+\end{serie}
+
+\begin{serie}{S2A2}{S2 · A2}{Laplace auf Rechteck, eine Seite}
+\zumrezept{SEP:recht}
+\aufgabe{$\Delta u=0$ auf $(0,\pi)\times(0,1)$, $u=0$ auf drei Seiten, $u(x,1)=2\sin x-\sin2x$. Separation, $A_n$, $u(\frac\pi2,\frac12)$.}
+\weg\begin{enumerate}
+\item Gegeben: $\hd{L}=\hd{\pi}$, $\he{H}=\he{1}$, Daten oben $\hg{f}=\hc{2}\sin\hb{1}x\hc{-1}\sin\hb{2}x$. Nur eine Seite, kein Aufteilen.
+\item Null-Ränder: $X(0)=X(\hd{\pi})=0\Rightarrow\sin\hb{n}x$; $Y(0)=0\Rightarrow\sinh\hb{n}y$.
+\item Formel \textcircled{\scriptsize 1} mit $\hd{L}=\hd{\pi}$: $\hf{u}=\sum\hc{A_n}\sin\hb{n}x\,\frac{\sinh\hb{n}y}{\sinh\hb{n}}$.
+\item Daten-Rand $y=\he{1}$ (Bruch $=1$): $\sum\hc{A_n}\sin\hb{n}x\overset!=\hc{2}\sin\hb{1}x\hc{-1}\sin\hb{2}x$ $\Rightarrow$ $\hc{A_1}=\hc{2}$, $\hc{A_2}=\hc{-1}$, sonst $0$ (ablesen, kein Integral).
+\item Punkt: $\sin\frac{\hb{2}\pi}2=0$ $\Rightarrow$ nur $\hb{n}=1$ bleibt.
+\item Probe: $y=0$: $\sinh0=0$ $\checkmark$; $x=0,\pi$: $\sin=0$ $\checkmark$; $y=1$: Bruch $=1\Rightarrow\hg{f}$ $\checkmark$.
+\end{enumerate}
+\ergebnis{\hf{u}=\hc{2}\sin\hb{1}x\,\frac{\sinh\hb{1}y}{\sinh1}\hc{-}\sin\hb{2}x\,\frac{\sinh\hb{2}y}{\sinh2}}
+\ergebnis{\hf{u}(\tfrac\pi2,\tfrac12)=\frac{\hc{2}\sinh\frac12}{\sinh1}}
+\end{serie}
+
+\begin{serie}{S3A3}{S3 · A3}{Laplace auf Quadrat, zwei Seiten}
+\zumrezept{SEP:recht}
+\aufgabe{$\Delta u=0$ auf $(0,\pi)^2$, $u(\pi,y)=\sin y$, $u(x,0)=2\sin x-\sin2x$, sonst $0$. Zerlegen $u=v+w$, jeweils separieren.}
+\weg\begin{enumerate}
+\item $v$: Daten unten ($y=0$), oben $0$ $\Rightarrow$ $\sinh(\hb{n}(\pi-y))$; $w$: Daten rechts ($x=\pi$) $\Rightarrow$ $\sin\hb{n}y\sinh\hb{n}x$.
+\item Koeffizienten vergleichen, durch $\sinh(\hb{n}\pi)$ normieren.
+\end{enumerate}
+\ergebnis{v=\frac{2\sin x\sinh(\pi-y)}{\sinh\pi}-\frac{\sin2x\sinh(2(\pi-y))}{\sinh2\pi}}
+\ergebnis{w=\frac{\sin y\sinh x}{\sinh\pi}}
+\ergebnis{\hf{u}=v+w}
+\end{serie}
+
+\begin{serie}{S12A1}{S12 · A1}{Dirichlet-Problem auf der Kreisscheibe}
+\zumrezept{SEP:kreis}
+\aufgabe{$\Delta u=0$ in $B_R(0)$, $u=f$ auf $\partial B_R$. Lösen und kartesisch angeben für (a) $f=x^2-y$, (b) $f=y^3+3x^2y^2$, (c) $f=\e^x\cos y$.}
+\weg\begin{enumerate}
+\item (a) $x^2=\hd{R}^2\frac{1+\cos2\theta}2$, $y=\hd{R}\sin\theta$ $\Rightarrow$ $\hf{u}=\frac{\hd{R}^2}2+\frac{r^2}2\cos2\theta-r\sin\theta$.
+\item (b) $\sin^3\theta=\frac{3\sin\theta-\sin3\theta}4$, $\cos^2\theta\sin^2\theta=\frac{1-\cos4\theta}8$; jede Mode mit $(r/\hd{R})^{\hb{n}}$.
+\item (c) $\e^x\cos y=\mathrm{Re}\,\e^{x+iy}$ ist schon harmonisch (Potenzreihe: $\sum\frac{\hd{R}^{\hb{n}}\cos\hb{n}\theta}{\hb{n}!}\to\sum\frac{r^{\hb{n}}\cos\hb{n}\theta}{\hb{n}!}$).
+\end{enumerate}
+\ergebnis{\text{(a) }\hf{u}=\tfrac{\hd{R}^2}2+\tfrac{x^2-y^2}2-y\qquad\text{(c) }\hf{u}=\e^x\cos y}
+\ergebnis{\text{(b) }\hf{u}=\tfrac38\hd{R}^4+\tfrac34\hd{R}^2y-\tfrac14(3x^2y-y^3)}
+\ergebnis{\qquad-\tfrac38(x^4-6x^2y^2+y^4)}
+\end{serie}
+
+% ------------------------------------------------------------------
+\aufgthema{cWel}{T3 Wellengleichung}{AUFG:T3}
+\begin{serie}{S10A1}{S10 · A1}{Saite: Separation \& d'Alembert}
+\zumrezept{WEL:sep}
+\aufgabe{$u_{tt}-a^2u_{xx}=0$, $u(0,t)=u(L,t)=0$, $u(x,0)=\alpha\sin\frac{\pi x}L$, $u_t(x,0)=\frac{\beta a\pi}L\sin\frac{\pi x}L$. (a) Separation; (b) ungerade $2L$-periodisch fortsetzen, d'Alembert; (c) mit Summenformeln (a) zurückgewinnen.}
+\weg\begin{enumerate}
+\item (a) Nur Mode $\hb{n}=1$: $\hc{B_1}=\ha{\alpha}$, $\omega_1\hc{B_1^*}=\frac{\hd{\beta}\he{a}\pi}{\hd{L}}$ mit $\omega_1=\frac{\he{a}\pi}{\hd{L}}$ $\Rightarrow$ $\hc{B_1^*}=\hd{\beta}$.
+\item (b) $\sin\frac{\pi x}{\hd{L}}$ ist schon ungerade und $2\hd{L}$-periodisch. $\frac12[\hg{f}(x+\he{a}t)+\hg{f}(x-\he{a}t)]=\ha{\alpha}\sin\frac{\pi x}{\hd{L}}\cos\frac{\pi\he{a}t}{\hd{L}}$.
+\item Integralteil: $\frac1{2\he{a}}\int_{x-\he{a}t}^{x+\he{a}t}\hh{g}=\hd{\beta}\sin\frac{\pi x}{\hd{L}}\sin\frac{\pi\he{a}t}{\hd{L}}$ ($\cos A-\cos B$-Formel \lnk{R:trig}{Trig}).
+\end{enumerate}
+\ergebnis{\hf{u}(x,t)=\sin\frac{\pi x}{\hd{L}}\Big(\ha{\alpha}\cos\frac{\pi\he{a}t}{\hd{L}}+\hd{\beta}\sin\frac{\pi\he{a}t}{\hd{L}}\Big)}
+\end{serie}
+
+\begin{serie}{S3A2}{S3 · A2}{Welle mit inhomogenen Rändern}
+\zumrezept{WEL:inhom}
+\aufgabe{$u_{tt}=4u_{xx}$, $u(0,t)=1$, $u(\pi,t)=3$, $u(x,0)=1+\frac{2x}\pi+2\sin x-\sin2x$, $u_t(x,0)=2\sin x+4\sin2x$. Über $h''=0$ und $v=u-h$ lösen.}
+\weg\begin{enumerate}
+\item $h=\ha{1}+\frac{\hd{3}-\ha{1}}{\pi}x=1+\frac{2x}\pi$.
+\item $v$: Ränder $0$, $v(x,0)=2\sin x-\sin2x$, $v_t(x,0)=2\sin x+4\sin2x$.
+\item $\he{c}=\he{2}$, $\omega_{\hb{n}}=2\hb{n}$: $\hc{B_1}=\hc{2}$, $\hc{B_2}=\hc{-1}$; $2\hc{B_1^*}=2$, $4\hc{B_2^*}=4$ $\Rightarrow$ $\hc{B_1^*}=\hc{B_2^*}=\hc{1}$.
+\end{enumerate}
+\ergebnis{\hf{u}=1+\tfrac{2x}\pi+\sin x\,(\hc{2}\cos2t+\sin2t)}
+\ergebnis{\qquad+\sin2x\,(-\cos4t+\sin4t)}
+\end{serie}
+
+\begin{serie}{S10A2}{S10 · A2}{d'Alembert mit Gauss-Daten \& Energie}
+\zumrezept{WEL:dal}
+\aufgabe{$u_{tt}-a^2u_{xx}=0$ auf $\mathbb{R}$, $u(x,0)=\frac1b\e^{-x^2}$, $u_t(x,0)=x\e^{-x^2}$. (a) $u$ mit d'Alembert; (b,c) Energie $E(t)$, $E(0)$; (d) $K(t)-P(t)$ und Grenzwert.}
+\weg\begin{enumerate}
+\item (a) $\int s\e^{-s^2}\dd s=-\frac12\e^{-s^2}$ \lnk{R:intlist}{Integrale}: $\hf{u}=p\,\e^{-(x+\he{a}t)^2}+q\,\e^{-(x-\he{a}t)^2}$ mit $p=\frac1{2b}-\frac1{4\he{a}}$, $q=\frac1{2b}+\frac1{4\he{a}}$.
+\item (b,c) \lnk{WEL:energ}{Energie} erhalten: $E=\frac12\int(\hh{g}^2+\he{a}^2\hg{f}'^2)$ mit $\int x^2\e^{-2x^2}=\frac{\sqrt\pi}{4\sqrt2}$.
+\item (d) $\hf{u}_t^2-\he{a}^2\hf{u}_x^2=-4\he{a}^2F'G'$; Integral $\propto\e^{-2\he{a}^2t^2}$.
+\end{enumerate}
+\ergebnis{E(t)=E(0)=\frac{\sqrt{2\pi}}4\Big(\frac14+\frac{\he{a}^2}{b^2}\Big)\quad\text{(konstant)}}
+\ergebnis{K-P=-8\he{a}^2pq\sqrt{\tfrac\pi2}\big(\tfrac14-\he{a}^2t^2\big)\e^{-2\he{a}^2t^2}\ \to\ 0}
+\end{serie}
+
+\begin{serie}{S10A3}{S10 · A3}{3D-Welle, radiale Daten}
+\zumrezept{WEL:3d}
+\aufgabe{$u_{tt}-a^2\Delta u=0$ in $\mathbb{R}^3$, $u(x,0)=\varphi(|x|)$, $u_t(x,0)=\psi(|x|)$. (a) $\Delta u$ für $u=v(r,t)$, mit $w=rv$ 1D-Welle; $w(0,t)$? (b) ungerade fortsetzen, d'Alembert, Fälle $r\ge at$, $r<at$.}
+\weg\begin{enumerate}
+\item $\Delta\hf{u}=v_{rr}+\frac2rv_r=\frac1r\hh{w}_{rr}$ $\Rightarrow$ $\hh{w}_{tt}=\he{a}^2\hh{w}_{rr}$; $v$ beschränkt $\Rightarrow\hh{w}(0,t)=0$.
+\item Daten $r\hg{\varphi}(r)$, $r\hh{\psi}(r)$ ungerade fortsetzen (sind automatisch ungerade mit $|r|$).
+\end{enumerate}
+\ergebnis{r\ge\he{a}t:\ \hf{u}=\frac{(r+\he{a}t)\hg{\varphi}(r+\he{a}t)+(r-\he{a}t)\hg{\varphi}(r-\he{a}t)}{2r}}
+\ergebnis{\qquad+\frac1{2\he{a}r}\int_{r-\he{a}t}^{r+\he{a}t}s\hh{\psi}(s)\dd s}
+\ergebnis{r<\he{a}t:\ \hf{u}=\frac{(r+\he{a}t)\hg{\varphi}(r+\he{a}t)-(\he{a}t-r)\hg{\varphi}(\he{a}t-r)}{2r}}
+\ergebnis{\qquad+\frac1{2\he{a}r}\int_{\he{a}t-r}^{\he{a}t+r}s\hh{\psi}(s)\dd s}
+\end{serie}
+
+% ------------------------------------------------------------------
+\aufgthema{cFR}{T4 Fourierreihen}{AUFG:T4}
+\begin{serie}{S4A1}{S4 · A1}{Periodizität}
+\zumrezept{FR:per}
+\aufgabe{(a,b) periodisch \& stetig $\Rightarrow$ beschränkt; periodisch \& diffbar $\Rightarrow$ $f'$ periodisch. (c) Ist $\sin(x^2)$ periodisch? (d) Fundamentalperioden von $\cos4x+2\sin2x$, $x^2\sin x$, $\cos^3x$, $\cos15x+3\sin6x$. (e) Periode von $\sin mx+\cos nx$.}
+\weg\begin{enumerate}
+\item (a) Auf $[0,\hd{T}]$ stetig $\Rightarrow$ beschränkt, Periodizität überträgt das auf $\mathbb{R}$. (b) Differenzenquotient von $\hg{f}(x+\hd{T})$ = der von $\hg{f}(x)$.
+\item (c) $\hg{f}'=2x\cos x^2$ ist unbeschränkt $\Rightarrow$ nicht periodisch (sonst wäre $\hg{f}'$ periodisch \& stetig).
+\item (d) Perioden der Summanden, ggT der Frequenzen; $\cos^3x=\frac34\cos x+\frac14\cos3x$.
+\end{enumerate}
+\ergebnis{\pi,\quad\text{nicht periodisch},\quad2\pi,\quad\tfrac{2\pi}3;\qquad \hd{T}=\tfrac{2\pi}{\operatorname{ggT}(\hb{m},\hb{n})}}
+\end{serie}
+
+\begin{serie}{S5A1}{S5 · A1}{Gerade / ungerade}
+\zumrezept{FR:sym}
+\aufgabe{(a) gerade/ungerade? $\sinh(x^3+x)$, $\sin(\pi x)+\sin(x^2)$, $\mathrm{Re}(\e^{i\sin x})$. (b) $f=f_g+f_u$. (c) Erwartungswert von $N(\mu,\sigma^2)$.}
+\weg\begin{enumerate}
+\item $x^3+x$ ungerade, $\sinh$ ungerade $\Rightarrow$ ungerade. $\sin\pi x$ ungerade + $\sin x^2$ gerade $\Rightarrow$ weder noch. $\mathrm{Re}\,\e^{i\sin x}=\cos(\sin x)$ gerade.
+\item (c) $y=x-\mu$: $\int y\,p\dd y=0$ (ungerade), $\mu\int p=\mu$.
+\end{enumerate}
+\ergebnis{\text{(a) ungerade, weder noch, gerade}}
+\ergebnis{f_{g/u}=\tfrac12\big(\hg{f}(x)\pm\hg{f}(-x)\big),\quad E[X]=\mu}
+\end{serie}
+
+\begin{serie}{S4A2}{S4 · A2}{Fourierreihe von $x$, zwei Fortsetzungen}
+\zumrezept{FR:reihe}
+\aufgabe{$f=x$ auf $[-\pi,\pi)$, $g=x$ auf $(0,2\pi]$, je $2\pi$-periodisch. Skizze, Sprungstellen, Fourierreihen, Wert an den Sprüngen. (e) Reihe eines trig.\ Polynoms, (f) Reihe von $\cos^3x$.}
+\weg\begin{enumerate}
+\item $\hg{f}$ ungerade $\Rightarrow$ $\hc{b_n}=\frac2\pi\int_0^\pi x\sin\hb{n}x=\frac{2(-1)^{\hb{n}+1}}{\hb{n}}$.
+\item $g$: $\hc{a_0}=\frac1{2\pi}\int_0^{2\pi}x=\pi$, $\hc{a_n}=0$, $\hc{b_n}=-\frac2{\hb{n}}$ $\Rightarrow$ verschiedene Reihen.
+\item Sprünge: $\hg{f}$ bei $x=\pi$ (Grenzwerte $\pi$, $-\pi$ $\to$ Mittel $0$); $g$ bei $x=0$ ($2\pi$, $0$ $\to$ Mittel $\pi$).
+\item (e,f) trigonometrisches Polynom ist seine eigene Reihe: $\cos^3x=\frac34\cos x+\frac14\cos3x$.
+\end{enumerate}
+\ergebnis{\hg{f}=2\sum_{\hb{n}\ge1}\frac{(-1)^{\hb{n}+1}}{\hb{n}}\sin\hb{n}x,\qquad g=\pi-2\sum_{\hb{n}\ge1}\frac{\sin\hb{n}x}{\hb{n}}}
+\end{serie}
+
+\begin{serie}{S5A3}{S5 · A3}{$\cos(ax)$: reell, komplex, Reihenwert}
+\zumrezept{FR:reihe}
+\aufgabe{$f=\cos ax$ auf $[-\pi,\pi)$, $a\notin\mathbb{Z}$. (a) Fortsetzung stetig? (b) Fourierreihe; (c) komplexe Reihe und daraus reelle; (d) $\frac{\pi}{\sin a\pi}=\frac1a+\sum(-1)^n\frac{2a}{a^2-n^2}$ herleiten.}
+\weg\begin{enumerate}
+\item (a) $\cos(\hb{a}\pi)=\cos(-\hb{a}\pi)$ $\Rightarrow$ stetig. Gerade $\Rightarrow\hc{b_n}=0$.
+\item (b) Produkt$\to$Summe: $\hc{a_n}=\frac{(-1)^{\hb{n}}2\hb{a}\sin\hb{a}\pi}{\pi(\hb{a}^2-\hb{n}^2)}$, $\hc{a_0}=\frac{\sin\hb{a}\pi}{\hb{a}\pi}$.
+\item (c) $\hc{c_n}=\frac{(-1)^{\hb{n}}\hb{a}\sin\hb{a}\pi}{\pi(\hb{a}^2-\hb{n}^2)}$, $\hc{a_n}=\hc{c_n}+\hc{c_{-n}}$ \lnk{FR:komplex}{komplex}.
+\item (d) $\ha{x_0}=\ha{0}$ (stetig, $\hg{f}(0)=1$), durch $\frac{\sin\hb{a}\pi}\pi$ teilen \lnk{FR:wert}{Reihenwert}.
+\end{enumerate}
+\ergebnis{\cos\hb{a}x=\frac{\sin\hb{a}\pi}{\pi}\Big(\frac1{\hb{a}}+\sum_{\hb{n}\ge1}\frac{(-1)^{\hb{n}}2\hb{a}}{\hb{a}^2-\hb{n}^2}\cos\hb{n}x\Big)}
+\end{serie}
+
+\begin{serie}{S5A2}{S5 · A2}{Reihenwerte aus Fourierreihen}
+\zumrezept{FR:wert}
+\aufgabe{(a) Mit der Reihe von $x$ auf $[-\pi,\pi)$: $\sum_{n\ge0}\frac{(-1)^n}{2n+1}$. (b) $x^2$ auf $[-\pi,\pi)$: $\sum\frac1{n^2}$. (c) $x$ auf $[0,\pi)$ gerade fortsetzen: $\sum\frac1{(2n-1)^2}$.}
+\weg\begin{enumerate}
+\item (a) $\ha{x_0}=\ha{\frac\pi2}$ (stetig): $\frac\pi2=2\sum_k\frac{(-1)^k}{2k+1}$.
+\item (b) $\hc{a_0}=\frac{\pi^2}3$, $\hc{a_n}=\frac{4(-1)^{\hb{n}}}{\hb{n}^2}$; $\ha{x_0}=\ha{\pi}$: $\pi^2=\frac{\pi^2}3+4\sum\frac1{\hb{n}^2}$.
+\item (c) $|x|$: $\hc{a_0}=\frac\pi2$, $\hc{a_{2k-1}}=-\frac4{\pi(2k-1)^2}$; $\ha{x_0}=\ha{0}$.
+\end{enumerate}
+\ergebnis{\text{(a) }\tfrac\pi4\qquad\text{(b) }\tfrac{\pi^2}6\qquad\text{(c) }\tfrac{\pi^2}8}
+\end{serie}
+
+\begin{serie}{S6A1}{S6 · A1}{Parseval}
+\zumrezept{FR:pars}
+\aufgabe{(a–c) $\int_{-\pi}^\pi\e^{imx}\e^{inx}$, Parseval herleiten. (d) Mit $x^2=\frac{\pi^2}3+\sum\frac{4(-1)^n}{n^2}\cos nx$: $\sum\frac1{n^4}$. (e) $f=1$ für $|x|\le\alpha$, sonst $0$: $\sum\frac{\sin^2n\alpha}{n^2}$, $\sum\frac{\cos^2n\alpha}{n^2}$.}
+\weg\begin{enumerate}
+\item (d) links $\int_{-\pi}^\pi x^4=\frac{2\pi^5}5$; rechts $2\pi\frac{\pi^4}9+\pi\sum\frac{16}{\hb{n}^4}$.
+\item (e) $\hc{a_0}=\frac{\ha{\alpha}}\pi$, $\hc{a_n}=\frac{2\sin\hb{n}\ha{\alpha}}{\hb{n}\pi}$; links $\int\hg{f}^2=2\ha{\alpha}$.
+\item $\cos^2$: $\sum\frac{\sin^2+\cos^2}{\hb{n}^2}=\frac{\pi^2}6$.
+\end{enumerate}
+\ergebnis{\sum\frac1{n^4}=\frac{\pi^4}{90}}
+\ergebnis{\sum\frac{\sin^2n\ha{\alpha}}{n^2}=\frac{\ha{\alpha}(\pi-\ha{\alpha})}2}
+\ergebnis{\sum\frac{\cos^2n\ha{\alpha}}{n^2}=\frac{\pi^2}6-\frac{\ha{\alpha}(\pi-\ha{\alpha})}2}
+\end{serie}
+
+% ------------------------------------------------------------------
+\aufgthema{cFT}{T5 Fourier-Integral \& FT}{AUFG:T5}
+\begin{serie}{S6A2}{S6 · A2}{Fourier-Integral \& Integralgleichungen}
+\zumrezept{FT:int}
+\aufgabe{$f=\e^{-\beta x}$ auf $(0,\infty)$: Fourier-Integral der (a1) ungeraden, (a2) geraden Fortsetzung; (a3) $\int_0^\infty\frac{t\sin tx}{\beta^2+t^2}\dd t$, (a4) $\int_0^\infty\frac{\cos tx}{\beta^2+t^2}\dd t$. (b) Integralgleichungen $\int_0^\infty g(t)\sin tx\dd t=\frac\pi2\sin x$ auf $[0,\pi]$ (sonst 0), $\int_0^\infty g(t)\cos tx\dd t=\frac1{1+x^2}$.}
+\weg\begin{enumerate}
+\item (a1) $\hc{B}=\frac2\pi\int_0^\infty\e^{-\ha{\beta}x}\sin tx=\frac2\pi\frac{t}{\ha{\beta}^2+t^2}$; (a2) $\hc{A}=\frac2\pi\frac{\ha{\beta}}{\ha{\beta}^2+t^2}$.
+\item (a3,4) Fourier-Integral = Funktion: $\int\hc{B}\sin tx\dd t=\e^{-\ha{\beta}x}$ $\Rightarrow$ Integral $=\frac\pi2\e^{-\ha{\beta}x}$.
+\item (b) $\hf{g}=\hc{B}$ bzw.\ $\hc{A}$ von $\hg{f}$; Produkt$\to$Summe; (b2) mit (a4).
+\end{enumerate}
+\ergebnis{\text{(a3) }\tfrac\pi2\e^{-\ha{\beta}x}}
+\ergebnis{\text{(a4) }\tfrac{\pi}{2\ha{\beta}}\e^{-\ha{\beta}x}}
+\ergebnis{\text{(b1) }\hf{g}=\frac{\sin\pi t}{1-t^2}}
+\ergebnis{\text{(b2) }\hf{g}=\e^{-t}}
+\end{serie}
+
+\begin{serie}{S6A3}{S6 · A3}{FT auf $[-1,1]$}
+\zumrezept{FT:ber}
+\aufgabe{$\hat f$ von (a) $f=\e^{2ix}$ auf $[-1,1]$ (sonst 0), (b) $f=|x|$ auf $[-1,1]$ (sonst 0).}
+\weg\begin{enumerate}
+\item (a) $\frac1{\sqrt{2\pi}}\int_{-1}^1\e^{ix(2-\hb{\omega})}\dd x$, mit $\frac{\e^{iz}-\e^{-iz}}{2i}=\sin z$.
+\item (b) gerade: $\frac2{\sqrt{2\pi}}\int_0^1x\cos\hb{\omega}x\dd x$ partiell \lnk{R:intlist}{Integrale}.
+\end{enumerate}
+\ergebnis{\text{(a) }\sqrt{\tfrac2\pi}\,\frac{\sin(2-\hb{\omega})}{2-\hb{\omega}}\qquad\text{(b) }\sqrt{\tfrac2\pi}\Big(\frac{\sin\hb{\omega}}{\hb{\omega}}+\frac{\cos\hb{\omega}-1}{\hb{\omega}^2}\Big)}
+\end{serie}
+
+\begin{serie}{S7A1}{S7 · A1}{FT von $\e^{-a|x|}$ \& Rücktransformation}
+\zumrezept{FT:ber}
+\aufgabe{(a) $\int_0^\infty\e^{-ax}\cos bx$, $\int_0^\infty\e^{-ax}\sin bx$ (2$\times$ partiell). (b) $\hat g$ für $g=\e^{-a|x|}$; (c) $\hat f$ für $f=x\e^{-a|x|}$ mit $\widehat{xg}=i\frac{\dd}{\dd\omega}\hat g$; (d) $f$ mit $\hat f=\frac5{\omega^2+7}$.}
+\weg\begin{enumerate}
+\item (a) Rückkehr-Trick \lnk{R:pi}{partiell}: $\frac{\ha{a}}{\ha{a}^2+\hb{b}^2}$, $\frac{\hb{b}}{\ha{a}^2+\hb{b}^2}$.
+\item (b) gerade: $\frac{2}{\sqrt{2\pi}}\int_0^\infty\e^{-\ha{a}x}\cos\hb{\omega}x$.
+\item (c) $i\frac{\dd}{\dd\hb{\omega}}$ von (b).
+\item (d) $\ha{a}=\sqrt7$, Konstante anpassen \lnk{FT:inv}{invers}.
+\end{enumerate}
+\ergebnis{\hat g=\sqrt{\tfrac2\pi}\frac{\ha{a}}{\ha{a}^2+\hb{\omega}^2}}
+\ergebnis{\hat{\hg{f}}=-i\sqrt{\tfrac2\pi}\frac{2\ha{a}\hb{\omega}}{(\ha{a}^2+\hb{\omega}^2)^2}}
+\ergebnis{\text{(d) }\hg{f}=5\sqrt{\tfrac{\pi}{14}}\,\e^{-\sqrt7|x|}}
+\end{serie}
+
+\begin{serie}{S7A4}{S7 · A4}{Nyquist--Shannon}
+\zumrezept{FT:nyq}
+\aufgabe{$\hat u=F$ mit $F=0$ für $|\omega|>\Omega$, $h_0=\pi/\Omega$. Über die Fourierreihe von $F$ auf $[-\Omega,\Omega]$ die Rekonstruktionsformel herleiten; Wert bei $t=mh_0$; maximaler Abstand.}
+\weg\begin{enumerate}
+\item $\hc{c_n}=\frac1{2\hd{\Omega}}\int F\e^{-in\he{h_0}\hb{\omega}}=\frac{\sqrt{2\pi}}{2\hd{\Omega}}\hf{u}(-n\he{h_0})$.
+\item $I_n(t)=2\hd{\Omega}\operatorname{sinc}\big(\hd{\Omega}(t+n\he{h_0})\big)$; einsetzen, $k=-n$.
+\item $t=m\he{h_0}$: $\operatorname{sinc}(\pi(m-k))=\delta_{mk}$.
+\end{enumerate}
+\ergebnis{\hf{u}(t)=\sum_k\hf{u}(k\he{h_0})\operatorname{sinc}\Big(\pi\big(\tfrac{t}{\he{h_0}}-k\big)\Big),\qquad \he{h}\le\frac{\pi}{\hd{\Omega}}}
+\end{serie}
+
+% ------------------------------------------------------------------
+\aufgthema{cLT}{T6 Laplacetransformation}{AUFG:T6}
+\phantomsection\label{S8A1}
+\begin{serie}{S8A1a}{S8 · A1(a)}{Polynome, $\frac1{\sqrt t}$}
+\zumrezept{LT:s2}
+\aufgabe{Berechne $\Lap$ von (a1) $2t^3+8t-2$, (a2) $3t^{10}-2t+4$, (a3) $\frac1{\sqrt t}$. Gegeben: $\Lap[t^n]=\frac{n!}{s^{n+1}}$; für (a3) $x=st$ und $\int_0^\infty x^{-1/2}\e^{-x}\dd x=\sqrt\pi$.}
+\weg\begin{enumerate}
+\item Linearität: jeden Summanden einzeln, $\Lap[t^{\hc{n}}]=\frac{\hc{n}!}{s^{\hc{n}+1}}$, Konstante $c\to\frac cs$.
+\item (a1) $\Lap[2t^{\hc{3}}+8t-2]=\frac{2\cdot\hc{3}!}{s^{\hc{3}+1}}+\frac{8}{s^2}-\frac2s=\frac{12}{s^4}+\frac8{s^2}-\frac2s$
+\item (a2) $\frac{3\cdot\hc{10}!}{s^{\hc{10}+1}}-\frac{2}{s^2}+\frac4s$
+\item (a3) nicht in Tabelle $\Rightarrow$ Definition, $x=st$, $\dd t=\frac{\dd x}{s}$: $\int_0^\infty t^{-1/2}\e^{-st}\dd t=\frac{1}{\sqrt s}\int_0^\infty x^{-1/2}\e^{-x}\dd x$ \lnk{LT:s6}{$\Gamma$}
+\end{enumerate}
+\ergebnis{\Lap\Big[\tfrac1{\sqrt t}\Big]=\sqrt{\frac{\pi}{s}}}
+\end{serie}
+\begin{serie}{S8A1b}{S8 · A1(b)}{Graphen $\to$ stückweise $\to\Lap$}
+\zumrezept{LT:s4}
+\aufgabe{Gib für die Graphen eine stückweise Definition an und berechne $\Lap$ durch Aufteilen des Integrals. (b1) Dreieck: $0\nearrow2$ bei $t=2$, $\searrow0$ bei $t=4$; (b2) V-Form: $2\searrow0$ bei $2$, $\nearrow2$ bei $4$, danach $0$; (b3) Höhe $k$ bis $a$, linear auf $0$ bei $b$.}
+\weg\begin{enumerate}
+\item (b1) stückweise: ${\hg{f}}_1=t$ auf $[0,\ha{2}]$, $4-t$ auf $[\ha{2},\hd{4}]$, sonst $0$ \lnk{R:gerade}{Geradengl.}
+\item Heaviside: Steigung $+1\to-1$ bei $\ha{2}$ ($\Delta m=-2$), $-1\to0$ bei $\hd{4}$ ($\Delta m=+1$): ${\hg{f}}_1=t-2(t-\ha{2})H(t-\ha{2})+(t-\hd{4})H(t-\hd{4})$
+\item Jeder Term $\to\e^{-\ha{a}s}/s^2$ \lnk{LT:tshift}{$t$-Shift}, zusammenfassen (Binom).
+\item (b2) ${\hg{f}}_2=(2-t)+2(t-\ha{2})H(t-\ha{2})-(t-2)H(t-\hd{4})$; letzter Term: $(t-2)=(t-\hd{4})+2$ schreiben.
+\item (b3) ${\hg{f}}_3=\he{k}-\frac{\he{k}}{\hd{b}-\ha{a}}\big[(t-\ha{a})H(t-\ha{a})-(t-\hd{b})H(t-\hd{b})\big]$
+\end{enumerate}
+\ergebnis{\Lap[{\hg{f}}_1]=\frac{(1-\e^{-\ha{2}s})^2}{s^2}}
+\ergebnis{\Lap[{\hg{f}}_2]=\frac{2(1-\e^{-\hd{4}s})}{s}-\frac{(1-\e^{-\ha{2}s})^2}{s^2}}
+\ergebnis{\Lap[{\hg{f}}_3]=\frac{\he{k}}s-\frac{\he{k}(\e^{-\ha{a}s}-\e^{-\hd{b}s})}{(\hd{b}-\ha{a})s^2}}
+\end{serie}
+\begin{serie}{S8A1c}{S8 · A1(c)}{Taylorreihe}
+\zumrezept{LT:s3}
+\aufgabe{Wie $\Lap[\e^{at}]=\sum\frac{a^n}{n!}\frac{n!}{s^{n+1}}=\frac1{s-a}$: berechne $\Lap[\sin at]$, $\Lap[\cos at]$ über die Taylorreihen ($s>a$).}
+\weg\begin{enumerate}
+\item $\sin\hb{a}t=\sum_j\frac{(-1)^j\hb{a}^{2j+1}t^{2j+1}}{(2j+1)!}$, gliedweise $\Lap[t^{2j+1}]=\frac{(2j+1)!}{s^{2j+2}}$: Fakultäten kürzen sich.
+\item $=\frac{\hb{a}}{s^2}\sum_j\big(-\frac{\hb{a}^2}{s^2}\big)^j$ = geometrische Reihe mit $q=-\frac{\hb{a}^2}{s^2}$.
+\item $\frac{\hb{a}}{s^2}\cdot\frac{1}{1+\hb{a}^2/s^2}$ vereinfachen. Analog $\cos$.
+\end{enumerate}
+\ergebnis{\Lap[\sin\hb{a}t]=\frac{\hb{a}}{s^2+\hb{a}^2},\quad \Lap[\cos\hb{a}t]=\frac{s}{s^2+\hb{a}^2}}
+\end{serie}
+\begin{serie}{S8A1d}{S8 · A1(d)}{Definition + partielle Integration}
+\zumrezept{LT:s3}
+\aufgabe{Berechne $\Lap[\sin at]$, $\Lap[\cos at]$ direkt mit Definition und partieller Integration; vergleiche mit (c).}
+\weg\begin{enumerate}
+\item $S=\int_0^\infty\sin(\hb{a}t)\e^{-st}\dd t$: $u=\sin\hb{a}t$, $v'=\e^{-st}$ $\Rightarrow$ $S=\frac{\hb{a}}{s}C$ (Randterm $=0$).
+\item $C=\int_0^\infty\cos(\hb{a}t)\e^{-st}\dd t$: genauso $\Rightarrow$ $C=\frac1s-\frac{\hb{a}}{s}S$.
+\item Einsetzen und nach $S$, $C$ auflösen. Gilt schon für $s>0$ (Taylor brauchte $s>a$).
+\end{enumerate}
+\ergebnis{S=\frac{\hb{a}}{s^2+\hb{a}^2},\quad C=\frac{s}{s^2+\hb{a}^2}}
+\end{serie}
+\begin{serie}{S8A1e}{S8 · A1(e)}{$s$-Shift}
+\zumrezept{LT:s2}
+\aufgabe{Berechne $\Lap$ von (e1) $t\,\e^{-2t}$, (e2) $\e^{-t}\cos(2t)$.}
+\weg\begin{enumerate}
+\item Faktor $\e^{\ha{a}t}$ erkennen: (e1) $\ha{a}=-2$, (e2) $\ha{a}=-1$.
+\item Ohne den Faktor transformieren: $\Lap[t]=\frac1{s^2}$, $\Lap[\cos\hb{2}t]=\frac{s}{s^2+\hb{2}^2}$.
+\item $s\to s-\ha{a}$ einsetzen \lnk{LT:sshift}{$s$-Shift}.
+\end{enumerate}
+\ergebnis{\Lap[t\e^{-\ha{2}t}]=\frac{1}{(s+\ha{2})^2}}
+\ergebnis{\Lap[\e^{-\ha{1}t}\cos\hb{2}t]=\frac{s+\ha{1}}{(s+\ha{1})^2+\hb{2}^2}}
+\end{serie}
+\begin{serie}{S8A2}{S8 · A2}{Gammafunktion \& Gauss}
+\zumrezept{LT:s6}
+\aufgabe{$\Gamma(s)=\int_0^\infty x^{s-1}\e^{-x}\dd x$. (a) $\int_0^\infty x^s\e^{-x}\dd x$ durch $\Gamma(s)$ ausdrücken. (b) $\Gamma(1),\dots,\Gamma(4)$, Formel für $\Gamma(n)$. (c) $\Gamma(\frac12)$ mit $x={\hf{y}}^2$. (d) $J=\iint_{\mathbb{R}^2}\e^{-x^2-{\hf{y}}^2}$ mit Polarkoordinaten, daraus $\int\e^{-x^2}$ und $\Gamma(\frac12)$.}
+\weg\begin{enumerate}
+\item (a) partiell: $u=x^s$, $v'=\e^{-x}$; Randterm $0$ $\Rightarrow$ $s\int x^{s-1}\e^{-x}=s\,\Gamma(s)$.
+\item (b) $\Gamma(1)=\int\e^{-x}=1$, dann (a) wiederholt anwenden.
+\item (c) $x={\hf{y}}^2$, $\dd x=2{\hf{y}}\dd {\hf{y}}$: $\Gamma(\frac12)=2\int_0^\infty\e^{-{\hf{y}}^2}\dd {\hf{y}}$.
+\item (d) $J=\int_0^{2\pi}\!\!\int_0^\infty\e^{-r^2}r\dd r\dd\varphi=2\pi\cdot\frac12=\pi$, $J=(\int\e^{-x^2})^2$.
+\end{enumerate}
+\ergebnis{\Gamma(s+1)=s\Gamma(s),\quad \Gamma(\hc{n})=(\hc{n}-1)!}
+\ergebnis{\int_{-\infty}^\infty\e^{-x^2}\dd x=\sqrt\pi=\Gamma(\tfrac12)}
+\end{serie}
+\phantomsection\label{S9A1}
+\begin{serie}{S9A1a}{S9 · A1(a)}{Regel herleiten}
+\zumrezept{LT:s5}
+\aufgabe{${\hg{F}}(s)=\int_0^\infty {\hg{f}}\e^{-st}\dd t$ $n$-mal nach $s$ ableiten (unter dem Integral) und $\Lap[t^n{\hg{f}}]$ durch ${\hg{F}}^{(n)}$ ausdrücken.}
+\weg\begin{enumerate}
+\item $\frac{\dd}{\dd s}\e^{-st}=-t\,\e^{-st}$ $\Rightarrow$ ${\hg{F}}'(s)=\int_0^\infty(-t){\hg{f}}\e^{-st}\dd t=-\Lap[t{\hg{f}}]$.
+\item $n$-mal wiederholen: jedes Mal ein Faktor $(-t)$.
+\end{enumerate}
+\ergebnis{\Lap[t^{\hc{n}}{\hg{f}}]=(-1)^{\hc{n}}{\hg{F}}^{(\hc{n})}(s)}
+\end{serie}
+\begin{serie}{S9A1b}{S9 · A1(b)}{$\Lap[\sqrt t]$, $\Lap[t^{n-1/2}]$}
+\zumrezept{LT:s6}
+\aufgabe{Berechne $\Lap[\sqrt t]$ und $\Lap[t^{n-1/2}]$ für $n\ge1$ mit $\Gamma(\frac12)=\sqrt\pi$, $\Gamma(r+1)=r\Gamma(r)$.}
+\weg\begin{enumerate}
+\item $x=st$: $\Lap[t^{\hc{n}-\frac12}]=\frac{\Gamma(\hc{n}+\frac12)}{s^{\hc{n}+\frac12}}$.
+\item $\Gamma(\hc{n}+\frac12)=(\hc{n}-\frac12)(\hc{n}-\frac32)\cdots\frac12\sqrt\pi=\frac{(2\hc{n})!}{4^{\hc{n}}\hc{n}!}\sqrt\pi$.
+\end{enumerate}
+\ergebnis{\Lap[\sqrt t]=\frac{\sqrt\pi}{2s^{3/2}},\qquad \Lap[t^{\hc{n}-\frac12}]=\frac{(2\hc{n})!\sqrt\pi}{4^{\hc{n}}\hc{n}!\,s^{\hc{n}+\frac12}}}
+\end{serie}
+\begin{serie}{S9A1c}{S9 · A1(c)}{Anwenden}
+\zumrezept{LT:s5}
+\aufgabe{Berechne $\Lap$ von (c1) $t\sin t$, (c2) $t^2\cosh(2t)$, (c3) $t^{2025}\e^{-3t}$.}
+\weg\begin{enumerate}
+\item (c1) ${\hg{F}}=\frac{1}{s^2+1}$, $-{\hg{F}}'=\frac{2s}{(s^2+1)^2}$.
+\item (c2) $\cosh\hb{2}t=\frac{\e^{2t}+\e^{-2t}}2$ \lnk{R:trig}{Hyperbel}, Tabelle $t^{\hc{2}}\e^{\ha{a}t}$ mit $\ha{a}=\pm2$, auf Hauptnenner.
+\item (c3) Tabelle $t^{\hc{n}}\e^{\ha{a}t}$, $\hc{n}=2025$, $\ha{a}=-3$.
+\end{enumerate}
+\ergebnis{\text{(c1) }\frac{2s}{(s^2+1)^2}\qquad\text{(c3) }\frac{\hc{2025}!}{(s+\ha{3})^{\hc{2026}}}}
+\ergebnis{\text{(c2) }\frac{1}{(s-2)^3}+\frac{1}{(s+2)^3}=\frac{2s(s^2+12)}{(s^2-4)^3}}
+\end{serie}
+\begin{serie}{S9A1d}{S9 · A1(d)}{Euler-Trick}
+\zumrezept{LT:s5}
+\aufgabe{Berechne mit $\e^{i\theta}=\cos\theta+i\sin\theta$ die Transformierten $\Lap[t\cos at]$, $\Lap[t\sin at]$. Hinweis: $\Lap[t\e^{iat}]$.}
+\weg\begin{enumerate}
+\item $\Lap[t\,\e^{i\hb{a}t}]=\frac{1}{(s-i\hb{a})^2}$ (Tabelle $t\e^{\ha{a}t}$ mit komplexem $\ha{a}=i\hb{a}$).
+\item Erweitern: $\frac{(s+i\hb{a})^2}{(s^2+\hb{a}^2)^2}=\frac{s^2-\hb{a}^2+2i\hb{a}s}{(s^2+\hb{a}^2)^2}$.
+\item Realteil $\leftrightarrow t\cos$, Imaginärteil $\leftrightarrow t\sin$.
+\end{enumerate}
+\ergebnis{\Lap[t\cos\hb{a}t]=\frac{s^2-\hb{a}^2}{(s^2+\hb{a}^2)^2},\quad \Lap[t\sin\hb{a}t]=\frac{2\hb{a}s}{(s^2+\hb{a}^2)^2}}
+\end{serie}
+\begin{serie}{S9A1e}{S9 · A1(e)}{Heaviside \& Indikator}
+\zumrezept{LT:s4}
+\aufgabe{Berechne $\Lap$ von (e1) $H(t-2)\sin t$, (e2) $t^2\,\mathbb{1}_{[3,5]}(t)$, (e3) $H(t-2)H(t-3)$.}
+\weg\begin{enumerate}
+\item (e1) $\sin t$ ist \emph{nicht} verschoben $\Rightarrow$ Variante: $\e^{-\ha{2}s}\Lap[\sin(t+\ha{2})]$.
+\item $\sin(t+\ha{2})=\sin t\cos\ha{2}+\cos t\sin\ha{2}$ \lnk{R:trig}{Additionstheorem}, dann Tabelle.
+\item (e2) direkt: $\int_3^5t^2\e^{-st}\dd t=\Big[-\e^{-st}\big(\tfrac{t^2}s+\tfrac{2t}{s^2}+\tfrac2{s^3}\big)\Big]_3^5$ \lnk{R:intlist}{Integrale}
+\item (e3) Produkt von Sprüngen = der spätere: $H(t-2)H(t-\ha{3})=H(t-\ha{3})$.
+\end{enumerate}
+\ergebnis{\text{(e1) }\e^{-\ha{2}s}\,\frac{\cos\ha{2}+s\sin\ha{2}}{s^2+1}\qquad\text{(e3) }\frac{\e^{-\ha{3}s}}{s}}
+\ergebnis{\text{(e2) }\e^{-3s}\Big(\tfrac9s+\tfrac6{s^2}+\tfrac2{s^3}\Big)-\e^{-5s}\Big(\tfrac{25}s+\tfrac{10}{s^2}+\tfrac2{s^3}\Big)}
+\end{serie}
+\begin{serie}{S9A1f}{S9 · A1(f)}{Periodenformel herleiten}
+\zumrezept{LT:s7}
+\aufgabe{${\hg{f}}$ $T$-periodisch: Laplace-Integral in $[kT,(k+1)T]$ zerlegen, $t=kT+\tau$ substituieren, geometrische Reihe summieren.}
+\weg\begin{enumerate}
+\item $\int_{k\hd{T}}^{(k+1)\hd{T}}{\hg{f}}\e^{-st}\dd t=\e^{-sk\hd{T}}\int_0^{\hd{T}}{\hg{f}}(\tau)\e^{-s\tau}\dd\tau$ (Periodizität: ${\hg{f}}(k\hd{T}+\tau)={\hg{f}}(\tau)$).
+\item $\sum_k\e^{-sk\hd{T}}=\frac{1}{1-\e^{-s\hd{T}}}$.
+\end{enumerate}
+\ergebnis{\Lap[{\hg{f}}]=\frac{\int_0^{\hd{T}}{\hg{f}}\e^{-st}\dd t}{1-\e^{-s\hd{T}}}}
+\end{serie}
+\begin{serie}{S9A1g}{S9 · A1(g)}{Rechteckwelle}
+\zumrezept{LT:s7}
+\aufgabe{$\Lap[{\hg{f}}]$ für ${\hg{f}}(t)=\sum_{n\ge0}\mathbb{1}_{[4n,4n+2]}(t)$.}
+\weg\begin{enumerate}
+\item Periode $\hd{T}=\hd{4}$, auf $[0,\hd{4}]$: ${\hg{f}}=1$ für $t\le\ha{2}$, sonst $0$.
+\item Zähler: $\int_0^{\ha{2}}\e^{-st}\dd t=\frac{1-\e^{-\ha{2}s}}{s}$.
+\item $1-\e^{-\hd{4}s}=(1-\e^{-\ha{2}s})(1+\e^{-\ha{2}s})$ kürzen.
+\end{enumerate}
+\ergebnis{\Lap[{\hg{f}}]=\frac{1}{s\,(1+\e^{-\ha{2}s})}}
+\end{serie}
+\phantomsection\label{S9A2}
+\begin{serie}{S9A2a}{S9 · A2(a)}{Direkt + PBZ}
+\zumrezept{LT:s8}
+\aufgabe{$\Lapinv$ von (a1) $\frac{10}{s^{20}}$, (a2) $\frac{5}{s^2+\pi^2}$, (a3) $\frac{2}{s^3-\sqrt2s^2+2s-2\sqrt2}$.}
+\weg\begin{enumerate}
+\item (a1) Baustein $\frac{1}{s^{\hc{n}}}\to\frac{t^{\hc{n}-1}}{(\hc{n}-1)!}$ mit $\hc{n}=20$.
+\item (a2) $\hb{\omega}=\hb{\pi}$ fehlt im Zähler: $\frac5{\hb{\pi}}\cdot\frac{\hb{\pi}}{s^2+\hb{\pi}^2}$.
+\item (a3) Gruppieren: $s^2(s-\sqrt2)+2(s-\sqrt2)=(s-\ha{\sqrt2})(s^2+\hb{\sqrt2}^2)$; PBZ-Ansatz $\frac{A}{s-\sqrt2}+\frac{Bs+C}{s^2+2}$ $\Rightarrow A=\frac12,\ B=-\frac12,\ C=-\frac{\sqrt2}2$.
+\end{enumerate}
+\ergebnis{\text{(a1) }\tfrac{10\,t^{19}}{19!}\qquad\text{(a2) }\tfrac5{\hb{\pi}}\sin\hb{\pi}t}
+\ergebnis{\text{(a3) }\tfrac12\e^{\ha{\sqrt2}t}-\tfrac12\cos\hb{\sqrt2}t-\tfrac12\sin\hb{\sqrt2}t}
+\end{serie}
+\begin{serie}{S9A2b}{S9 · A2(b)}{Verschiebungssatz}
+\zumrezept{LT:s8}
+\aufgabe{$\Lapinv$ mit dem Verschiebungssatz im Zeitbereich: (b1) $\frac{\e^{-3s}}{s(s+5)}$, (b2) $\frac{\e^{-7s}}{s^2+11}$, (b3) $\frac{\e^{-s}}{s(s^2+1)}$.}
+\weg\begin{enumerate}
+\item $\e^{-\ha{a}s}$ abdecken, Rest ${\hh{G}}(s)$ rücktransformieren: $\frac{1}{s(s+5)}\to\frac{1-\e^{-5t}}5$, $\frac{1}{s^2+11}\to\frac{\sin\hb{\sqrt{11}}t}{\hb{\sqrt{11}}}$, $\frac{1}{s(s^2+1)}\to1-\cos t$ \lnk{LT:baust}{Bausteine}.
+\item $t\to t-\ha{a}$ und $\cdot H(t-\ha{a})$.
+\end{enumerate}
+\ergebnis{\text{(b1) }\tfrac15H(t-\ha{3})\big(1-\e^{-5(t-\ha{3})}\big)}
+\ergebnis{\text{(b2) }\tfrac{1}{\hb{\sqrt{11}}}H(t-\ha{7})\sin\!\big(\hb{\sqrt{11}}(t-\ha{7})\big)}
+\ergebnis{\text{(b3) }H(t-\ha{1})\big(1-\cos(t-\ha{1})\big)}
+\end{serie}
+\begin{serie}{S9A2c}{S9 · A2(c)}{Partialbruchzerlegung}
+\zumrezept{LT:s8}
+\aufgabe{$\Lapinv$ mit PBZ: (c1) $\frac{2s^2+3}{s(s-1)^2}$, (c2) $\frac{s^3+2s^2-9s+36}{s^4-81}$, (c3) $\frac{1}{(s-1)(s-2)(s-3)}$.}
+\weg\begin{enumerate}
+\item (c1) Ansatz $\frac As+\frac{B}{s-1}+\frac{C}{(s-1)^2}$. Zuhalten: $s=0\Rightarrow A=3$; $s=1\Rightarrow C=5$; $s^2$-Koeff.: $A+B=2\Rightarrow B=-1$.
+\item (c2) $s^4-81=(s^2-9)(s^2+9)$, Ansatz $\frac{As+B}{s^2-9}+\frac{Cs+D}{s^2+9}$ $\Rightarrow$ $\frac{3}{s^2-\hb{3}^2}+\frac{s-1}{s^2+\hb{3}^2}$.
+\item (c3) dreimal Zuhalten: $A=\frac{1}{(1-2)(1-3)}=\frac12$, $B=-1$, $C=\frac12$.
+\end{enumerate}
+\ergebnis{\text{(c1) }3-\e^t+5t\e^t\qquad\text{(c3) }\tfrac12\e^t-\e^{2t}+\tfrac12\e^{3t}}
+\ergebnis{\text{(c2) }\sinh\hb{3}t+\cos\hb{3}t-\tfrac13\sin\hb{3}t}
+\end{serie}
+\phantomsection\label{S9A3}
+\begin{serie}{S9A3a}{S9 · A3(a)}{Drei AWPs}
+\zumrezept{LT:s9}
+\aufgabe{Löse mit LT: (a1) ${\hf{y}}''-{\hf{y}}'+7{\hf{y}}=0$, ${\hf{y}}(0)={\hf{y}}'(0)=1$; (a2) ${\hf{y}}''+{\hf{y}}=H(t-\pi)$, ${\hf{y}}(0)={\hf{y}}'(0)=0$; (a3) ${\hf{y}}''+4{\hf{y}}=6\sin t$, ${\hf{y}}(0)=6$, ${\hf{y}}'(0)=0$.}
+\weg\begin{enumerate}
+\item (a1) $(s^2{\hf{Y}}-s-1)-(s{\hf{Y}}-1)+7{\hf{Y}}=0$ $\Rightarrow$ ${\hf{Y}}=\frac{s}{s^2-s+7}$.
+\item Quadratisch ergänzen: $(s-\ha{\tfrac12})^2+\hb{\omega_0}^2$, $\hb{\omega_0}=\frac{3\sqrt3}2$; Zähler $s=(s-\ha{\tfrac12})+\tfrac12$.
+\item (a2) $(s^2+1){\hf{Y}}=\frac{\e^{-\ha{\pi}s}}{s}$ $\Rightarrow$ ${\hf{Y}}=\e^{-\ha{\pi}s}\frac{1}{s(s^2+1)}$, Baustein $1-\cos t$, dann $t$-Shift.
+\item (a3) $(s^2+4){\hf{Y}}-6s=\frac{6}{s^2+1}$ $\Rightarrow$ ${\hf{Y}}=\frac{6s}{s^2+\hb{2}^2}+\frac{6}{(s^2+1)(s^2+\hb{2}^2)}$; PBZ in $u=s^2$: $\frac{2}{s^2+1}-\frac{2}{s^2+4}$.
+\end{enumerate}
+\ergebnis{\text{(a1) }{\hf{y}}=\e^{\ha{\frac12}t}\Big(\cos\hb{\omega_0}t+\tfrac{1}{3\sqrt3}\sin\hb{\omega_0}t\Big)}
+\ergebnis{\text{(a2) }{\hf{y}}=H(t-\ha{\pi})(1+\cos t)}
+\ergebnis{\text{(a3) }{\hf{y}}=6\cos\hb{2}t+2\sin t-\sin\hb{2}t}
+\end{serie}
+\begin{serie}{S9A3b}{S9 · A3(b)}{System}
+\zumrezept{LT:s10}
+\aufgabe{Löse ${\hh{x}}'=-3{\hh{x}}+5{\hf{y}}$, ${\hf{y}}'=-{\hh{x}}+{\hf{y}}$, ${\hh{x}}(0)=2$, ${\hf{y}}(0)=1$.}
+\weg\begin{enumerate}
+\item $s{\hh{X}}-2=-3{\hh{X}}+5{\hf{Y}}$, $s{\hf{Y}}-1=-{\hh{X}}+{\hf{Y}}$ $\Rightarrow$ $(s+3){\hh{X}}-5{\hf{Y}}=2$, ${\hh{X}}+(s-1){\hf{Y}}=1$.
+\item $D=(s+3)(s-1)+5=(s+\ha{1})^2+\hb{1}^2$.
+\item ${\hh{X}}=\frac{2(s+1)+1}{D}$, ${\hf{Y}}=\frac{s+1}{D}$, $s$-Shift mit $\ha{a}=-1$.
+\end{enumerate}
+\ergebnis{{\hh{x}}=\e^{-\ha{1}t}(2\cos\hb{1}t+\sin\hb{1}t),\qquad {\hf{y}}=\e^{-\ha{1}t}\cos\hb{1}t}
+\end{serie}
+\phantomsection\label{S9A4}
+\begin{serie}{S9A4a}{S9 · A4(a)}{Airy-Gleichung}
+\zumrezept{LT:s11}
+\aufgabe{${\hf{y}}''-t{\hf{y}}=0$, ${\hf{y}}(0)=a$, ${\hf{y}}'(0)=b$. Bestimme die ODE 1.\ Ordnung für ${\hf{Y}}=\Lap[{\hf{y}}]$.}
+\weg\begin{enumerate}
+\item $\Lap[{\hf{y}}'']=s^2{\hf{Y}}-sa-b$, $\Lap[t{\hf{y}}]=-{\hf{Y}}'$.
+\item Einsetzen: $s^2{\hf{Y}}-sa-b+{\hf{Y}}'=0$.
+\end{enumerate}
+\ergebnis{{\hf{Y}}'(s)+s^2\,{\hf{Y}}(s)=a\,s+b}
+\end{serie}
+\begin{serie}{S9A4b}{S9 · A4(b)}{Impuls}
+\zumrezept{LT:s12}
+\aufgabe{Löse für $a,b>0$: ${\hf{y}}''+a^2{\hf{y}}=a\,\delta(t-b)$, ${\hf{y}}(0)=1$, ${\hf{y}}'(0)=a$. (Achtung: hier ist $a$ die \emph{Frequenz}, $b$ die \emph{Stelle}.)}
+\weg\begin{enumerate}
+\item $(s^2+\hb{a}^2){\hf{Y}}-s-\hb{a}=\hb{a}\e^{-\ha{b}s}$.
+\item ${\hf{Y}}=\frac{s}{s^2+\hb{a}^2}+\frac{\hb{a}}{s^2+\hb{a}^2}+\e^{-\ha{b}s}\frac{\hb{a}}{s^2+\hb{a}^2}$, Tabelle + $t$-Shift.
+\end{enumerate}
+\ergebnis{{\hf{y}}=\cos\hb{a}t+\sin\hb{a}t+H(t-\ha{b})\sin\!\big(\hb{a}(t-\ha{b})\big)}
+\end{serie}
+\begin{serie}{S7A2}{S7 · A2}{Faltungen berechnen}
+\zumrezept{LT:s13}
+\aufgabe{Mit der Definition $(f*g)(t)=\int_0^tf(t-s)g(s)\dd s$: (a) $\cos t*\sin t$, (b) $t^m*t^n$, (c) $\e^{at}*\e^{bt}$ ($a=b$, $a\ne b$), (d) $\e^{-t}*\sin t$, (e) $p*p$ mit $p=1$ auf $[0,1]$.}
+\weg\begin{enumerate}
+\item (a) $\cos(t-s)\sin s$ mit Produkt$\to$Summe \lnk{R:trig}{Trig}, dann integrieren.
+\item (b) $s=rt$: $t^{\hc{m}+\hc{n}+1}\int_0^1(1-r)^{\hc{m}}r^{\hc{n}}\dd r$.
+\item (c) $\e^{\ha{a}t}\int_0^t\e^{(\hd{b}-\ha{a})s}\dd s$; bei $\ha{a}=\hd{b}$ ist der Integrand $1$.
+\item Kontrolle über LT: $\Lapinv\big[\frac{1}{(s+1)(s^2+1)}\big]$ mit PBZ.
+\item (e) $p(t-s)p(s)=1$ nur für $\max(0,t-1)\le s\le\min(1,t)$.
+\end{enumerate}
+\ergebnis{\text{(a) }\tfrac12t\sin t\qquad\text{(b) }\frac{\hc{m}!\hc{n}!}{(\hc{m}+\hc{n}+1)!}t^{\hc{m}+\hc{n}+1}}
+\ergebnis{\text{(c) }\frac{\e^{\ha{a}t}-\e^{\hd{b}t}}{\ha{a}-\hd{b}}\ \ (\ha{a}=\hd{b}:\ t\e^{\ha{a}t})}
+\ergebnis{\text{(d) }\tfrac12(\sin t-\cos t+\e^{-t})}
+\ergebnis{\text{(e) }p*p=\begin{cases}t&0\le t\le1\\2-t&1\le t\le2\\0&t>2\end{cases}}
+\end{serie}
+
+% ------------------------------------------------------------------
+\aufgthema{cWzg}{T7 Werkzeuge}{AUFG:T7}
+\begin{serie}{S0A1}{S0 · A1}{Trig-Integrale \& Orthogonalität}
+\zumrezept{WZG:trig}
+\aufgabe{(a) Produktformeln herleiten; (b) $\int\sin2x\cos x$, $\int\sin^5x$, $\int\sin nx\sin mx$; (c) Orthogonalität von $\cos nx$, $\cos mx$; (d) Dirichlet-Kern; (e) $\int\cos^nx$, $\int\sin^nx$ (Rekursion).}
+\weg\begin{enumerate}
+\item (b1) $\sin2x\cos x=\frac12(\sin3x+\sin x)$.
+\item (b2) $\sin^5x=(1-\cos^2x)^2\sin x$, $y=\cos x$.
+\item (c) drei Fälle; (e) partiell: $I_n=\frac1n\sin x\cos^{n-1}x+\frac{n-1}nI_{n-2}$.
+\end{enumerate}
+\ergebnis{\text{(b1) }-\tfrac16\cos3x-\tfrac12\cos x}
+\ergebnis{\text{(b2) }-\cos x+\tfrac23\cos^3x-\tfrac15\cos^5x}
+\ergebnis{\text{(d) }D_n(x)=\frac{\sin((n+\frac12)x)}{2\pi\sin\frac x2}}
+\end{serie}
+
+\begin{serie}{S0A2}{S0 · A2}{Polynomdivision \& PBZ}
+\zumrezept{WZG:pbz}
+\aufgabe{(a) Zerlegen: $\frac{x^5}{1-x^2}$, $\frac{x+1}{x^2-4x+3}$, $\frac{x^3+1}{x^4-3x^3+3x^2-x}$. (b,c) Integrale wie $\int\frac{2x^2+3}{x(x-1)^2}$, $\int\frac{5x+6}{x^2+x+1}$. (d) $\int_0^1\frac{x^4(1-x)^4}{1+x^2}$, Schätzung für $\pi$.}
+\weg\begin{enumerate}
+\item (a3) Nenner $x(x-1)^3$; Ansatz $\frac{\hc{A}}x+\frac{\hc{B}}{x-1}+\frac{\hc{C}}{(x-1)^2}+\frac{\hc{D}}{(x-1)^3}$; Zuhalten $x=0\Rightarrow\hc{A}=-1$, $x=1\Rightarrow\hc{D}=2$; Vergleich $\Rightarrow\hc{B}=2$, $\hc{C}=1$.
+\item (a1) erst Polynomdivision: $x^5=(1-x^2)(-x^3-x)+x$.
+\item (c1) Zähler $=\frac52(2x+1)+\frac72$ $\Rightarrow$ $\ln$ + $\arctan$.
+\end{enumerate}
+\ergebnis{\text{(a3) }-\tfrac1x+\tfrac2{x-1}+\tfrac1{(x-1)^2}+\tfrac2{(x-1)^3}}
+\ergebnis{\text{(b1) }3\ln|x|-\ln|x-1|-\tfrac5{x-1}}
+\ergebnis{\text{(c1) }\tfrac52\ln(x^2+x+1)+\tfrac7{\sqrt3}\arctan\tfrac{2x+1}{\sqrt3}}
+\ergebnis{\text{(d) }\tfrac{22}7-\pi\ (>0)}
+\end{serie}
+
+\begin{serie}{S0A3}{S0 · A3}{Lineare ODEs}
+\zumrezept{WZG:ode}
+\aufgabe{(a) $y''+y'-6y=0$, $4y''+12y'+9y=0$, $y''-6y'+13y=0$. (b) $y'=5y$, $y'+t^2y=0$, $(1+t^2)y'=y$.}
+\weg\begin{enumerate}
+\item (a) $\ha{\lambda}^2+\ha{\lambda}-6=(\ha{\lambda}+3)(\ha{\lambda}-2)$; $(2\ha{\lambda}+3)^2$ doppelt; $\ha{\lambda}=3\pm2i$.
+\item (b) Trennung der Variablen: $\hf{y}=\hc{C}\exp(\int g)$.
+\end{enumerate}
+\ergebnis{\hc{c_1}\e^{2t}+\hc{c_2}\e^{-3t}}
+\ergebnis{(\hc{c_1}+\hc{c_2}t)\e^{-3t/2}}
+\ergebnis{\e^{3t}(\hc{c_1}\cos2t+\hc{c_2}\sin2t)}
+\ergebnis{\hc{C}\e^{5t},\quad \hc{C}\e^{-t^3/3},\quad \hc{C}\e^{\arctan t}}
+\end{serie}
+
+\begin{serie}{S0A4}{S0 · A4}{Vandermonde-Matrix}
+\zumrezept{WZG:vdm}
+\aufgabe{$V_4=(a_j^{i})$: (a) $V_2^{-1}$; (b–e) $V_4^{-1}$ über Lagrange-Polynome $P_j$ mit $P_j(a_k)=\delta_{jk}$; (f) $a_j=\omega_n^{j-1}$.}
+\weg\begin{enumerate}
+\item (a) $2\times2$-Formel mit $\det V_2=\ha{a_2}-\ha{a_1}$.
+\item (d) $P_1=\frac{(x-\ha{a_2})(x-\ha{a_3})(x-\ha{a_4})}{(\ha{a_1}-\ha{a_2})(\ha{a_1}-\ha{a_3})(\ha{a_1}-\ha{a_4})}$ usw.; Koeffizienten = Zeilen von $V_4^{-1}$.
+\end{enumerate}
+\ergebnis{V_2^{-1}=\frac1{\ha{a_2}-\ha{a_1}}\begin{pmatrix}\ha{a_2}&-1\\-\ha{a_1}&1\end{pmatrix}}
+\ergebnis{V_n^{-1}=\tfrac1n\overline{V_n}\ (\text{Einheitswurzeln})}
+\end{serie}

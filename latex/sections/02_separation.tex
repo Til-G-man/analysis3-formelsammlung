@@ -1,0 +1,165 @@
+% ===================== T2 SEPARATION: WÄRME & LAPLACE-GLEICHUNG =====================
+\thema{T2 Separation: Wärme \& Laplace-Gl.}{cSep}{T2}
+
+\begin{grundformel}
+\zeile{\hf{u}=X(x)\,T(t)\ \Rightarrow\ \frac{X''}{X}=\frac{T'}{\he{c}^2T}=-\ha{\lambda}}
+\zeile{\text{Dirichlet: }X_{\hb{n}}=\sin\tfrac{\hb{n}\pi x}{\hd{L}},\quad \text{Neumann: }X_{\hb{n}}=\cos\tfrac{\hb{n}\pi x}{\hd{L}}}
+\zeile{\ha{\lambda_n}=\Big(\frac{\hb{n}\pi}{\hd{L}}\Big)^2,\qquad T_{\hb{n}}=\e^{-\he{c}^2\ha{\lambda_n}t}}
+\zeile{\text{Laplace: }\hf{u}=X(x)Y(y)}
+\zeile{Y_{\hb{n}}=\sinh(\hb{n}y)\ \text{bzw. }\sinh(\hb{n}(\he{H}-y))}
+\zeile{\text{Kreis: }\hf{u}=\hc{a_0}+\sum\big(\tfrac{r}{\hd{R}}\big)^{\hb{n}}(\hc{a_n}\cos\hb{n}\theta+\hc{b_n}\sin\hb{n}\theta)}
+\end{grundformel}
+
+% ------------------------------------------------------------------
+\abschnitt[SEP:dir]{Wärmeleitung mit Dirichlet-RB ($u=0$ am Rand)}
+\begin{rezept}{Wärme, Enden auf Temperatur 0}
+\rteil{Formel}
+\zeile{\hf{u}_t=\he{c}^2\hf{u}_{xx},\quad \hf{u}(0,t)=\hf{u}(\hd{L},t)=0,\quad \hf{u}(x,0)=\hg{f}(x)}
+\zeile{\hf{u}(x,t)=\sum_{\hb{n}=1}^\infty\hc{b_n}\,\e^{-\he{c}^2(\hb{n}\pi/\hd{L})^2t}\sin\frac{\hb{n}\pi x}{\hd{L}}}
+\zeile{\hc{b_n}=\frac2{\hd{L}}\int_0^{\hd{L}}\hg{f}(x)\sin\frac{\hb{n}\pi x}{\hd{L}}\dd x}
+\rteil{Variablen}
+$\hf{u}$ Temperatur · $\he{c}^2$ Wärmeleitzahl · $\hd{L}$ Stablänge · $\hg{f}$ Anfangstemperatur · $\hb{n}$ Modenzahl · $\hc{b_n}$ Koeffizienten (= Sinusreihe von $\hg{f}$).
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Separieren: $\hf{u}=XT$, $X''+\ha{\lambda}X=0$, $X(0)=X(\hd{L})=0$.
+\schritt Fälle: $\ha{\lambda}\le0$ nur $X=0$; $\ha{\lambda}>0$: $X_{\hb{n}}=\sin\frac{\hb{n}\pi x}{\hd{L}}$, $\ha{\lambda_n}=(\frac{\hb{n}\pi}{\hd{L}})^2$, $\hb{n}\ge1$.
+\schritt Zeitteil $T_{\hb{n}}=\e^{-\he{c}^2\ha{\lambda_n}t}$, Superposition.
+\schritt $\hc{b_n}$: $\hg{f}$ schon Summe von $\sin$-Termen $\Rightarrow$ vergleichen. Sonst Integral \lnk{R:intlist}{Integrale}, Grenzen mit $\cos\hb{n}\pi=(-1)^{\hb{n}}$ \lnk{R:grenz}{Werte}.
+\schritt Ergebnis oft nur für ungerade $\hb{n}$: mit $\hb{n}=2k-1$ umschreiben.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $1-(-1)^{\hb{n}}$ ist $2$ für ungerade, $0$ für gerade $\hb{n}$.
+\item Bei $\hd{L}=\pi$: Exponent $-\he{c}^2\hb{n}^2t$, Moden $\sin\hb{n}x$.
+\item $t\to\infty$: $\hf{u}\to0$ (Wärme fließt an den Enden ab).
+\item Ränder $\neq0$: erst stationäre Lösung abziehen \lnk{WEL:inhom}{inhomogene RB}.
+\end{itemize}}
+\beispiel{\sref{S7A3}{S7 A3}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[SEP:neu]{Wärmeleitung mit Neumann-RB (isolierte Enden)}
+\begin{rezept}{Wärme, isolierte Enden}
+\rteil{Formel}
+\zeile{\hf{u}_t=\he{c}^2\hf{u}_{xx}}
+\zeile{\hf{u}_x(0,t)=\hf{u}_x(\hd{L},t)=0}
+\zeile{\hf{u}(x,0)=\hg{f}(x)}
+\zeile{\hf{u}(x,t)=\hc{a_0}+\sum_{\hb{n}=1}^\infty \hc{a_n}\,\e^{-\he{c}^2(\hb{n}\pi/\hd{L})^2t}\cos\frac{\hb{n}\pi x}{\hd{L}}}
+\zwei{\hc{a_0}=\frac1{\hd{L}}\int_0^{\hd{L}}\hg{f}\dd x}{\hc{a_n}=\frac2{\hd{L}}\int_0^{\hd{L}}\hg{f}\cos\frac{\hb{n}\pi x}{\hd{L}}\dd x}
+\rteil{Variablen}
+wie oben; $\hc{a_n}$ = Kosinusreihe von $\hg{f}$.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt RB-Typ: $\hf{u}_x=0$ am Rand $\Rightarrow$ Neumann $\Rightarrow$ $\cos$-Moden \emph{mit} $\hb{n}=0$.
+\schritt Separieren wie bei Dirichlet, aber $X'(0)=X'(\hd{L})=0$: $\ha{\lambda}=0$ gibt $X=$ konst.\ (zulässig!), $\ha{\lambda}>0$ gibt $\cos\frac{\hb{n}\pi x}{\hd{L}}$.
+\schritt Koeffizienten vergleichen oder Formel.
+\schritt Zusatzfragen: Mittelwert $\frac1{\hd{L}}\int_0^{\hd{L}}\hf{u}\dd x=\hc{a_0}$ (konstant in $t$); $\lim_{t\to\infty}\hf{u}=\hc{a_0}$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Konstante $\hc{a_0}$ nicht vergessen; Faktor $\frac1{\hd{L}}$, nicht $\frac2{\hd{L}}$.
+\item $\hg{f}$ mit $\cos^2x$ o.\,ä.: erst mit $\cos^2x=\frac{1+\cos2x}2$ umschreiben \lnk{R:trig}{Trig}.
+\end{itemize}}
+\beispiel{\sref{S3A1}{S3 A1}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[SEP:recht]{Laplace-Gleichung auf dem Rechteck}
+\begin{rezept}{$\Delta u=0$ auf $(0,L)\times(0,H)$}
+\rteil{Bild: was ist gegeben?}
+Platte im Gleichgewicht (keine Zeit $t$). \textbf{Eine} Seite trägt Daten $\hg{f}$, die anderen drei sind $0$.
+{\centering
+\begin{tikzpicture}[x=11mm,y=9mm,font=\scriptsize]
+\fill[TC!8] (0,0) rectangle (3.6,2);
+\draw[line width=0.6pt] (0,0)--(3.6,0)--(3.6,2) (0,2)--(0,0);
+\draw[TC!80!black,line width=1.4pt] (0,2)--(3.6,2);
+\node[above] at (1.8,2) {oben $y=\he{H}$: \ $\hf{u}=\hg{f}(x)$ \ \textbf{(Daten)}};
+\node[below] at (1.8,0) {unten $y=0$: \ $\hf{u}=0$};
+\node[left,align=right] at (0,1) {links\\$x=0$\\$\hf{u}=0$};
+\node[right,align=left] at (3.6,1) {rechts\\$x=\hd{L}$\\$\hf{u}=0$};
+\draw[->,hlB!50!black,line width=0.5pt] (0.4,0.55)--(3.2,0.55) node[midway,above,align=center]{$x$: zwei Null-Ränder $\Rightarrow\sin$};
+\draw[->,orange!60!black,line width=0.5pt] (0.25,0.15)--(0.25,1.85) node[pos=0.72,right]{$y$: zur Daten-Seite $\Rightarrow\sinh$};
+\end{tikzpicture}\par}
+\rteil{Formel \textcircled{\scriptsize 1}: Lösung (Daten oben)}
+\zeile{\hf{u}(x,y)=\sum_{\hb{n}\ge1}\hc{A_n}\,\underbrace{\sin\frac{\hb{n}\pi x}{\hd{L}}}_{\text{Form in }x}\;\underbrace{\frac{\sinh(\hb{n}\pi y/\hd{L})}{\sinh(\hb{n}\pi\he{H}/\hd{L})}}_{\text{Höhenregler}}}
+\begin{itemize}
+\item $\sin\frac{\hb{n}\pi x}{\hd{L}}$: Form in $x$, ist $0$ bei $x=0$ und $x=\hd{L}$.
+\item Höhenregler: $0$ bei $y=0$ ($\sinh0=0$), \textbf{genau 1} bei $y=\he{H}$.
+\item $\hc{A_n}$: wie viel von der Welle $\hb{n}$ am Daten-Rand vorkommt.
+\end{itemize}
+\rteil{Formel \textcircled{\scriptsize 2}: Koeffizienten}
+\zeile{\hc{A_n}=\frac{2}{\hd{L}}\int_0^{\hd{L}}\hg{f}(x)\,\sin\frac{\hb{n}\pi x}{\hd{L}}\dd x}
+\rteil{Zusammenhang \textcircled{\scriptsize 1}$\to$\textcircled{\scriptsize 2}}
+In \textcircled{\scriptsize 1} $y=\he{H}$ einsetzen $\Rightarrow$ Höhenregler $=1$:
+\zeile{\hf{u}(x,\he{H})=\sum_{\hb{n}\ge1}\hc{A_n}\sin\frac{\hb{n}\pi x}{\hd{L}}\overset{!}{=}\hg{f}(x)}
+Das ist die \textbf{Sinusreihe von $\hg{f}$} auf $(0,\hd{L})$ \lnk{FR:reihe}{Fourierreihe}. \textcircled{\scriptsize 2} ist genau die Formel für deren Koeffizienten. Die $\hc{A_n}$ sind also die Sinus-Koeffizienten der Randdaten, \emph{sonst nichts}.\\
+\textbf{Ist $\hg{f}$ schon eine Sinus-Summe} (z.\,B.\ $\hc{2}\sin\hb{1}x\hc{-1}\sin\hb{2}x$): kein Integral, $\hc{A_n}$ direkt ablesen.
+\rteil{Zurück in \textcircled{\scriptsize 1} einsetzen}
+Jedes $\hc{A_n}\neq0$ ergibt \textbf{einen} Summanden: in \textcircled{\scriptsize 1} $\hb{n}$ und $\hc{A_n}$ einsetzen, alle Summanden mit $\hc{A_n}=0$ fallen weg. Die Summe wird endlich.\\
+Bsp.\ $\hd{L}=\hd{\pi}$, $\he{H}=\he{1}$: $\hc{A_1}=\hc{2}$ (bei $\hb{n}=\hb{1}$), $\hc{A_2}=\hc{-1}$ (bei $\hb{n}=\hb{2}$):
+\zeile{\hf{u}=\hc{2}\cdot\sin\hb{1}x\cdot\frac{\sinh(\hb{1}y)}{\sinh(\hb{1}\cdot\he{1})}\;\hc{-\,1}\cdot\sin\hb{2}x\cdot\frac{\sinh(\hb{2}y)}{\sinh(\hb{2}\cdot\he{1})}}
+Muster (bei $\hd{L}=\pi$):
+\zeile{\underbrace{\hc{c}\sin(\hb{k}x)}_{\text{Term in }f}\quad\rightsquigarrow\quad\underbrace{\hc{c}\sin(\hb{k}x)\cdot\frac{\sinh(\hb{k}y)}{\sinh(\hb{k}\he{H})}}_{\text{Term in }u}}
+Jeder Sinus von $\hg{f}$ bekommt also nur seinen eigenen Höhenregler angehängt.\\
+Muss integriert werden (z.\,B.\ $\hg{f}=x$): $\hc{A_n}$ als Formel in $\hb{n}$ in \textcircled{\scriptsize 1} einsetzen, Summe bleibt unendlich.
+\rteil{Wo wird welche Randbedingung eingesetzt?}
+{\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{17mm}>{\raggedright\arraybackslash}p{47mm}@{}}
+\textbf{Rand} & \textbf{eingesetzt in} $\Rightarrow$ \textbf{Folge}\\\hline
+$x=0$, $x=\hd{L}$:\newline $\hf{u}=0$ & $X(0)=X(\hd{L})=0$ (Eigenwertproblem)\newline$\Rightarrow X=\sin\frac{\hb{n}\pi x}{\hd{L}}$,\ \ $\ha{\lambda}=\big(\frac{\hb{n}\pi}{\hd{L}}\big)^2$\\
+$y=0$:\newline $\hf{u}=0$ & $Y(0)=0$ in $Y=a\cosh\frac{\hb{n}\pi y}{\hd{L}}+b\sinh\frac{\hb{n}\pi y}{\hd{L}}$\newline$\Rightarrow a=0$, nur $\sinh$ bleibt\\
+$y=\he{H}$:\newline $\hf{u}=\hg{f}(x)$ & \textbf{erst am Schluss} in \textcircled{\scriptsize 1}\newline$\Rightarrow$ Koeffizientenvergleich bzw.\ \textcircled{\scriptsize 2}\\\hline
+\end{tabular}\par}
+\textbf{Merksatz:} Null-Ränder (homogen) gehen in die Separation ($X$, $Y$); der Daten-Rand (inhomogen) wird \textbf{zuletzt} eingesetzt und bestimmt nur $\hc{A_n}$.
+\rteil{Daten auf einer anderen Seite}
+{\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{17mm}l@{}}
+\textbf{Daten} & \textbf{Summand} (ohne $\hc{A_n}$)\\\hline
+oben:\newline $\hf{u}(x,\he{H})=\hg{f}$ & $\sin\frac{\hb{n}\pi x}{\hd{L}}\cdot\frac{\sinh(\hb{n}\pi y/\hd{L})}{\sinh(\hb{n}\pi\he{H}/\hd{L})}$\\
+unten:\newline $\hf{u}(x,0)=\hg{f}$ & $\sin\frac{\hb{n}\pi x}{\hd{L}}\cdot\frac{\sinh(\hb{n}\pi(\he{H}-y)/\hd{L})}{\sinh(\hb{n}\pi\he{H}/\hd{L})}$\\
+rechts:\newline $\hf{u}(\hd{L},y)=\hh{g}$ & $\sin\frac{\hb{n}\pi y}{\he{H}}\cdot\frac{\sinh(\hb{n}\pi x/\he{H})}{\sinh(\hb{n}\pi\hd{L}/\he{H})}$\\
+links:\newline $\hf{u}(0,y)=\hh{g}$ & $\sin\frac{\hb{n}\pi y}{\he{H}}\cdot\frac{\sinh(\hb{n}\pi(\hd{L}-x)/\he{H})}{\sinh(\hb{n}\pi\hd{L}/\he{H})}$\\\hline
+\end{tabular}\par}
+Oben/unten: \textcircled{\scriptsize 2} mit $\hd{L}$, $x$. Links/rechts:
+\zeile{\hc{A_n}=\frac2{\he{H}}\int_0^{\he{H}}\hh{g}(y)\sin\frac{\hb{n}\pi y}{\he{H}}\dd y}
+Regel: $\sinh(\dots)$ ist $0$ am \emph{gegenüberliegenden} Rand: Daten bei $y=0$ $\Rightarrow$ $\sinh$ von $(\he{H}-y)$.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt \textbf{Skizze} wie oben: welche Seite(n) tragen Daten? $\hd{L}$, $\he{H}$ ablesen.
+\schritt \textbf{Mehrere Daten-Seiten?} Aufteilen $\hf{u}=v+w$: jede Teillösung trägt die Daten \emph{einer} Seite, auf den drei anderen $0$ (Superposition), \sref{S3A3}{S3 A3}.
+\schritt Passenden Summand aus der Tabelle nehmen (oder separieren: $\hf{u}=X(x)Y(y)$, Null-Ränder einsetzen wie oben).
+\schritt Daten-Rand einsetzen $\Rightarrow$ $\hc{A_n}$ ablesen oder mit \textcircled{\scriptsize 2} integrieren \lnk{R:intlist}{Integrale}.
+\schritt Punktwert: einsetzen; $\sin(\hb{n}\pi)=0$, $\sin\frac{\hb{n}\pi}2=0,1,0,-1$ \lnk{R:trig}{Trig}.
+\schritt \textbf{Probe}: an allen 4 Rändern einsetzen (Null-Ränder: $\sin0$, $\sin\hb{n}\pi$, $\sinh0$; Daten-Rand: Bruch $=1$).
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Ohne Normierung schreibt man oft $\hf{u}=\sum\hc{B_n}\sin\frac{\hb{n}\pi x}{\hd{L}}\sinh\frac{\hb{n}\pi y}{\hd{L}}$. Dann gilt $\hc{B_n}\sinh\frac{\hb{n}\pi\he{H}}{\hd{L}}=\hc{A_n}$, also $\hc{B_n}=\hc{A_n}/\sinh(\dots)$. Beides ist dasselbe.
+\item Ist $\hd{L}=\pi$, kürzt sich $\pi$: $\sin\hb{n}x\cdot\frac{\sinh\hb{n}y}{\sinh\hb{n}\he{H}}$.
+\item Im $\sinh$ steht immer $\frac{\hb{n}\pi}{\text{Länge der Sinus-Richtung}}$, auch wenn die Platte nicht quadratisch ist.
+\item Neumann-Ränder ($\partial_n\hf{u}=0$): $\cos$ statt $\sin$ (mit $\hb{n}=0$), $\cosh$ statt $\sinh$.
+\end{itemize}}
+\beispiel{\sref{S2A2}{S2 A2} (eine Seite) · \sref{S3A3}{S3 A3} (zwei Seiten)}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[SEP:kreis]{Laplace-Gleichung auf der Kreisscheibe}
+\begin{rezept}{Dirichlet-Problem auf $B_R(0)$}
+\rteil{Formel}
+\zeile{\Delta\hf{u}=0\text{ in }r<\hd{R},\qquad \hf{u}(\hd{R},\theta)=\hg{f}(\theta)}
+\zeile{\hf{u}(r,\theta)=\hc{a_0}+\sum_{\hb{n}\ge1}\Big(\frac{r}{\hd{R}}\Big)^{\hb{n}}\big(\hc{a_n}\cos\hb{n}\theta+\hc{b_n}\sin\hb{n}\theta\big)}
+\zeile{r^{\hb{n}}\cos\hb{n}\theta=\mathrm{Re}(x+iy)^{\hb{n}},\qquad r^{\hb{n}}\sin\hb{n}\theta=\mathrm{Im}(x+iy)^{\hb{n}}}
+\rteil{Variablen}
+$\hd{R}$ Radius · $\hg{f}$ Randwerte · $\hc{a_n},\hc{b_n}$ Fourier-Koeffizienten von $\hg{f}(\theta)$.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Randwert in Polarkoordinaten: $x=\hd{R}\cos\theta$, $y=\hd{R}\sin\theta$ einsetzen.
+\schritt Potenzen in $\cos\hb{n}\theta$, $\sin\hb{n}\theta$ umwandeln: $\cos^2=\frac{1+\cos2\theta}{2}$, $\sin^3\theta=\frac{3\sin\theta-\sin3\theta}{4}$ \lnk{R:trig}{Trig}.
+\schritt Jeden Term $\cos\hb{n}\theta$, $\sin\hb{n}\theta$ mit $(r/\hd{R})^{\hb{n}}$ multiplizieren.
+\schritt Zurück in kartesisch: $r\cos\theta=x$, $r\sin\theta=y$, $r^2\cos2\theta=x^2-y^2$, $r^2\sin2\theta=2xy$, $r^3\sin3\theta=3x^2y-y^3$, $r^4\cos4\theta=x^4-6x^2y^2+y^4$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Ist der Randwert schon harmonisch (z.\,B.\ $\e^x\cos y=\mathrm{Re}\,\e^{x+iy}$), ist er selbst die Lösung.
+\item Konstante bleibt konstant; $\cos\hb{n}\theta$ bekommt den Faktor $(r/\hd{R})^{\hb{n}}$, nicht $r^{\hb{n}}$.
+\item Probe: auf dem Rand $x^2+y^2=\hd{R}^2$ muss $\hg{f}$ herauskommen.
+\item Mittelwerteigenschaft: $\hf{u}(0,0)=\hc{a_0}$ = Mittelwert der Randwerte.
+\end{itemize}}
+\beispiel{\sref{S12A1}{S12 A1}}
+\end{rezept}

@@ -1,0 +1,266 @@
+% =====================================================================
+%  Analysis III (MAVT/MATL, HS 2026) – Zusammenfassung für die Klausur
+%  A4 quer, 4 Spalten, 20 Seiten (10 Blätter doppelseitig)
+%  Kompilieren: pdflatex main.tex  (3x, damit Links/Seitenzahlen/Rücklinks stimmen)
+%
+%  KONVENTIONEN (gelten für ALLE Kapitel):
+%   - Themen laufen ohne Seitenumbruch hintereinander (ein multicols für alles), Kopfzeile zeigt Thema.
+%   - Aufbau je Thema: X.0 Kochrezept "Aufgabe erkennen" (Serien-Aufgabentyp -> Unterabschnitt + Links
+%     auf die Serien-Aufgaben), X.1 blaue Box Grundformeln (grundformel), dann ein Unterabschnitt je
+%     Aufgabentyp: \aufgdazu{Links auf Aufgaben} + Formeln + Rezept "Vorgehen" + Serien-Aufgaben
+%     (\aufgabe{Aufgabenstellung} \weg Schritte \ergebnis{}), am Ende Nachschlage-Teile (Regeln, Tabelle).
+%   - Regelsammlung: eigenständig, KEINE Links/Rücklinks zu anderen Abschnitten.
+%   - Jedes Thema beginnt mit X.0 Kochrezepte (Tabelle "Welches Rezept?" + Rezepte XA, XB …),
+%     Schritte mit \schritt, Links mit \lnk{label}{Text} -> automatische Rücklinks.
+%     Ausnahme: Regelsammlung hat KEINE Rezepte, nur Regeln + Listen, linksbündig (\zflinkstrue).
+%   - Unterthemen nummeriert mit \abschnitt[label]{Titel}.
+%   - Variablen nach ROLLE einfärben, überall gleich (auch in Beispielaufgaben die Zahlenwerte):
+%       \ha{} gelb  = Verschiebung/Stelle/Rate im Exponent (a, x_1)
+%       \hb{} blau  = Frequenz (omega, b, n in sin nx)
+%       \hc{} grün  = Potenz / Steigung (n in t^n, m bei Geraden)
+%       \hd{} rosa  = zweite Stelle / Periode / zweite Frequenz (b, T, m, x_2)
+%       \he{} orange= Höhe / Konstante (k, c)
+%       \hf{} violett= gesuchte Funktion (y, Y)
+%       \hg{} türkis = gegebene Funktion / rechte Seite (f, F, r, R)
+%       \hh{} beige  = zweite Funktion / Kern (g, G, k, K)
+%   - Serien-Aufgaben mit Lösungsweg + \ergebnis{}; Skizzen mit TikZ, wo sie Muster zeigen.
+%   - Kästen offen (umbrechbar); Formeln nicht mitten umbrechen (\zeile, \zwei).
+% =====================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% \usepackage[ngerman]{babel}  % (in Overleaf aktivierbar: deutsche Silbentrennung)
+\usepackage{lmodern}
+\usepackage[a4paper,landscape,left=6mm,right=6mm,top=9mm,bottom=5mm,headsep=2mm,headheight=10pt,footskip=0pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{multicol}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs}
+\usepackage{tikz}
+\usepackage{needspace}
+\usepackage{refcount}
+\usepackage{ragged2e}
+\usepackage{tocloft}
+\usepackage[hidelinks]{hyperref}
+
+\makeatletter
+% ---------- Schrift & Abstände (platzsparend) ----------
+\renewcommand{\normalsize}{\fontsize{7}{8.1}\selectfont}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\clubpenalty=300 \widowpenalty=300
+\setlength{\columnsep}{3mm}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\multicolsep}{0pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{1.5pt}\setlength{\belowdisplayskip}{1.5pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{1pt}}
+\setlist{nosep,leftmargin=8pt,labelsep=2pt}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- Themenfarben ----------
+\definecolor{cNav}{HTML}{37474F}
+\definecolor{cPDE}{HTML}{1565C0}   % T1 Grundlagen PDE
+\definecolor{cSep}{HTML}{E65100}   % T2 Separation / Wärme / Laplace-Gl.
+\definecolor{cWel}{HTML}{C62828}   % T3 Welle / d'Alembert
+\definecolor{cFR}{HTML}{2E7D32}    % T4 Fourierreihen
+\definecolor{cFT}{HTML}{00838F}    % T5 Fouriertransformation
+\definecolor{cLT}{HTML}{6A1B9A}    % T6 Laplacetransformation
+\definecolor{cWzg}{HTML}{5D4037}   % T7 Werkzeuge / Numerik
+\definecolor{cReg}{HTML}{424242}   % Regelsammlung
+\colorlet{TC}{cNav}
+\newcommand{\themaname}{Wegfinder}
+
+% \thema{Name}{Farbe}{Label}: neues Thema auf neuer Seite
+\newcommand{\thema}[3]{%
+  \par\tocontrue\xglobal\colorlet{TC}{#2}\gdef\themaname{#1}%
+  \refstepcounter{themanr}\setcounter{abschnitt}{0}\setcounter{rezeptnr}{0}\label{#3}%
+  \expandafter\xdef\csname zfTN\arabic{themanr}\endcsname{\unexpanded{#1}}%
+  \expandafter\xdef\csname zfTC\arabic{themanr}\endcsname{#2}%
+  \expandafter\xdef\csname zfTL\arabic{themanr}\endcsname{#3}\xdef\zfmaxthemen{\arabic{themanr}}
+  \addcontentsline{toc}{section}{\protect\textcolor{#2}{\protect\rule{5pt}{5pt}}\ \protect\textbf{#1}}%
+  \addtocontents{toc}{\protect\colorlet{TCtoc}{#2}}%
+  \vspace{3pt}\noindent\colorbox{#2!80!black}{\parbox{\dimexpr\linewidth-2\fboxsep}{\rule{0pt}{11pt}\textcolor{white}{\large\bfseries #1}}}\par\nobreak\vspace{1pt}\nobreak}
+\colorlet{TCtoc}{cNav}
+\newif\iftocon
+
+% ---------- Kopfzeile ----------
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+% Kopfzeile zeigt das Thema oben auf der Seite (+ evtl. das Thema, das auf der Seite neu beginnt)
+% Thema oben auf der Seite = letztes Thema, das VOR dieser Seite begonnen hat (aus Labels des letzten Laufs)
+\newcount\zf@i \def\zfmaxthemen{0}
+\AtEndDocument{\immediate\write\@auxout{\gdef\string\zfmaxthemenaux{\zfmaxthemen}}}
+\def\zfmaxthemenaux{0}
+\newcommand{\zfthemabox}[1]{\colorbox{\csname zfTC#1\endcsname}{\strut\textcolor{white}{\bfseries\ \csname zfTN#1\endcsname\ }}}
+\newcommand{\zfhead}{%
+  \def\zf@T{0}\def\zf@B{0}\def\zf@S{0}\zf@i=1
+  \@whilenum\zf@i<\numexpr\zfmaxthemenaux+1\relax\do{%
+    \@ifundefined{zfTL\the\zf@i}{}{%
+    \edef\zf@p{\getpagerefnumber{\csname zfTL\the\zf@i\endcsname}}%
+    \ifnum\zf@p<\value{page}\edef\zf@T{\the\zf@i}\fi
+    \ifnum\zf@p>\value{page}\else\edef\zf@B{\the\zf@i}\fi
+    \ifnum\zf@p=\value{page}\ifnum\zf@S=0 \edef\zf@S{\the\zf@i}\fi\fi}%
+    \advance\zf@i by 1}%
+  \ifnum\zf@T=0 \let\zf@T\zf@S\fi
+  \ifnum\zf@T=0 \colorbox{cNav}{\strut\textcolor{white}{\bfseries\ Wegfinder\ }}%
+  \else\zfthemabox{\zf@T}\ifnum\zf@B=\zf@T\else\ $\blacktriangleright$\ \zfthemabox{\zf@B}\fi\fi}
+\fancyhead[L]{\zfhead}
+\fancyhead[C]{\hyperref[nav]{\textcolor{cNav}{\footnotesize$\blacktriangleleft$ Wegfinder}}}
+\fancyhead[R]{\footnotesize Analysis III · HS26 · Seite \thepage}
+
+% ---------- Überschriften ----------
+% ---------- Nummerierung ----------
+\newcounter{themanr}\newcounter{abschnitt}\newcounter{rezeptnr}
+\renewcommand{\theabschnitt}{\arabic{themanr}.\arabic{abschnitt}}
+\renewcommand{\therezeptnr}{\arabic{themanr}\Alph{rezeptnr}}
+% \abschnitt[label]{Titel}: nummeriertes Unterthema (X.0, X.1, ...) + automatische Rücklinks
+\newcommand{\abschnitt}[2][]{%
+  \par\vspace{1pt}%
+  \iftocon\refstepcounter{abschnitt}\addcontentsline{toc}{subsection}{\theabschnitt\ #2}%
+    \def\zf@nr{\theabschnitt\ }\else\def\zf@nr{}\fi
+  \noindent\colorbox{TC}{\parbox{\dimexpr\linewidth-2\fboxsep}{\strut\textcolor{white}{\bfseries \zf@nr#2}}}%
+  \if\relax\detokenize{#1}\relax\else\label{#1}\fi\par\nobreak
+  \iftocon\ifzflinks\else\zfshowback{\theabschnitt}\fi\fi\vspace{1pt}\nobreak}
+% ---------- Rücklinks: Rezept-Schritt -> Unterthema -> zurück ----------
+\def\zfstep{}
+\newcommand{\schritt}{\item\edef\zfstep{\therezeptnr.\arabic{enumi}}\label{zfstep:\zfstep}}
+\newcommand{\zfrecordback}[1]{\ifx\zfstep\@empty\else
+  \IfRefUndefinedExpandable{#1}{}{\edef\zf@tmp{\getrefnumber{#1}}%
+  \immediate\write\@auxout{\string\zfback{\zf@tmp}{\zfstep}}}\fi}
+\newcommand{\zfback}[2]{\@ifundefined{zfbd@#1@#2}{%
+  \global\@namedef{zfbd@#1@#2}{}%
+  \@ifundefined{zfbl@#1}{\global\@namedef{zfbl@#1}{}}{}%
+  \expandafter\g@addto@macro\csname zfbl@#1\endcsname{\zfbacklink{#2}}}{}}
+\newcommand{\zfbacklink}[1]{\hyperref[zfstep:#1]{\textbf{#1}\textsuperscript{\,S.\pageref*{zfstep:#1}}}\ \ }
+\newcommand{\zfshowback}[1]{\@ifundefined{zfbl@#1}{}{\par\nobreak{\footnotesize\color{TC!75!black}$\hookleftarrow$ zurück zu Schritt:\ \csname zfbl@#1\endcsname}\par\nobreak}}
+\newcommand{\unter}[2][]{%
+  \par\vspace{1pt}\noindent{\color{TC}\bfseries #2}\if\relax\detokenize{#1}\relax\else\phantomsection\label{#1}\fi\par\nobreak}
+
+% ---------- Detail-Inhaltsverzeichnis ----------
+\renewcommand{\cftsecfont}{\normalsize}\renewcommand{\cftsecpagefont}{\normalsize\bfseries}
+\renewcommand{\cftsubsecfont}{\normalsize\color{TCtoc!80!black}}\renewcommand{\cftsubsecpagefont}{\normalsize}
+\setlength{\cftbeforesecskip}{2pt}\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftsecindent}{0pt}\setlength{\cftsubsecindent}{7pt}
+\setlength{\cftsubsecnumwidth}{0pt}\setlength{\cftsecnumwidth}{0pt}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\contentsname}{}
+\setcounter{tocdepth}{2}
+
+% ---------- Boxen ----------
+\tcbset{zf/.style={enhanced,boxrule=0.4pt,arc=1pt,left=1.5pt,right=1.5pt,top=1pt,bottom=1pt,
+  boxsep=0pt,before upper=\RaggedRight,before skip=2pt,after skip=2pt,fonttitle=\bfseries,
+  coltitle=white,toptitle=0.3pt,bottomtitle=0.3pt}}
+% ---- Offene Kästen: Titelbalken + Inhalt + Abschlusslinie ----
+% (keine Rahmen, damit LaTeX sie automatisch über Spalten/Seiten umbrechen kann)
+\newcommand{\zftitel}[3]{\par\vspace{1pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\strut\textcolor{#2}{\bfseries #3}}}\par\nobreak\vspace{0.5pt}\nobreak}
+\newcommand{\zfende}{\par\nobreak\vspace{0.5pt}{\color{TC!45}\hrule height 0.5pt}\vspace{2pt}}
+% Formel-Kasten:  \begin{formel}{Titel} ... \end{formel}
+\newenvironment{formel}[2][]{\zftitel{TC!55}{white}{#2}\begingroup\RaggedRight}{\endgroup\zfende}
+% Kochrezept:     \begin{rezept}{Titel} ... \end{rezept}
+% Kochrezept: \begin{rezept}[Label]{Titel} ... Schritte mit \schritt ... \end{rezept}
+\newenvironment{rezept}[2][]{\iftocon\refstepcounter{rezeptnr}\def\zf@rn{Rezept \therezeptnr: }\else\def\zf@rn{}\fi
+  \zftitel{TC!65!black}{white}{\textcircled{\tiny R} \zf@rn#2}%
+  \if\relax\detokenize{#1}\relax\else\label{#1}\fi
+  \begingroup\RaggedRight\setlist[enumerate,1]{label=\arabic*.,ref=\therezeptnr.\arabic*}}{\endgroup\zfende}
+% Falle (kurz, bleibt gerahmt)
+\newtcolorbox{falle}[1][]{zf,colback=red!5,colframe=red!60!black,title={Falle!},#1}
+% Serien-Aufgabe: \begin{serie}{Label}{Serie x · Ay}{Titel} ... \end{serie}
+\newenvironment{serie}[4][]{\zftitel{TC!18}{black}{\phantomsection\label{#2}\textcolor{TC}{#3}\ \ #4}\begingroup\RaggedRight}{\endgroup\zfende}
+% Grundformeln: blaue Box mit dem Wichtigsten eines Themas
+\newtcolorbox{grundformel}[1][Grundformeln -- das Wichtigste]{zf,colback=blue!5,colframe=blue!55!black,colbacktitle=blue!55!black,title={#1}}
+% In Unterabschnitten: Links auf passende Serien-Aufgaben
+\newcommand{\aufgdazu}[1]{\par{\footnotesize\textbf{Aufgaben:} #1}\par}
+% In Serien-Aufgaben: Aufgabenstellung und Rezept
+\newcommand{\aufgabe}[1]{\par{\textbf{Aufgabe:} \itshape #1}\par}
+\newcommand{\weg}{\par\textbf{Rezept:}\nobreak}
+% Teile eines Kochrezepts: \rteil{Formel} / \rteil{Variablen} / \rteil{Lösen}; \achtung{...}
+\newcommand{\rteil}[1]{\par\vspace{1.5pt}{\color{TC!75!black}\bfseries #1}\par\nobreak}
+\newcommand{\achtung}[1]{\par\vspace{1.5pt}{\color{red!65!black}\bfseries Achtung / Sonderfälle}\par\nobreak #1\par}
+% Verweis im Rezept auf Beispielaufgabe(n): \beispiel{\sref{S3A1}{S3 A1} · ...}
+\newcommand{\beispiel}[1]{\par\vspace{1pt}{\bfseries Beispiel:} #1\par}
+% In Serien-Aufgaben: Link zurück zum Rezept
+\newcommand{\zumrezept}[1]{{\footnotesize Rezept: \lnk{#1}{}}\par}
+% Abschnitt im Teil "Serienaufgaben" mit der Farbe des zugehörigen Themas
+\newcommand{\aufgthema}[3]{\xglobal\colorlet{TC}{#1}\abschnitt[#3]{#2}}
+% Geplant (Platzhalter)
+\newtcolorbox{geplant}[1]{zf,colback=gray!8,colframe=gray!60,coltitle=white,colbacktitle=gray!60,title={Geplant: #1}}
+
+% ---------- Links ----------
+% \lnk{label}{Text}: Querverweis mit Seitenzahl
+\newcommand{\lnk}[2]{\zfrecordback{#1}\hyperref[#1]{\textcolor{TC!80!black}{$\triangleright$\,\textbf{\ref*{#1}}\,#2\,\textsuperscript{\tiny S.\pageref*{#1}}}}}
+% \sref{label}{Anzeige}: Verweis auf Serien-Aufgabe (grau, falls noch nicht vorhanden)
+\newcommand{\sref}[2]{\@ifundefined{r@#1}{\textcolor{gray!60}{#2}}{\hyperref[#1]{\textcolor{blue!60!black}{\underline{#2}}\textsuperscript{\tiny S.\pageref*{#1}}}}}
+\newcommand{\Lap}{\mathcal{L}}
+\newcommand{\Lapinv}{\mathcal{L}^{-1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+% \regel{label}{Name}{Formel}: eine Rechenregel pro Zeile, verlinkbar
+\newcommand{\regel}[3]{\par\noindent\if\relax\detokenize{#1}\relax\else\phantomsection\label{#1}\fi
+  {\color{TC!70!black}\bfseries #2}\hfill$\displaystyle #3$\par\vspace{0.6pt}}
+\newcommand{\TS}{\rule[-7.6pt]{0pt}{19pt}}% Tabellen-Strut für Brüche
+% ---------- Mini-Graphen (TikZ) ----------
+\tikzset{mg/.style={x=3.4mm,y=3.4mm,line width=0.35pt,font=\tiny},
+  kurve/.style={TC,line width=0.9pt},hilf/.style={gray,dashed,line width=0.3pt}}
+% \mgachsen{xmax}{ymax}: Achsen für Mini-Graph
+\newcommand{\mgachsen}[2]{\draw[->,gray] (0,0)--(#1,0) node[right,black]{$t$};\draw[->,gray] (0,-0.3)--(0,#2);}
+% \bild{tikz}{f(t)}{F(s)}{Quelle}: eine Zelle der Bildergalerie
+\newcommand{\bild}[4]{\begin{minipage}[t]{0.495\linewidth}\centering #1\\[-1pt]
+  {\footnotesize$#2$}\\[1pt]{\footnotesize$\to\ \displaystyle #3$}\if\relax\detokenize{#4}\relax\else\\{\tiny #4}\fi\end{minipage}}
+% \trow{f}{F}{f}{F}: eine Zeile der Transformationstabelle (einzeln umbrechbar)
+% \zeile{Formel}: zentrierte Formelzeile (umbrechbar)
+\newif\ifzflinks % \zflinkstrue: Formelzeilen linksbündig + keine Rücklinks (Regelsammlung)
+\newcommand{\zfausr}{\ifzflinks\raggedright\else\centering\fi}
+\newcommand{\zeile}[1]{\par{\zfausr\binoppenalty=10000\relpenalty=10000 $\displaystyle #1$\par}\vspace{0.6pt}}
+% \zwei{Formel}{Formel}: zwei kurze Formeln nebeneinander
+\newcommand{\zwei}[2]{\ifzflinks\zeile{#1\qquad #2}\else\zweigrid{#1}{#2}\fi}
+\newcommand{\zweigrid}[2]{\par\noindent\begin{minipage}[c]{0.5\linewidth}\zfausr\binoppenalty=10000\relpenalty=10000 $\displaystyle #1$\end{minipage}%
+  \begin{minipage}[c]{0.5\linewidth}\zfausr\binoppenalty=10000\relpenalty=10000 $\displaystyle #2$\end{minipage}\par\vspace{1.2pt}}
+\newcommand{\trow}[4]{\par\nointerlineskip\noindent\begin{tabular*}{\linewidth}{@{}>{\binoppenalty=10000\relpenalty=10000 $}p{10.5mm}<{$}>{$\displaystyle\TS}p{16mm}<{$}|>{\binoppenalty=10000\relpenalty=10000 $}p{18.5mm}<{$}>{$\displaystyle}l<{$}@{}}#1&#2&#3&#4\end{tabular*}\par}
+% ---------- Farbmarkierung von Variablen (gleiche Rolle = gleiche Farbe) ----------
+\definecolor{hlA}{HTML}{FFF09A}  % a : Verschiebung / Stelle
+\definecolor{hlB}{HTML}{BDE5FF}  % omega : Frequenz
+\definecolor{hlC}{HTML}{C6F1C6}  % n : Potenz / Exponent
+\definecolor{hlD}{HTML}{FFD3E4}  % b, T : zweite Stelle / Periode
+\definecolor{hlE}{HTML}{FFDDB3}  % k : Höhe / Konstante
+\definecolor{hlF}{HTML}{E3D3FF}  % y, Y : gesuchte Funktion
+\definecolor{hlG}{HTML}{BFEFE8}  % f, F, r, R : gegebene Funktion / rechte Seite
+\definecolor{hlH}{HTML}{EADBC0}  % g, G, k, K : zweite Funktion / Kern
+\newcommand{\hlbox}[2]{{\setlength{\fboxsep}{0.5pt}\mathchoice
+  {\colorbox{#1}{$\displaystyle #2$}}{\colorbox{#1}{$\textstyle #2$}}%
+  {\colorbox{#1}{$\scriptstyle #2$}}{\colorbox{#1}{$\scriptscriptstyle #2$}}}}
+\newcommand{\ha}[1]{\hlbox{hlA}{#1}}
+\newcommand{\hb}[1]{\hlbox{hlB}{#1}}
+\newcommand{\hc}[1]{\hlbox{hlC}{#1}}
+\newcommand{\hd}[1]{\hlbox{hlD}{#1}}
+\newcommand{\he}[1]{\hlbox{hlE}{#1}}
+\newcommand{\hf}[1]{\hlbox{hlF}{#1}}
+\newcommand{\hg}[1]{\hlbox{hlG}{#1}}
+\newcommand{\hh}[1]{\hlbox{hlH}{#1}}
+% Wegfinder: \gruppe{Farbe}{Thema}, \gehe{Farbe}{label}{Text} = Link mit Nummer + Seite
+\newcommand{\gruppe}[2]{\par\vspace{1pt}\noindent{\color{#1}\rule{5pt}{5pt}\ \bfseries #2}\par\nobreak}
+\newcommand{\gehe}[3]{\hyperref[#2]{\textcolor{#1!85!black}{$\to$\,\textbf{\ref*{#2}}\if\relax\detokenize{#3}\relax\else\,#3\fi\,\textsuperscript{\tiny S.\pageref*{#2}}}}}
+\newcommand{\ergebnis}[1]{\par{\centering\colorbox{TC!12}{$\displaystyle #1$}\par}}
+
+\makeatother
+\begin{document}
+\input{sections/00_wegfinder}
+\clearpage
+\begin{multicols*}{4}
+\input{sections/01_pde_grundlagen}
+\input{sections/02_separation}
+\input{sections/03_welle}
+\input{sections/04_fourierreihen}
+\input{sections/05_fouriertrafo}
+\input{sections/06_laplace}
+\input{sections/07_werkzeuge}
+\input{sections/09_aufgaben}
+\input{sections/08_regeln}
+\end{multicols*}
+\end{document}

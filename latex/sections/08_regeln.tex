@@ -1,0 +1,220 @@
+% ===================== Regelsammlung =====================
+\thema{Regelsammlung}{cReg}{R}
+\zflinkstrue % alle Formeln in der Regelsammlung linksbündig
+% ===================================================================
+%  BRÜCHE, POTENZEN, BINOME
+% ===================================================================
+\abschnitt[R:bruch]{Brüche, Potenzen, Binome}
+\zwei{\frac{\ha{a}}{\hd{b}}+\frac{\hc{c}}{\he{d}}=\frac{\ha{a}\he{d}+\hc{c}\hd{b}}{\hd{b}\he{d}}}{\frac{\ha{a}/\hd{b}}{\hc{c}/\he{d}}=\frac{\ha{a}\he{d}}{\hd{b}\hc{c}}}
+\zwei{(\ha{a}\pm\hd{b})^2=\ha{a}^2\pm2\ha{a}\hd{b}+\hd{b}^2}{\ha{a}^2-\hd{b}^2=(\ha{a}-\hd{b})(\ha{a}+\hd{b})}
+\zeile{(\ha{a}+\hd{b})^3=\ha{a}^3+3\ha{a}^2\hd{b}+3\ha{a}\hd{b}^2+\hd{b}^3}
+\zeile{\ha{a}^3\pm\hd{b}^3=(\ha{a}\pm\hd{b})(\ha{a}^2\mp\ha{a}\hd{b}+\hd{b}^2)}
+\zeile{\ha{a}^4-\hd{b}^4=(\ha{a}^2-\hd{b}^2)(\ha{a}^2+\hd{b}^2)}
+\zeile{1-\e^{-2x}=(1-\e^{-x})(1+\e^{-x})}
+\zeile{x^{\ha{a}}x^{\hd{b}}=x^{\ha{a}+\hd{b}}}
+\zeile{(x^{\ha{a}})^{\hd{b}}=x^{\ha{a}\hd{b}},\quad x^{-\ha{a}}=\frac1{x^{\ha{a}}},\quad x^{1/\hc{n}}=\sqrt[\hc{n}]{x}}
+\zeile{s^2+\hd{b}s+\he{c}=\big(s+\tfrac{\hd{b}}2\big)^2+\he{c}-\tfrac{\hd{b}^2}4\qquad\text{(quadratisch ergänzen)}}
+\zeile{x_{1,2}=\frac{-\hd{b}\pm\sqrt{\hd{b}^2-4\ha{a}\he{c}}}{2\ha{a}}\quad\text{für }\ha{a}x^2+\hd{b}x+\he{c}=0}
+\zeile{\binom{\hc{n}}{k}=\frac{\hc{n}!}{k!(\hc{n}-k)!},\qquad (2\hc{n})!!=2^{\hc{n}}\hc{n}!}
+
+\abschnitt[R:explog]{Exponential \& Logarithmus}
+\zwei{\e^{\ha{a}}\e^{\hd{b}}=\e^{\ha{a}+\hd{b}}}{(\e^{\ha{a}})^{\hd{b}}=\e^{\ha{a}\hd{b}}}
+\zwei{\ln(\ha{a}\hd{b})=\ln\ha{a}+\ln\hd{b}}{\ln\frac{\ha{a}}{\hd{b}}=\ln\ha{a}-\ln\hd{b}}
+\zwei{\ln(\ha{a}^{\hd{b}})=\hd{b}\ln\ha{a}}{\ha{a}^x=\e^{x\ln\ha{a}}}
+\zwei{\lim_{x\to\infty}x^{\hc{n}}\e^{-x}=0}{\lim_{x\to0^+}x\ln x=0}
+
+\abschnitt[R:trig]{Trigonometrie}
+\unter{Additionstheoreme}
+\zeile{\sin(\ha{\alpha}\pm\hd{\beta})=\sin\ha{\alpha}\cos\hd{\beta}\pm\cos\ha{\alpha}\sin\hd{\beta}}
+\zeile{\cos(\ha{\alpha}\pm\hd{\beta})=\cos\ha{\alpha}\cos\hd{\beta}\mp\sin\ha{\alpha}\sin\hd{\beta}}
+\zeile{\sin2\ha{\alpha}=2\sin\ha{\alpha}\cos\ha{\alpha}}
+\zeile{\sin\ha{\alpha}\cos\ha{\alpha}=\tfrac12\sin2\ha{\alpha}\qquad\text{(ja, vereinfachbar!)}}
+\zeile{\text{z.\,B. }\sin\ha{3x}\cos\ha{3x}=\tfrac12\sin\ha{6x}}
+\zeile{\int\sin\ha{x}\cos\ha{x}\dd x=-\tfrac14\cos2\ha{x}}
+\zeile{\cos2\ha{\alpha}=\cos^2\ha{\alpha}-\sin^2\ha{\alpha}=1-2\sin^2\ha{\alpha}}
+\zeile{\sin3\ha{\alpha}=3\sin\ha{\alpha}-4\sin^3\ha{\alpha},\qquad \cos3\ha{\alpha}=4\cos^3\ha{\alpha}-3\cos\ha{\alpha}}
+\unter{Produkt $\to$ Summe}
+\zeile{\sin\ha{\alpha}\sin\hd{\beta}=\tfrac12\big[\cos(\ha{\alpha}-\hd{\beta})-\cos(\ha{\alpha}+\hd{\beta})\big]}
+\zeile{\cos\ha{\alpha}\cos\hd{\beta}=\tfrac12\big[\cos(\ha{\alpha}-\hd{\beta})+\cos(\ha{\alpha}+\hd{\beta})\big]}
+\zeile{\sin\ha{\alpha}\cos\hd{\beta}=\tfrac12\big[\sin(\ha{\alpha}-\hd{\beta})+\sin(\ha{\alpha}+\hd{\beta})\big]}
+\unter{Summe $\to$ Produkt}
+\zeile{\sin\ha{\alpha}+\sin\hd{\beta}=2\sin\tfrac{\ha{\alpha}+\hd{\beta}}2\cos\tfrac{\ha{\alpha}-\hd{\beta}}2}
+\zeile{\cos\ha{\alpha}-\cos\hd{\beta}=-2\sin\tfrac{\ha{\alpha}+\hd{\beta}}2\sin\tfrac{\ha{\alpha}-\hd{\beta}}2}
+\unter{Potenzen reduzieren}
+\zwei{\sin^2x=\tfrac12(1-\cos2x)}{\cos^2x=\tfrac12(1+\cos2x)}
+\zeile{\sin^3x=\tfrac14(3\sin x-\sin3x)}
+\zeile{\cos^3x=\tfrac14(3\cos x+\cos3x)}
+\zeile{\sin^2x\cos^2x=\tfrac18(1-\cos4x),\qquad \sin^2x+\cos^2x=1}
+\unter{Werte ($\hb{n}\in\mathbb{Z}$)}
+\zeile{\sin\hb{n}\pi=0}
+\zeile{\cos\hb{n}\pi=(-1)^{\hb{n}}}
+\zeile{\sin\tfrac{\hb{n}\pi}2=0,1,0,-1,\ \cos\tfrac{\hb{n}\pi}2=1,0,-1,0}
+\zeile{\cos(x-\pi)=-\cos x}
+\zeile{\sin(x+\tfrac\pi2)=\cos x}
+\zeile{\sin(-x)=-\sin x}
+\zeile{\cos(-x)=\cos x}
+\unter{Einheitskreis}
+Punkt zum Winkel $\ha{\varphi}$: $(\hb{\cos\varphi},\hd{\sin\varphi})$, \ $\hc{\tan\varphi}=\frac{\hd{\sin\varphi}}{\hb{\cos\varphi}}$.\par
+{\centering
+\begin{tikzpicture}[scale=1.55,font=\tiny]
+\draw[->,gray] (-1.25,0)--(1.3,0) node[below,black]{$\hb{\cos}$};
+\draw[->,gray] (0,-1.2)--(0,1.25) node[above,black]{$\hd{\sin}$};
+\draw[TC,line width=0.6pt] (0,0) circle (1);
+\foreach \w in {30,45,60,120,135,150,210,225,240,300,315,330} \draw[gray!45,line width=0.25pt] (0,0)--(\w:1);
+\foreach \w in {0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330} \fill (\w:1) circle (0.55pt);
+% Winkel aussen am Kreis
+\foreach \w/\t in {30/\frac\pi6,45/\frac\pi4,60/\frac\pi3,120/\frac{2\pi}3,135/\frac{3\pi}4,150/\frac{5\pi}6,210/\frac{7\pi}6,225/\frac{5\pi}4,240/\frac{4\pi}3,300/\frac{5\pi}3,315/\frac{7\pi}4,330/\frac{11\pi}6}
+  \node[inner sep=0.5pt] at (\w:1.17) {$\ha{\t}$};
+% Achsenpunkte mit Koordinaten
+\node[above right,inner sep=1pt] at (0:1) {$\ha{0}$\,$(\hb{1},\hd{0})$};
+\node[above left,inner sep=1pt] at (180:1) {$(\hb{-1},\hd{0})$\,$\ha{\pi}$};
+\node[above right,inner sep=1pt] at (90:1.02) {$\ha{\frac\pi2}$\,$(\hb{0},\hd{1})$};
+\node[below right,inner sep=1pt] at (270:1.02) {$\ha{\frac{3\pi}2}$\,$(\hb{0},\hd{-1})$};
+% Koordinaten 1. Quadrant (Hilfslinien)
+\draw[hlB!60!black,dashed,line width=0.3pt] (60:1)--(0.5,0) node[below,inner sep=1pt]{$\hb{\frac12}$};
+\draw[hlD!60!black,dashed,line width=0.3pt] (30:1)--(0,0.5) node[left,inner sep=1pt]{$\hd{\frac12}$};
+\node[gray!70!black] at (-0.5,0.5) {II}; \node[gray!70!black] at (0.75,0.12) {I};
+\node[gray!70!black] at (-0.5,-0.5) {III}; \node[gray!70!black] at (0.5,-0.5) {IV};
+\end{tikzpicture}\par}
+{\footnotesize\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l|ccccc|cccc@{}}
+$\ha{\varphi}$ & $\ha0$ & $\ha{\frac\pi6}$ & $\ha{\frac\pi4}$ & $\ha{\frac\pi3}$ & $\ha{\frac\pi2}$ & $\ha{\frac{2\pi}3}$ & $\ha{\frac{3\pi}4}$ & $\ha{\frac{5\pi}6}$ & $\ha\pi$\\
+\scriptsize Grad & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $120^\circ$ & $135^\circ$ & $150^\circ$ & $180^\circ$\\\hline
+$\hd{\sin}$ & $0$ & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & $1$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & $0$\\
+$\hb{\cos}$ & $1$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & $0$ & $-\frac12$ & $-\frac{\sqrt2}2$ & $-\frac{\sqrt3}2$ & $-1$\\
+$\hc{\tan}$ & $0$ & $\frac{\sqrt3}3$ & $1$ & $\sqrt3$ & $\pm\infty$ & $-\sqrt3$ & $-1$ & $-\frac{\sqrt3}3$ & $0$\\
+\end{tabular}\par}
+Merkhilfe $\hd{\sin}$ bei $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$: $\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2$; $\hb{\cos}$ umgekehrt. $\frac{\sqrt3}3=\frac1{\sqrt3}$.\\
+Vorzeichen $(\hb{\cos},\hd{\sin})$: I $(+,+)$ · II $(-,+)$ · III $(-,-)$ · IV $(+,-)$.\\
+Andere Quadranten: Betrag aus Quadrant I, Vorzeichen wie oben; $\hc{\tan}$ hat Periode $\pi$.
+
+\abschnitt[R:hyp]{Hyperbelfunktionen}
+\zwei{\sinh x=\frac{\e^x-\e^{-x}}2}{\cosh x=\frac{\e^x+\e^{-x}}2}
+\zeile{\cosh^2x-\sinh^2x=1}
+\zeile{(\sinh x)'=\cosh x,\ (\cosh x)'=\sinh x}
+\zeile{\sinh0=0,\ \cosh0=1,\ \cos(ix)=\cosh x}
+\zeile{\sinh\text{ ungerade},\ \cosh\text{ gerade}}
+
+\abschnitt[R:komplex]{Komplexe Zahlen}
+\zeile{\e^{i\theta}=\cos\theta+i\sin\theta}
+\zeile{\cos\theta=\frac{\e^{i\theta}+\e^{-i\theta}}2}
+\zeile{\sin\theta=\frac{\e^{i\theta}-\e^{-i\theta}}{2i}}
+\zwei{z=\ha{a}+i\hd{b}=r\e^{i\varphi}}{|z|^2=z\bar z=\ha{a}^2+\hd{b}^2}
+\zeile{\frac1{\ha{a}+i\hd{b}}=\frac{\ha{a}-i\hd{b}}{\ha{a}^2+\hd{b}^2},\qquad \mathrm{Re}\,z=\frac{z+\bar z}2,\ \mathrm{Im}\,z=\frac{z-\bar z}{2i}}
+\zeile{\e^{i\hb{n}\pi}=(-1)^{\hb{n}},\quad \e^{2\pi i}=1,\quad \e^{i\pi/2}=i,\quad i^2=-1}
+\zeile{(x+iy)^{\hb{n}}=r^{\hb{n}}\e^{i\hb{n}\theta}\ \Rightarrow\ r^{\hb{n}}\cos\hb{n}\theta=\mathrm{Re}(x+iy)^{\hb{n}}}
+
+\abschnitt[R:abl]{Ableitungen}
+\zwei{(\hg{f}\hh{g})'=\hg{f}'\hh{g}+\hg{f}\hh{g}'}{\Big(\frac{\hg{f}}{\hh{g}}\Big)'=\frac{\hg{f}'\hh{g}-\hg{f}\hh{g}'}{\hh{g}^2}}
+\zwei{\big(\hg{f}(\hh{g}(x))\big)'=\hg{f}'(\hh{g})\,\hh{g}'}{(x^{\hc{n}})'=\hc{n}x^{\hc{n}-1}}
+\zwei{(\e^{\ha{a}x})'=\ha{a}\e^{\ha{a}x}}{(\ln x)'=\tfrac1x}
+\zwei{(\sin\hb{b}x)'=\hb{b}\cos\hb{b}x}{(\cos\hb{b}x)'=-\hb{b}\sin\hb{b}x}
+\zwei{(\arctan x)'=\frac1{1+x^2}}{(\tan x)'=\frac1{\cos^2x}}
+\zeile{\partial_x\log(x^2+y^2)=\frac{2x}{x^2+y^2}}
+\zeile{\frac{\dd}{\dd s}\frac{1}{s^2+\hb{\omega}^2}=\frac{-2s}{(s^2+\hb{\omega}^2)^2}}
+
+\abschnitt[R:reihen]{Reihen}
+\zeile{\sum_{k\ge0}q^k=\frac1{1-q}\ (|q|<1),\qquad \sum_{k=0}^{\hc{n}}q^k=\frac{1-q^{\hc{n}+1}}{1-q}}
+\zeile{\e^x=\sum\frac{x^k}{k!}}
+\zeile{\sin x=\sum\frac{(-1)^kx^{2k+1}}{(2k+1)!}}
+\zeile{\cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}}
+\zeile{\frac1{1+x}=\sum(-1)^kx^k,\qquad \ln(1+x)=\sum_{k\ge1}\frac{(-1)^{k+1}x^k}{k}}
+\zwei{\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6}{\sum_{n\ge1}\frac1{n^4}=\frac{\pi^4}{90}}
+
+
+
+% ===================================================================
+%  GERADENGLEICHUNG
+% ===================================================================
+\abschnitt[R:gerade]{Geradengleichung aus 2 Punkten}
+{\centering
+\begin{tikzpicture}[x=10mm,y=8.5mm,font=\footnotesize]
+\draw[->,gray] (-0.3,0)--(5.4,0) node[right,black]{$x$};
+\draw[->,gray] (0,-0.3)--(0,3.6) node[above,black]{$y$};
+\draw[TC,line width=0.9pt] (0.4,0.6)--(4.8,3.25);
+\coordinate (P1) at (1.2,1.08); \coordinate (P2) at (4,2.76);
+\draw[hilf] (P1)--(1.2,0) node[below]{$\ha{x_1}$} (P1)--(0,1.08) node[left]{$\ha{y_1}$};
+\draw[hilf] (P2)--(4,0) node[below]{$\hd{x_2}$} (P2)--(0,2.76) node[left]{$\hd{y_2}$};
+\draw[hlC!60!black,line width=0.6pt] (P1)--(4,1.08) node[midway,below]{$\Delta x=\hd{x_2}-\ha{x_1}$}--(P2) node[midway,right]{$\Delta y=\hd{y_2}-\ha{y_1}$};
+\fill (P1) circle (1.4pt) node[above left]{$P_1$}; \fill (P2) circle (1.4pt) node[above left]{$P_2$};
+\end{tikzpicture}\par}
+\zeile{\hc{m}=\frac{\Delta y}{\Delta x}=\frac{\hd{y_2}-\ha{y_1}}{\hd{x_2}-\ha{x_1}}}
+\zeile{y=\ha{y_1}+\hc{m}\,(x-\ha{x_1})\qquad\text{(Punkt-Steigungs-Form)}}
+Ausmultiplizieren ergibt $y=\hc{m}x+q$ mit $q=\ha{y_1}-\hc{m}\ha{x_1}$ ($y$-Achsenabschnitt).\\
+\textbf{Bsp.} Dreieck, abfallender Teil: $P_1=(\ha{2},\ha{2})$, $P_2=(\hd{4},\hd{0})$
+\zeile{\hc{m}=\frac{\hd{0}-\ha{2}}{\hd{4}-\ha{2}}=\hc{-1}\ \Rightarrow\ y=\ha{2}+(\hc{-1})(t-\ha{2})=4-t}
+{\footnotesize Gerade durch Ursprung: $y=\hc{m}x$; waagrecht: $\hc{m}=0$; senkrecht: $x=\ha{x_1}$.}
+
+% ===================================================================
+%  INTEGRATION
+% ===================================================================
+\abschnitt[R:int]{Integrationsregeln}
+\zeile{\int(\alpha f+\beta g)\dd x=\alpha\!\int f\dd x+\beta\!\int g\dd x}
+\zwei{\int_a^b f=-\int_b^a f}{\int_a^b f=\int_a^c f+\int_c^b f}
+\zwei{\int_a^b f(x)\dd x=F(b)-F(a)}{\frac{\dd}{\dd x}\int_a^x f(t)\dd t=f(x)}
+\zeile{\frac{\dd}{\dd t}\int_{a(t)}^{b(t)}\!g(x)\dd x=g(b)\,b'-g(a)\,a'\quad\text{(Leibniz)}}
+\unter{Symmetrie \& Periodizität}
+\zwei{f\text{ gerade: }\int_{-L}^{L}f=2\int_0^L f}{f\text{ ungerade: }\int_{-L}^{L}f=0}
+\zeile{f\ T\text{-periodisch: }\int_a^{a+T}f=\int_0^T f}
+g$\cdot$g = g, \ u$\cdot$u = g, \ g$\cdot$u = u \quad (g = gerade, u = ungerade)
+\unter[R:pi]{Partielle Integration}
+\zeile{\int u\,v'\dd x=u\,v-\int u'\,v\dd x}
+\zeile{\int_a^b u\,v'=\big[u\,v\big]_a^b-\int_a^b u'\,v}
+$u$ = Faktor, der beim Ableiten einfacher wird (Polynom, $\ln$); $v'$ = $\e^{ax}$, $\sin$, $\cos$. Integral taucht wieder auf ($\e^{ax}\cos bx$) $\Rightarrow$ nach $I$ auflösen.
+\unter[R:subst]{Substitution}
+\zeile{\int_a^b f\big(g(x)\big)\,g'(x)\dd x=\int_{g(a)}^{g(b)}f(u)\dd u}
+{\footnotesize (Grenzen mit umrechnen!)\par}
+\zwei{\int f(ax\!+\!b)\dd x=\tfrac1a F(ax\!+\!b)}{\int\frac{f'}{f}\dd x=\ln|f|}
+\zeile{\dd x\,\dd y=r\dd r\dd\varphi\quad\text{(Polarkoordinaten)}}
+\unter[R:grenz]{Werte beim Einsetzen der Grenzen ($n\in\mathbb{Z}$)}
+\zeile{\sin(n\pi)=0,\quad \cos(n\pi)=(-1)^n,\quad \e^{in\pi}=(-1)^n}
+\zeile{\sin\tfrac{n\pi}{2}=0,1,0,-1,\ \ \cos\tfrac{n\pi}{2}=1,0,-1,0\ \ (n=0..3)}
+\zeile{1-(-1)^n=\begin{cases}2 & n\text{ ungerade}\\0 & n\text{ gerade}\end{cases}}
+
+\abschnitt[R:intlist]{Typische Integrale}
+{\footnotesize Integrationskonstante weggelassen; Parameter $\neq0$. Farben nach Rolle: $\ha{a}$ Rate im Exponenten ($\e^{ax}$) · $\hb{b},\hb{n},\hb{\omega}$ Frequenz ($\sin\hb{n}x$) · $\hd{m}$ zweite Frequenz · $\hc{n}$ Potenz ($x^{\hc{n}}$).}
+\unter{Grundintegrale}
+\zwei{\int x^{\hc{n}}\dd x=\frac{x^{\hc{n}+1}}{\hc{n}+1}\ (\hc{n}\neq-1)}{\int\frac{\dd x}{x}=\ln|x|}
+\zwei{\int\e^{\ha{a}x}\dd x=\frac{\e^{\ha{a}x}}{\ha{a}}}{\int c^x\dd x=\frac{c^x}{\ln c}}
+\zwei{\int\ln x\dd x=x\ln x-x}{\int\tan x\dd x=-\ln|\cos x|}
+\zwei{\int\sin \hb{b}x\dd x=-\frac{\cos \hb{b}x}{\hb{b}}}{\int\cos \hb{b}x\dd x=\frac{\sin \hb{b}x}{\hb{b}}}
+\zwei{\int\sinh \hb{b}x\dd x=\frac{\cosh \hb{b}x}{\hb{b}}}{\int\cosh \hb{b}x\dd x=\frac{\sinh \hb{b}x}{\hb{b}}}
+\unter{Rationale \& Wurzel}
+\zwei{\int\frac{\dd x}{x^2+c^2}=\frac1c\arctan\frac xc}{\int\frac{\dd x}{\sqrt{c^2-x^2}}=\arcsin\frac xc}
+\zeile{\int\frac{\dd x}{x^2-c^2}=\frac1{2c}\ln\Big|\frac{x-c}{x+c}\Big|}
+\zeile{\int\frac{x\dd x}{x^2+c^2}=\frac12\ln(x^2+c^2)}
+\zeile{\int\frac{\dd x}{(x-c)^{\hc{k}}}=\frac{-1}{(\hc{k}-1)(x-c)^{\hc{k}-1}}\ (\hc{k}\ge2)}
+\unter{Trigonometrische Potenzen}
+\zwei{\int\sin^2x\dd x=\frac x2-\frac{\sin2x}4}{\int\cos^2x\dd x=\frac x2+\frac{\sin2x}4}
+\zwei{\int\sin x\cos x\dd x=\frac{\sin^2x}{2}}{\int\frac{\dd x}{\cos^2x}=\tan x}
+\zeile{\int\sin^3x\dd x=\frac{\cos^3x}{3}-\cos x}
+\zeile{\int\cos^3x\dd x=\sin x-\frac{\sin^3x}{3}}
+\unter{Polynom $\times$ Trig / Exp (Fourier- \& Laplace-Koeffizienten)}
+\zeile{\int x\sin \hb{n}x\dd x=-\frac{x\cos \hb{n}x}{\hb{n}}+\frac{\sin \hb{n}x}{\hb{n}^2}}
+\zeile{\int x\cos \hb{n}x\dd x=\frac{x\sin \hb{n}x}{\hb{n}}+\frac{\cos \hb{n}x}{\hb{n}^2}}
+\zeile{\int x^2\sin \hb{n}x\dd x=-\frac{x^2\cos \hb{n}x}{\hb{n}}+\frac{2x\sin \hb{n}x}{\hb{n}^2}+\frac{2\cos \hb{n}x}{\hb{n}^3}}
+\zeile{\int x^2\cos \hb{n}x\dd x=\frac{x^2\sin \hb{n}x}{\hb{n}}+\frac{2x\cos \hb{n}x}{\hb{n}^2}-\frac{2\sin \hb{n}x}{\hb{n}^3}}
+\zeile{\int x\,\e^{\ha{a}x}\dd x=\e^{\ha{a}x}\Big(\frac x{\ha{a}}-\frac1{\ha{a}^2}\Big)}
+\zeile{\int x^2\e^{\ha{a}x}\dd x=\e^{\ha{a}x}\Big(\frac{x^2}{\ha{a}}-\frac{2x}{\ha{a}^2}+\frac2{\ha{a}^3}\Big)}
+\zeile{\int \e^{\ha{a}x}\cos \hb{b}x\dd x=\frac{\e^{\ha{a}x}(\ha{a}\cos \hb{b}x+\hb{b}\sin \hb{b}x)}{\ha{a}^2+\hb{b}^2}}
+\zeile{\int \e^{\ha{a}x}\sin \hb{b}x\dd x=\frac{\e^{\ha{a}x}(\ha{a}\sin \hb{b}x-\hb{b}\cos \hb{b}x)}{\ha{a}^2+\hb{b}^2}}
+{\footnotesize Laplace: $\ha{a}=-s$, z.\,B.\ $\int t\,\e^{-st}\dd t=-\e^{-st}\big(\frac ts+\frac1{s^2}\big)$.}
+\unter{Produkte verschiedener Frequenzen ($\hd{m}\neq \hb{n}$)}
+\zeile{\int\sin \hd{m}x\sin \hb{n}x\dd x=\frac{\sin(\hd{m}-\hb{n})x}{2(\hd{m}-\hb{n})}-\frac{\sin(\hd{m}+\hb{n})x}{2(\hd{m}+\hb{n})}}
+\zeile{\int\cos \hd{m}x\cos \hb{n}x\dd x=\frac{\sin(\hd{m}-\hb{n})x}{2(\hd{m}-\hb{n})}+\frac{\sin(\hd{m}+\hb{n})x}{2(\hd{m}+\hb{n})}}
+\zeile{\int\sin \hd{m}x\cos \hb{n}x\dd x=-\frac{\cos(\hd{m}-\hb{n})x}{2(\hd{m}-\hb{n})}-\frac{\cos(\hd{m}+\hb{n})x}{2(\hd{m}+\hb{n})}}
+\unter[R:orth]{Orthogonalität ($\hd{m},\hb{n}\ge1$)}
+\zeile{\int_{-\pi}^{\pi}\sin \hd{m}x\sin \hb{n}x\dd x=\int_{-\pi}^{\pi}\cos \hd{m}x\cos \hb{n}x\dd x=\pi\,\delta_{\hd{m}\hb{n}}}
+\zeile{\int_{-\pi}^{\pi}\sin \hd{m}x\cos \hb{n}x\dd x=0}
+\zeile{\int_{-\pi}^{\pi}\e^{i\hd{m}x}\e^{-i\hb{n}x}\dd x=2\pi\,\delta_{\hd{m}\hb{n}}}
+\zeile{\int_{0}^{L}\sin\tfrac{\hd{m}\pi x}{L}\sin\tfrac{\hb{n}\pi x}{L}\dd x=\tfrac L2\,\delta_{\hd{m}\hb{n}}\ \ (\text{ebenso }\cos\cdot\cos)}
+\unter[R:uneig]{Uneigentliche Integrale ($\ha{a}>0$)}
+\zwei{\int_0^\infty\e^{-\ha{a}x}\dd x=\frac1{\ha{a}}}{\int_0^\infty x^{\hc{n}}\e^{-\ha{a}x}\dd x=\frac{\hc{n}!}{\ha{a}^{\hc{n}+1}}}
+\zwei{\int_{-\infty}^{\infty}\e^{-\ha{a}x^2}\dd x=\sqrt{\frac{\pi}{\ha{a}}}}{\int_{-\infty}^{\infty}x^2\e^{-x^2}\dd x=\frac{\sqrt\pi}{2}}
+\zeile{\Gamma(z)=\int_0^\infty x^{z-1}\e^{-x}\dd x}
+\zeile{\Gamma(n)=(n-1)!,\quad \Gamma(\tfrac12)=\sqrt\pi}
+\zeile{\int_0^\infty\e^{-\ha{a}x}\cos \hb{b}x\dd x=\frac{\ha{a}}{\ha{a}^2+\hb{b}^2}}
+\zeile{\int_0^\infty\e^{-\ha{a}x}\sin \hb{b}x\dd x=\frac{\hb{b}}{\ha{a}^2+\hb{b}^2}}
+\zwei{\int_0^\infty\frac{\sin x}{x}\dd x=\frac\pi2}{\int_{-\infty}^\infty\frac{\dd x}{x^2+c^2}=\frac{\pi}{c}}
+\zeile{\int_0^\infty\frac{\cos\hb{\omega} x}{x^2+c^2}\dd x=\frac{\pi}{2c}\,\e^{-c\hb{\omega}}\ \ (c>0,\ \hb{\omega}\ge0)}
+

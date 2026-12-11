@@ -1,0 +1,382 @@
+% ===================== T6 LAPLACETRANSFORMATION =====================
+\thema{T6 Laplacetransformation}{cLT}{T6}
+
+\begin{grundformel}
+\zeile{\hg{F}(s)=\Lap[\hg{f}](s)=\int_0^\infty \hg{f}(t)\,\e^{-st}\dd t}
+\zwei{1\to\frac1s}{t^{\hc{n}}\to\frac{\hc{n}!}{s^{\hc{n}+1}}}
+\zwei{\e^{\ha{a}t}\to\frac{1}{s-\ha{a}}}{\delta(t-\ha{a})\to\e^{-\ha{a}s}}
+\zwei{\sin\hb{\omega}t\to\frac{\hb{\omega}}{s^2+\hb{\omega}^2}}{\cos\hb{\omega}t\to\frac{s}{s^2+\hb{\omega}^2}}
+\zeile{\Lap[\e^{\ha{a}t}\hg{f}]=\hg{F}(s-\ha{a}),\qquad \Lap[H(t-\ha{a})\hg{f}(t-\ha{a})]=\e^{-\ha{a}s}\hg{F}}
+\zeile{\Lap[\hf{y}']=s\hf{Y}-\hf{y}(0),\qquad \Lap[\hf{y}'']=s^2\hf{Y}-s\hf{y}(0)-\hf{y}'(0)}
+\zeile{\Lap[t^{\hc{n}}\hg{f}]=(-1)^{\hc{n}}\hg{F}^{(\hc{n})},\qquad \Lap[\hg{f}*\hh{g}]=\hg{F}\cdot\hh{G}}
+\end{grundformel}
+Alle Regeln: \lnk{LT:regeln}{} · Tabelle: \lnk{LT:tab}{}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s2]{$\Lap$ mit Tabelle \& $s$-Shift}
+\begin{rezept}{$\Lap$ von Polynom, $\e^{at}$, $\sin$, $\cos$}
+\rteil{Formel}
+\zeile{\Lap[\ha{\alpha}\hg{f}+\hd{\beta}\hh{g}]=\ha{\alpha}\hg{F}+\hd{\beta}\hh{G},\qquad \Lap[\e^{\ha{a}t}\hg{f}(t)]=\hg{F}(s-\ha{a})}
+\rteil{Variablen}
+$\hg{f}$ gegeben · $\hg{F}$ Transformierte · $\ha{a}$ Faktor im Exponenten.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Summe zerlegen, Konstanten vorziehen.
+\schritt Jeden Summanden in der \lnk{LT:tab}{Tabelle} suchen.
+\schritt $\e^{\ha{a}t}\cdot\hg{f}$: erst $\hg{F}=\Lap[\hg{f}]$, dann $s\to s-\ha{a}$.
+\schritt $\cosh,\sinh$ als $\frac{\e^x\pm\e^{-x}}2$; Produkte $\sin\cdot\cos$ umformen \lnk{R:trig}{Trig}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $\e^{-2t}$ heißt $\ha{a}=-2$, also $s\to s+2$.
+\item $\frac1{\sqrt t}$ steht nicht in der Tabelle $\Rightarrow$ \lnk{LT:s6}{$\Gamma$}.
+\end{itemize}}
+\beispiel{\sref{S8A1a}{S8 A1(a)}, \sref{S8A1e}{(e)} · \sref{S9A1c}{S9 A1(c)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s3]{$\Lap$ über Definition / Taylorreihe}
+\begin{rezept}{„Berechne $\Lap$ mit der Definition“}
+\rteil{Formel}
+\zeile{\hg{F}(s)=\lim_{R\to\infty}\int_0^R\hg{f}(t)\e^{-st}\dd t,\qquad \sum_{j\ge0}q^j=\frac1{1-q}}
+\zeile{\sin x=\sum_{j\ge0}\frac{(-1)^jx^{2j+1}}{(2j+1)!},\qquad \cos x=\sum_{j\ge0}\frac{(-1)^jx^{2j}}{(2j)!}}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt \textbf{Definition:} 2$\times$ partiell integrieren; Integral taucht wieder auf $\Rightarrow$ nach ihm auflösen \lnk{R:pi}{partielle Int.}
+\schritt \textbf{Taylor:} Reihe gliedweise mit $\Lap[t^{\hc{n}}]=\frac{\hc{n}!}{s^{\hc{n}+1}}$; Fakultäten kürzen; geometrische Reihe summieren.
+\schritt Gültigkeit angeben: Randterm $\e^{-st}\to0$ braucht $s>0$; Taylor braucht $|q|<1$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Existenz: $|\hg{f}|\le M\e^{kt}$ $\Rightarrow$ $\hg{F}$ existiert für $s>k$; $\e^{t^2}$ hat keine LT.
+\end{itemize}}
+\beispiel{\sref{S8A1c}{S8 A1(c)}, \sref{S8A1d}{(d)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s4]{Stückweise Funktionen, Heaviside, Graphen}
+\begin{rezept}{Graph / stückweise $\to\Lap$}
+\rteil{Formel}
+\zeile{\mathbb{1}_{[\ha{a},\hd{b}]}=H(t-\ha{a})-H(t-\hd{b}),\qquad \Lap[H(t-\ha{a})]=\frac{\e^{-\ha{a}s}}{s}}
+\zeile{\Lap[H(t-\ha{a})\hg{f}(t-\ha{a})]=\e^{-\ha{a}s}\hg{F}}
+\zeile{\Lap[H(t-\ha{a})\hg{f}(t)]=\e^{-\ha{a}s}\Lap[\hg{f}(t+\ha{a})]}
+\rteil{Variablen}
+$\ha{a},\hd{b}$ Sprung-/Knickstellen · $H$ Heaviside-Sprung.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Knickstellen markieren, Geradenstücke ablesen \lnk{R:gerade}{Geradengl.}
+\schritt In Bausteine zerlegen \lnk{LT:bild}{Galerie}: Sprung $\he{h}$ $\to\he{h}H(t-\ha{a})$; Steigungsänderung $\Delta m$ $\to\Delta m(t-\ha{a})H(t-\ha{a})$.
+\schritt Jeden Baustein mit $t$-Shift transformieren.
+\schritt \emph{Alternativ} (wie Serie): Integral an den Knickstellen aufteilen, $\int t\e^{-st}\dd t$ aus \lnk{R:intlist}{Integrale}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $H(t-\ha{a})\hg{f}(t)$ mit \emph{unverschobenem} $\hg{f}$: $\hg{f}(t+\ha{a})$ bilden, mit Additionstheorem ausmultiplizieren \lnk{R:trig}{Trig}.
+\item $H(t-2)H(t-3)=H(t-3)$ (der spätere Sprung zählt).
+\item Term $(t-2)H(t-4)$: als $\big((t-4)+2\big)H(t-4)$ schreiben.
+\end{itemize}}
+\beispiel{\sref{S8A1b}{S8 A1(b)} · \sref{S9A1e}{S9 A1(e)}}
+\end{rezept}
+\phantomsection\label{LT:bild}
+\begin{formel}{Ableseregel: Graph in Bausteine zerlegen (von links nach rechts)}
+\begin{itemize}
+\item \textbf{Sprung} um ${\he{h}}$ bei $t=\ha{a}$ $\;\Rightarrow\; +\,{\he{h}}\,H(t-\ha{a})$
+\item \textbf{Knick}: Steigung ändert sich um $\Delta m$ bei $\ha{a}$ $\;\Rightarrow\; +\,\Delta m\,(t-\ha{a})H(t-\ha{a})$
+\item \textbf{Impuls} der Stärke ${\he{c}}$ bei $\ha{a}$ $\;\Rightarrow\; +\,{\he{c}}\,\delta(t-\ha{a})$
+\item Kurve ${\hh{g}}$ ab $\ha{a}$ \textbf{einschalten} $\;\Rightarrow\; H(t-\ha{a}){\hh{g}}(t)$ \lnk{LT:tshift}{Variante}
+\end{itemize}
+Danach jeden Baustein mit \lnk{LT:tshift}{$t$-Shift} transformieren.
+\end{formel}
+\begin{formel}{Galerie}
+\bild{\begin{tikzpicture}[mg]\mgachsen{5}{2}
+\draw[kurve] (0,0)--(2,0) (2,1.4)--(4.8,1.4); \draw[hilf] (2,0)--(2,1.4);
+\node[below] at (2,0){${\ha{a}}$};\end{tikzpicture}}
+{H(t-{\ha{a}})}{\frac{\e^{-{\ha{a}}s}}{s}}{Sprung}%
+\hfill
+\bild{\begin{tikzpicture}[mg]\mgachsen{5}{2}
+\draw[kurve] (0,0)--(1.5,0) (1.5,1.4)--(3.5,1.4) (3.5,0)--(4.8,0); \draw[hilf] (1.5,0)--(1.5,1.4) (3.5,0)--(3.5,1.4);
+\node[below] at (1.5,0){${\ha{a}}$};\node[below] at (3.5,0){${\hd{b}}$};\end{tikzpicture}}
+{H(t-{\ha{a}})-H(t-{\hd{b}})}{\frac{\e^{-{\ha{a}}s}-\e^{-{\hd{b}}s}}{s}}{Rechteckpuls}
+\par\vspace{3pt}
+\bild{\begin{tikzpicture}[mg]\mgachsen{5}{2}
+\draw[kurve] (0,0)--(2,0)--(4.8,1.9);
+\node[below] at (2,0){${\ha{a}}$};\end{tikzpicture}}
+{(t-{\ha{a}})H(t-{\ha{a}})}{\frac{\e^{-{\ha{a}}s}}{s^2}}{Rampe (1 Knick)}%
+\hfill
+\bild{\begin{tikzpicture}[mg]\mgachsen{5}{2}
+\draw[kurve] (0,0)--(1.8,1.8)--(3.6,0)--(4.8,0);
+\node[below] at (1.8,0){$\ha{2}$};\node[below] at (3.6,0){$\hd{4}$};\draw[hilf](1.8,0)--(1.8,1.8);\end{tikzpicture}}
+{t-2(t-\ha{2})H_{\ha{2}}+(t-\hd{4})H_{\hd{4}}}{\frac{(1-\e^{-\ha{2}s})^2}{s^2}}{Dreieck, \sref{S8A1}{S8 A1b}}
+\par\vspace{3pt}
+\bild{\begin{tikzpicture}[mg]\mgachsen{5}{2}
+\draw[kurve] (0,1.4)--(1.6,1.4) (1.6,1.4)--(3.6,0)--(4.8,0);\draw[hilf](1.6,0)--(1.6,1.4);
+\node[below] at (1.6,0){${\ha{a}}$};\node[below] at (3.6,0){${\hd{b}}$};\node[left] at (0,1.4){${\he{k}}$};\end{tikzpicture}}
+{{\he{k}}-\tfrac{{\he{k}}}{{\hd{b}}-{\ha{a}}}(t-{\ha{a}})H_{\ha{a}}$\\$\quad+\tfrac{{\he{k}}}{{\hd{b}}-{\ha{a}}}(t-{\hd{b}})H_{\hd{b}}}{\frac {\he{k}}s-\frac{{\he{k}}(\e^{-{\ha{a}}s}-\e^{-{\hd{b}}s})}{({\hd{b}}-{\ha{a}})s^2}}{Plateau + Rampe, \sref{S8A1}{S8 A1b}}%
+\hfill
+\bild{\begin{tikzpicture}[mg,x=2.2mm]\mgachsen{8.2}{2}
+\foreach \k in {0,4}{\draw[kurve] (\k,1.4)--(\k+2,1.4) (\k+2,0)--(\k+4,0);\draw[hilf](\k+2,0)--(\k+2,1.4);}
+\node[below] at (2,0){$\ha{2}$};\node[below] at (4,0){$\hd{4}$};\end{tikzpicture}}
+{\textstyle\sum_n \mathbb{1}_{[\hd{4}n,\hd{4}n+\ha{2}]}}{\frac{1}{s(1+\e^{-\ha{2}s})}}{periodisch, \sref{S9A1}{S9 A1g}}
+\par\vspace{3pt}
+\bild{\begin{tikzpicture}[mg,x=2.4mm,y=4mm]\mgachsen{8}{1.3}\draw[gray](0,-1)--(0,-0.3);
+\draw[kurve] (0,0)--(2,0); \draw[kurve,domain=2:7.6,samples=40] plot (\x,{sin(\x r)});
+\draw[hilf](2,0)--(2,{sin(2 r)});\node[below] at (2,0){${\ha{a}}$};\end{tikzpicture}}
+{H(t-{\ha{a}})\sin t}{\e^{-{\ha{a}}s}\frac{s\sin {\hb{a}}+\cos {\hb{a}}}{s^2+1}}{eingeschaltet (springt!), \sref{S9A1}{S9 A1e}}%
+\hfill
+\bild{\begin{tikzpicture}[mg,x=2.4mm,y=4mm]\mgachsen{8}{1.3}\draw[gray](0,-1)--(0,-0.3);
+\draw[kurve] (0,0)--(2,0); \draw[kurve,domain=2:7.6,samples=40] plot (\x,{sin((\x-2) r)});
+\node[below] at (2,0){${\ha{a}}$};\end{tikzpicture}}
+{H(t-{\ha{a}})\sin(t-{\ha{a}})}{\frac{\e^{-{\ha{a}}s}}{s^2+1}}{verschoben (startet bei 0)}
+\par\vspace{3pt}
+\bild{\begin{tikzpicture}[mg]\mgachsen{5}{2}
+\draw[kurve,->,line width=1.1pt] (2,0)--(2,1.8);\node[below] at (2,0){${\ha{a}}$};\end{tikzpicture}}
+{\delta(t-{\ha{a}})}{\e^{-{\ha{a}}s}}{Impuls, \sref{S9A4}{S9 A4b}}%
+\hfill
+\bild{\begin{tikzpicture}[mg,x=2.4mm,y=4mm]\mgachsen{8}{1.3}\draw[gray](0,-1)--(0,-0.3);
+\draw[hilf,domain=0:7.6] plot (\x,{exp(-0.35*\x)}) plot (\x,{-exp(-0.35*\x)});
+\draw[kurve,domain=0:7.6,samples=60] plot (\x,{exp(-0.35*\x)*cos(2*\x r)});\end{tikzpicture}}
+{\e^{-{\ha{a}}t}\cos{\hb{\omega}} t}{\frac{s+{\ha{a}}}{(s+{\ha{a}})^2+{\hb{\omega}}^2}}{Dämpfung = $s$-Shift, \sref{S8A1}{S8 A1e}}
+\end{formel}
+{\footnotesize $H_a:=H(t-a)$.}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s5]{Faktor $t^n$ \& Euler-Trick}
+\begin{rezept}{$\Lap[t^n f]$, $\Lap[t\cos at]$}
+\rteil{Formel}
+\zeile{\Lap[t^{\hc{n}}\hg{f}(t)]=(-1)^{\hc{n}}\frac{\dd^{\hc{n}}}{\dd s^{\hc{n}}}\hg{F}(s),\qquad \Lap[t\hg{f}]=-\hg{F}'(s)}
+\zeile{\Lap[t\,\e^{i\hb{a}t}]=\frac{1}{(s-i\hb{a})^2}=\frac{(s+i\hb{a})^2}{(s^2+\hb{a}^2)^2}}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\hg{F}=\Lap[\hg{f}]$ ohne $t^{\hc{n}}$ aus der Tabelle.
+\schritt $\hc{n}$-mal nach $s$ ableiten (Quotientenregel), Vorzeichen $(-1)^{\hc{n}}$.
+\schritt \textbf{Euler-Trick:} $\cos\hb{a}t=\mathrm{Re}\,\e^{i\hb{a}t}$, $\sin\hb{a}t=\mathrm{Im}\,\e^{i\hb{a}t}$; Bruch mit $(s+i\hb{a})^2$ erweitern, Real-/Imaginärteil ablesen \lnk{R:komplex}{komplex}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $t^{\hc{n}}\e^{\ha{a}t}$ direkt aus Tabelle: $\frac{\hc{n}!}{(s-\ha{a})^{\hc{n}+1}}$.
+\item Herleitung: $\frac{\dd}{\dd s}\e^{-st}=-t\e^{-st}$ unter dem Integral.
+\end{itemize}}
+\beispiel{\sref{S9A1a}{S9 A1(a)}, \sref{S9A1c}{(c)}, \sref{S9A1d}{(d)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s6]{$\Gamma$-Funktion, Wurzeln, Gauss}
+\begin{rezept}{$\Lap[t^a]$ mit nicht-ganzem $a$}
+\rteil{Formel}
+\zeile{\Gamma(z)=\int_0^\infty x^{z-1}\e^{-x}\dd x}
+\zeile{\Gamma(z+1)=z\Gamma(z)}
+\zeile{\Gamma(\hc{n})=(\hc{n}-1)!}
+\zeile{\Gamma(\tfrac12)=\sqrt\pi,\qquad \Lap[t^{\hc{a}}]=\frac{\Gamma(\hc{a}+1)}{s^{\hc{a}+1}}}
+\zwei{\Lap[\tfrac1{\sqrt t}]=\sqrt{\tfrac\pi s}}{\Lap[\sqrt t]=\frac{\sqrt\pi}{2s^{3/2}}}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Definition, Substitution $x=st$, $\dd t=\frac{\dd x}{s}$ $\Rightarrow$ $\frac{1}{s^{\hc{a}+1}}\int_0^\infty x^{\hc{a}}\e^{-x}\dd x=\frac{\Gamma(\hc{a}+1)}{s^{\hc{a}+1}}$.
+\schritt $\Gamma(\hc{n}+\frac12)$ mit $\Gamma(z+1)=z\Gamma(z)$ auf $\Gamma(\frac12)=\sqrt\pi$ zurückführen.
+\schritt Gauss: $\Gamma(\frac12)=2\int_0^\infty\e^{-y^2}\dd y$ ($x=y^2$); $\big(\int\e^{-x^2}\big)^2$ in Polarkoordinaten $=\pi$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $\Gamma(\hc{n}+\frac12)=\frac{(2\hc{n})!}{4^{\hc{n}}\hc{n}!}\sqrt\pi$.
+\end{itemize}}
+\beispiel{\sref{S8A2}{S8 A2} · \sref{S9A1b}{S9 A1(b)} · \sref{S8A1a}{S8 A1(a3)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s7]{Periodische Funktionen}
+\begin{rezept}{$\Lap$ einer $T$-periodischen Funktion}
+\rteil{Formel}
+\zeile{\Lap[\hg{f}]=\frac{\int_0^{\hd{T}}\hg{f}(t)\e^{-st}\dd t}{1-\e^{-s\hd{T}}}}
+\rteil{Variablen}
+$\hd{T}$ Periode · Zähler = Laplace-Integral über \emph{eine} Periode.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Periode $\hd{T}$ und Verlauf auf $[0,\hd{T}]$ bestimmen.
+\schritt Zähler integrieren (oft Rechteck: $\int_0^{\ha{a}}\e^{-st}\dd t=\frac{1-\e^{-\ha{a}s}}{s}$).
+\schritt Durch $1-\e^{-s\hd{T}}$ teilen, mit $1-\e^{-2x}=(1-\e^{-x})(1+\e^{-x})$ kürzen \lnk{R:bruch}{Binome}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Herleitung: Integral in Perioden zerlegen, $\sum_k\e^{-sk\hd{T}}=\frac1{1-\e^{-s\hd{T}}}$.
+\end{itemize}}
+\beispiel{\sref{S9A1f}{S9 A1(f)}, \sref{S9A1g}{(g)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s8]{Rücktransformation $F(s)\to f(t)$}
+\begin{rezept}[LT:rB]{Bestimme $\Lapinv[F]$}
+\rteil{Formel}
+\zeile{\Lapinv[\e^{-\ha{a}s}\hh{G}(s)]=H(t-\ha{a})\,\hh{g}(t-\ha{a})}
+\zeile{s^2+\hd{b}s+\he{c}=\big(s+\tfrac{\hd{b}}2\big)^2+\hb{\omega}^2,\quad \hb{\omega}^2=\he{c}-\tfrac{\hd{b}^2}4}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt $\e^{-\ha{a}s}$-Faktoren abtrennen; Rest $\hh{G}$ zurücktransformieren, dann $t\to t-\ha{a}$ und $\cdot H(t-\ha{a})$.
+\schritt Nenner faktorisieren: Nullstelle raten oder gruppieren, $s^4-81=(s^2-9)(s^2+9)$ \lnk{R:bruch}{Binome}.
+\schritt Partialbruchzerlegung \lnk{WZG:pbz}{PBZ}.
+\schritt Quadratische Faktoren quadratisch ergänzen; Zähler als $A(s+\frac{\hd{b}}2)+B'$ $\to$ $\e^{-\hd{b}t/2}\cos$, $\sin$.
+\schritt Fehlendes $\hb{\omega}$ im Zähler ergänzen: $\frac1{s^2+\hb{\omega}^2}=\frac1{\hb{\omega}}\cdot\frac{\hb{\omega}}{s^2+\hb{\omega}^2}$.
+\schritt Ablesen: \lnk{LT:tab}{Tabelle} rückwärts oder Bausteine unten.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $\sinh/\cosh$: Minus im Nenner ($s^2-\hb{\omega}^2$), $\sin/\cos$: Plus.
+\item Nur $s^2$ im Bruch: $u=s^2$ setzen und in $u$ zerlegen.
+\end{itemize}}
+\rteil{Häufige Bausteine}\phantomsection\label{LT:baust}
+\zeile{\dfrac{1}{s^{\hc{n}}}\;\to\;\dfrac{t^{{\hc{n}}-1}}{({\hc{n}}-1)!}}
+\zeile{\dfrac{1}{s(s+{\ha{a}})}\;\to\;\dfrac{1-\e^{-{\ha{a}}t}}{{\ha{a}}}}
+\zeile{\dfrac{1}{s(s^2+{\hb{\omega}}^2)}\;\to\;\dfrac{1-\cos{\hb{\omega}} t}{{\hb{\omega}}^2}}
+\zeile{\dfrac{s}{(s^2+{\hb{\omega}}^2)^2}\;\to\;\dfrac{t\sin{\hb{\omega}} t}{2{\hb{\omega}}}}
+\zeile{\dfrac{1}{(s^2+{\hb{\omega}}^2)^2}\;\to\;\dfrac{\sin{\hb{\omega}} t-{\hb{\omega}} t\cos{\hb{\omega}} t}{2{\hb{\omega}}^3}}
+\zeile{\dfrac{As+B}{(s-{\ha{a}})^2+{\hb{\omega}}^2}\;\to\;\e^{{\ha{a}}t}\!\Big(A\cos{\hb{\omega}} t+\dfrac{B+A{\ha{a}}}{{\hb{\omega}}}\sin{\hb{\omega}} t\Big)}
+\beispiel{\sref{S9A2a}{S9 A2(a)}, \sref{S9A2b}{(b)}, \sref{S9A2c}{(c)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s9]{Anfangswertproblem lösen}
+\begin{rezept}[LT:rC]{AWP: $a y''+b y'+c y=r(t)$, $y(0)$, $y'(0)$}
+\rteil{Formel}
+\zeile{\ha{a}\hf{y}''+\hd{b}\hf{y}'+\he{c}\hf{y}=\hg{r}(t)\ \Rightarrow}
+\zeile{\hf{Y}=\frac{\hg{R}(s)+\ha{a}(s\hf{y}_0+\hf{y}_1)+\hd{b}\hf{y}_0}{\ha{a}s^2+\hd{b}s+\he{c}}}
+\rteil{Variablen}
+$\hf{y}$ gesuchte Funktion, $\hf{Y}=\Lap[\hf{y}]$ · $\hg{r}$ rechte Seite, $\hg{R}=\Lap[\hg{r}]$ · $\hf{y}_0=\hf{y}(0)$, $\hf{y}_1=\hf{y}'(0)$ · Nenner = charakteristisches Polynom.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Beide Seiten transformieren: $\hf{y}'\to s\hf{Y}-\hf{y}_0$, $\hf{y}''\to s^2\hf{Y}-s\hf{y}_0-\hf{y}_1$; Anfangswerte sofort einsetzen.
+\schritt Rechte Seite: Tabelle, $s$-Shift, $H\to\frac{\e^{-\ha{a}s}}{s}$, $\delta\to\e^{-\ha{a}s}$ \lnk{LT:s2}{}\lnk{LT:s4}{}.
+\schritt Nach $\hf{Y}$ auflösen.
+\schritt \lnk{LT:s8}{Rücktransformieren}; Form von $\hf{y}$ am Nenner ablesen (Tabelle unten).
+\schritt Probe: $\hf{y}(0)$, $\hf{y}'(0)$.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Rechte Seite hat dieselbe Frequenz wie die Eigenschwingung ($\sin t$ bei $\hf{y}''+\hf{y}$): Doppelpol $\Rightarrow$ Resonanz $t\sin t$.
+\item $H(t-\ha{\pi})$: $\cos(t-\pi)=-\cos t$ vereinfachen.
+\end{itemize}}
+\rteil{Lösungsform am Nenner ablesen}\phantomsection\label{LT:form}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l >{\RaggedRight\arraybackslash}X@{}}
+Faktor im Nenner von ${\hf{Y}}$ & Baustein in ${\hf{y}}(t)$\\\hline
+$s$ & Konstante\\
+$s^k$ & Polynom bis $t^{k-1}$\\
+$(s-{\ha{\lambda}})$ & $\e^{{\ha{\lambda}} t}$ (wächst/fällt exponentiell)\\
+$(s-{\ha{\lambda}})^2$ & $(A+Bt)\,\e^{{\ha{\lambda}} t}$\\
+$s^2+{\hb{\omega}}^2$ & $A\cos{\hb{\omega}} t+B\sin{\hb{\omega}} t$ (Schwingung)\\
+$(s-{\ha{\alpha}})^2+{\hb{\omega}}^2$ & $\e^{{\ha{\alpha}} t}(A\cos{\hb{\omega}} t+B\sin{\hb{\omega}} t)$\\
+$(s^2+{\hb{\omega}}^2)^2$ & $t\cos{\hb{\omega}} t$, $t\sin{\hb{\omega}} t$ (Resonanz)\\
+$\e^{-{\ha{a}}s}$ im Zähler & Stück, das erst ab $t={\ha{a}}$ „angeht“: $H(t-{\ha{a}})\cdot\ldots$\\
+\end{tabularx}
+\beispiel{\sref{S9A3a}{S9 A3(a)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s10]{System von ODEs}
+\begin{rezept}[LT:rD]{$x'=\dots$, $y'=\dots$ mit Anfangswerten}
+\rteil{Formel}
+\zeile{\ha{a_{11}}\hh{X}+\hc{a_{12}}\hf{Y}=\hd{b_1},\quad \ha{a_{21}}\hh{X}+\hc{a_{22}}\hf{Y}=\hd{b_2}}
+\zeile{D=\ha{a_{11}}\hc{a_{22}}-\hc{a_{12}}\ha{a_{21}}}
+\zeile{\hh{X}=\frac{\hd{b_1}\hc{a_{22}}-\hc{a_{12}}\hd{b_2}}{D}}
+\zeile{\hf{Y}=\frac{\ha{a_{11}}\hd{b_2}-\hd{b_1}\ha{a_{21}}}{D}}
+\rteil{Variablen}
+$\hh{X},\hf{Y}$ Transformierte von $\hh{x},\hf{y}$ · Koeffizienten hängen von $s$ ab.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Jede Gleichung transformieren: $\hh{x}'\to s\hh{X}-\hh{x}(0)$, $\hf{y}'\to s\hf{Y}-\hf{y}(0)$.
+\schritt Sortieren: $\hh{X},\hf{Y}$-Terme links, Rest rechts.
+\schritt Cramer oder Einsetzen.
+\schritt $D$ quadratisch ergänzen, $\hh{X}$ und $\hf{Y}$ einzeln \lnk{LT:s8}{rücktransformieren}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item Hat man $\hf{y}(t)$, folgt $\hh{x}(t)$ oft direkt aus einer Gleichung (z.\,B.\ $\hh{x}=\hf{y}-\hf{y}'$).
+\end{itemize}}
+\beispiel{\sref{S9A3b}{S9 A3(b)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s11]{ODE mit Koeffizient $t$ (Airy)}
+\begin{rezept}[LT:rF]{$t\,y$ in der ODE}
+\rteil{Formel}
+\zeile{\Lap[t\,\hf{y}]=-\hf{Y}'(s),\qquad \Lap[t\,\hf{y}']=-\tfrac{\dd}{\dd s}\big(s\hf{Y}-\hf{y}_0\big)}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Terme mit $t$: \lnk{LT:tmal}{mal $t^n$}; übrige Terme normal.
+\schritt Ergebnis: ODE 1.\ Ordnung für $\hf{Y}(s)$ (nicht algebraisch!) \lnk{WZG:ode}{ODE lösen}.
+\end{enumerate}
+\beispiel{\sref{S9A4a}{S9 A4(a)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s12]{Dirac-Impuls in der ODE}
+\begin{rezept}{$\delta(t-a)$ auf der rechten Seite}
+\rteil{Formel}
+\zeile{\int_0^\infty\delta(t-\ha{a})\hh{g}(t)\dd t=\hh{g}(\ha{a}),\qquad \Lap[\delta(t-\ha{a})]=\e^{-\ha{a}s}}
+\rteil{Lösen}
+\begin{enumerate}
+\schritt Wie \lnk{LT:rC}{AWP}, rechte Seite $\he{k}\delta(t-\ha{a})\to\he{k}\e^{-\ha{a}s}$.
+\schritt $\hf{Y}$ in Teile mit/ohne $\e^{-\ha{a}s}$ trennen, Teil mit $\e^{-\ha{a}s}$ per $t$-Shift.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $\hf{y}$ bleibt stetig, $\hf{y}'$ springt bei $t=\ha{a}$ um $\he{k}$.
+\item Aufgaben benennen Variablen anders (z.\,B.\ Frequenz $a$, Stelle $b$): nach Rolle zuordnen!
+\end{itemize}}
+\beispiel{\sref{S9A4b}{S9 A4(b)}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:s13]{Faltung \& Integralgleichungen}
+\begin{rezept}[LT:rE]{Faltung berechnen / Integralgleichung lösen}
+\rteil{Formel}
+\zeile{(\hg{f}*\hh{g})(t)=\int_0^t\hg{f}(t-\tau)\hh{g}(\tau)\dd\tau,\qquad \Lap[\hg{f}*\hh{g}]=\hg{F}\hh{G}}
+\zeile{\hf{y}=\hg{f}+\hh{k}*\hf{y}\ \Rightarrow\ \hf{Y}=\frac{\hg{F}}{1-\hh{K}}}
+\zeile{t^{\hc{m}}*t^{\hc{n}}=\frac{\hc{m}!\,\hc{n}!}{(\hc{m}+\hc{n}+1)!}t^{\hc{m}+\hc{n}+1}}
+\zeile{\e^{\ha{a}t}*\e^{\hd{b}t}=\frac{\e^{\ha{a}t}-\e^{\hd{b}t}}{\ha{a}-\hd{b}}}
+\rteil{Variablen}
+$\hh{k}$ Kern (Funktion von $t-\tau$) · $\hf{y}$ gesucht · $\hg{f}$ gegeben.
+\rteil{Lösen}
+\begin{enumerate}
+\schritt \textbf{Faltung direkt:} Integral nach Definition (Produkt$\to$Summe \lnk{R:trig}{Trig}) \emph{oder} schneller: $\Lapinv[\hg{F}\hh{G}]$ mit PBZ.
+\schritt \textbf{Integralgleichung:} Kern ablesen ($t-\tau\to t$: $(t-\tau)^3\to t^3$); $\hf{Y}=\hg{F}+\hh{K}\hf{Y}$; auflösen; \lnk{LT:s8}{rücktransformieren}.
+\end{enumerate}
+\achtung{\begin{itemize}
+\item $\ha{a}=\hd{b}$: $\e^{\ha{a}t}*\e^{\ha{a}t}=t\e^{\ha{a}t}$.
+\item Rechteck $p*p$: Fallunterscheidung $0\le t\le1$, $1\le t\le2$, $t>2$ (Dreieck).
+\item Bei $-\hh{k}*\hf{y}$: $\hf{Y}=\frac{\hg{F}}{1+\hh{K}}$.
+\end{itemize}}
+\beispiel{\sref{S7A2}{S7 A2}}
+\end{rezept}
+
+% ------------------------------------------------------------------
+\abschnitt[LT:regeln]{Alle Rechenregeln (Nachschlagen)}
+\regel{LT:lin}{Linearität}{\Lap[{\ha{a}}{\hg{f}}+{\hd{b}}{\hh{g}}]={\ha{a}}{\hg{F}}+{\hd{b}}{\hh{G}}}
+\regel{LT:sshift}{$s$-Shift}{\Lap[\e^{{\ha{a}}t}{\hg{f}}(t)]={\hg{F}}(s-{\ha{a}})}
+\regel{LT:tshift}{$t$-Shift}{\Lap[H(t-{\ha{a}}){\hg{f}}(t-{\ha{a}})]=\e^{-{\ha{a}}s}{\hg{F}}(s)}
+\regel{}{\quad Variante}{\Lap[H(t-{\ha{a}}){\hg{f}}(t)]=\e^{-{\ha{a}}s}\,\Lap[{\hg{f}}(t+{\ha{a}})]}
+\regel{LT:abl}{Ableitung}{\Lap[{\hg{f}}']=s{\hg{F}}-{\hg{f}}(0)}
+\regel{}{}{\Lap[{\hg{f}}'']=s^2{\hg{F}}-s{\hg{f}}(0)-{\hg{f}}'(0)}
+\regel{}{}{\Lap[{\hg{f}}^{({\hc{n}})}]=s^{\hc{n}}{\hg{F}}-\textstyle\sum_{k=1}^{{\hc{n}}}s^{{\hc{n}}-k}{\hg{f}}^{(k-1)}(0)}
+\regel{LT:int}{Integral}{\Lap\Big[\int_0^t {\hg{f}}(\tau)\dd\tau\Big]=\frac{{\hg{F}}(s)}{s}}
+\regel{LT:tmal}{mal $t^{\hc{n}}$}{\Lap[t^{\hc{n}}{\hg{f}}(t)]=(-1)^{\hc{n}}{\hg{F}}^{({\hc{n}})}(s)}
+\regel{LT:durcht}{durch $t$}{\Lap\Big[\frac{{\hg{f}}(t)}{t}\Big]=\int_s^\infty {\hg{F}}(\sigma)\dd\sigma}
+\regel{LT:skal}{Skalierung ${\ha{a}}>0$}{\Lap[{\hg{f}}({\ha{a}}t)]=\frac1{\ha{a}} {\hg{F}}\Big(\frac s{\ha{a}}\Big)}
+\regel{LT:per}{${\hd{T}}$-periodisch}{\Lap[{\hg{f}}]=\frac{\int_0^{\hd{T}} {\hg{f}}(t)\e^{-st}\dd t}{1-\e^{-s{\hd{T}}}}}
+\regel{LT:falt}{Faltung}{\Lap[{\hg{f}}*{\hh{g}}]={\hg{F}}(s)\cdot {\hh{G}}(s)}
+\regel{LT:aew}{Anfangswert}{{\hg{f}}(0^+)=\lim_{s\to\infty}s{\hg{F}}(s)}
+\regel{}{Endwert$^*$}{\lim_{t\to\infty}{\hg{f}}(t)=\lim_{s\to0}s{\hg{F}}(s)}
+{\footnotesize $^*$ nur falls $\lim_{t\to\infty}{\hg{f}}$ existiert.}
+\begin{falle}
+$\Lap[{\hg{f}}\cdot {\hh{g}}]\neq {\hg{F}}\cdot {\hh{G}}$! Produkt im $s$-Bereich $\leftrightarrow$ Faltung im $t$-Bereich.\\
+$H(t-{\ha{a}}){\hg{f}}(t)$ ist \emph{nicht} $\e^{-{\ha{a}}s}{\hg{F}}(s)$ – erst ${\hg{f}}(t)$ als Funktion von $(t-{\ha{a}})$ schreiben.\\
+$\sinh/\cosh$: Minus im Nenner, $\sin/\cos$: Plus.
+\end{falle}
+
+\abschnitt[LT:tab]{Tabelle $f(t)\ \leftrightarrow\ F(s)$}
+{\setlength{\tabcolsep}{1.5pt}\setlength{\parskip}{0pt}
+\trow{\textbf{f(t)}}{\textbf{F(s)}}{\textbf{f(t)}}{\textbf{F(s)}}\hrule
+\trow{1}{\frac1s}{\sin{\hb{\omega}} t}{\frac{{\hb{\omega}}}{s^2+{\hb{\omega}}^2}}
+\trow{t^{\hc{n}}}{\frac{{\hc{n}}!}{s^{{\hc{n}}+1}}}{\cos{\hb{\omega}} t}{\frac{s}{s^2+{\hb{\omega}}^2}}
+\trow{t^{{\hc{a}}}}{\frac{\Gamma({\hc{a}}+1)}{s^{{\hc{a}}+1}}}{\sinh{\hb{\omega}} t}{\frac{{\hb{\omega}}}{s^2-{\hb{\omega}}^2}}
+\trow{\frac{1}{\sqrt t}}{\sqrt{\frac{\pi}{s}}}{\cosh{\hb{\omega}} t}{\frac{s}{s^2-{\hb{\omega}}^2}}
+\trow{\sqrt t}{\frac{\sqrt\pi}{2\,s^{3/2}}}{\e^{{\ha{a}}t}\sin{\hb{\omega}} t}{\frac{{\hb{\omega}}}{(s-{\ha{a}})^2+{\hb{\omega}}^2}}
+\trow{t\,\e^{{\ha{a}}t}}{\frac{1}{(s-{\ha{a}})^2}}{\e^{{\ha{a}}t}\cos{\hb{\omega}} t}{\frac{s-{\ha{a}}}{(s-{\ha{a}})^2+{\hb{\omega}}^2}}
+\trow{\e^{{\ha{a}}t}}{\frac{1}{s-{\ha{a}}}}{t\sin{\hb{\omega}} t}{\frac{2{\hb{\omega}} s}{(s^2+{\hb{\omega}}^2)^2}}
+\trow{t^{\hc{n}}\e^{{\ha{a}}t}}{\frac{{\hc{n}}!}{(s-{\ha{a}})^{{\hc{n}}+1}}}{t\cos{\hb{\omega}} t}{\frac{s^2-{\hb{\omega}}^2}{(s^2+{\hb{\omega}}^2)^2}}
+\trow{H(t-{\ha{a}})}{\frac{\e^{-{\ha{a}}s}}{s}}{1-\cos{\hb{\omega}} t}{\frac{{\hb{\omega}}^2}{s(s^2+{\hb{\omega}}^2)}}
+\trow{\mathbb{1}_{[{\ha{a}},{\hd{b}}]}(t)}{\frac{\e^{-{\ha{a}}s}-\e^{-{\hd{b}}s}}{s}}{{\hb{\omega}} t-\sin{\hb{\omega}} t}{\frac{{\hb{\omega}}^3}{s^2(s^2+{\hb{\omega}}^2)}}
+\trow{\delta(t)}{1}{}{}
+\trow{\delta(t-{\ha{a}})}{\e^{-{\ha{a}}s}}{}{}
+\hrule}
+\zeile{\frac{\e^{{\ha{a}}t}-\e^{{\hd{b}}t}}{{\ha{a}}-{\hd{b}}}\ \leftrightarrow\ \frac{1}{(s-{\ha{a}})(s-{\hd{b}})}}
+\zeile{\sin{\hb{\omega}} t-{\hb{\omega}} t\cos{\hb{\omega}} t\ \leftrightarrow\ \frac{2{\hb{\omega}}^3}{(s^2+{\hb{\omega}}^2)^2}}
+\zeile{\sin{\hb{\omega}} t+{\hb{\omega}} t\cos{\hb{\omega}} t\ \leftrightarrow\ \frac{2{\hb{\omega}} s^2}{(s^2+{\hb{\omega}}^2)^2}}
+{\footnotesize $t^{\hc{a}}$: ${\hc{a}}>-1$;\quad $t^{{\hc{n}}-\frac12}\to\frac{(2{\hc{n}})!\sqrt\pi}{4^{\hc{n}}\,{\hc{n}}!\,s^{{\hc{n}}+1/2}}$ \sref{S9A1b}{(S9 A1b)}}
