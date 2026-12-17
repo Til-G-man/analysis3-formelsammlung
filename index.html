@@ -7,9 +7,30 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px
 h1{font-size:18px;margin:0 8px 0 0}h1 small{font-weight:400;color:#667;font-size:12px;margin-left:8px}
 a.b{font-size:13px;font-weight:600;padding:5px 12px;border-radius:6px;text-decoration:none;color:#fff;background:#1565c0}
 a.b.g{background:#2e7d32}a.b.s{background:#fff;color:#1565c0;border:1px solid #1565c0}
-iframe{display:block;width:100%;height:calc(100% - 56px);border:0}
-@media (max-width:700px){iframe{height:calc(100% - 96px)}}
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header,.fsnav{flex:none}
+iframe{display:block;width:100%;flex:1;min-height:0;border:0}
 </style></head><body>
+<!-- FSNAV:START (gemeinsame Navigation aller Lernseiten, bei allen Seiten gleich halten) -->
+<style>
+.fsnav{all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:6px 14px;background:#1f2933;color:#cfd8e3;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:50}
+.fsnav b{color:#fff;font-weight:600;margin-right:4px}
+.fsnav .g{display:inline-flex;align-items:center;gap:6px}
+.fsnav .g>span{color:#9fb0c3}
+.fsnav a{color:#e6edf5;text-decoration:none;padding:2px 8px;border-radius:5px;border:1px solid transparent}
+.fsnav a:hover{border-color:#6b7d91}
+.fsnav a[aria-current=page]{background:#e6edf5;color:#1f2933;font-weight:600}
+@media print{.fsnav{display:none}}
+</style>
+<div class="fsnav" role="navigation" aria-label="Lernseiten">
+<b>ETH HS26</b>
+<span class="g"><span>Analysis III</span><a data-k="ana-fs" href="https://til-g-man.github.io/analysis3-formelsammlung/">Formelsammlung</a><a data-k="ana-auf" href="https://til-g-man.github.io/analysis3-aufgabensammlung/">Aufgaben</a></span>
+<span class="g"><span>Mechanik III</span><a data-k="mech-auf" href="https://til-g-man.github.io/mechanik3-aufgabensammlung/">Aufgaben</a></span>
+<span class="g"><span>Thermo 1</span><a data-k="thermo-zf" href="https://til-g-man.github.io/thermo1-aufgabensammlung/Zusammenfassung%20Thermo%201.html">Zusammenfassung</a><a data-k="thermo-auf" href="https://til-g-man.github.io/thermo1-aufgabensammlung/">Aufgaben</a></span>
+</div>
+<script>(function(){var p=location.href.replace(/index\.html$/,'').split('#')[0].split('?')[0];document.querySelectorAll('.fsnav a').forEach(function(a){if(decodeURI(a.href)===decodeURI(p))a.setAttribute('aria-current','page')})})();</script>
+<!-- FSNAV:END -->
+
 <header><h1>Analysis III – Formelsammlung<small>ETH · HS26</small></h1>
 <a class="b" href="Formelsammlung_Analysis3.pdf" download>PDF herunterladen</a>
 <a class="b g" href="https://til-g-man.github.io/analysis3-aufgabensammlung/">📚 Aufgabensammlung</a>
